@@ -1,0 +1,75 @@
+# Builds the static website (with the latest WordPress content) and uploads
+# it to cPanel over FTP.
+#
+# Runs when:
+#   - code is pushed to the main branch
+#   - WordPress publishes/updates a page or post (the "Webnex Headless" plugin
+#     sends a "wordpress-publish" signal)
+#   - you click "Run workflow" on the Actions tab
+#
+# Needs these repository settings (Settings → Secrets and variables → Actions):
+#   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+#   Variables: WORDPRESS_URL   (e.g. https://cms.webnexdesigns.com)
+#   Optional variables: SITE_URL, RECAPTCHA_SITE_KEY, FTP_SERVER_DIR,
+#                       FTP_PROTOCOL, FTP_SECURITY
+
+name: Build and deploy website
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [wordpress-publish]
+  workflow_dispatch:
+
+# One deploy at a time. A newer request waits for the running one and
+# replaces any older waiting request, so the latest content always goes live.
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Why this run started
+        run: echo "Reason — ${{ github.event.client_payload.reason || github.event_name }}"
+
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build the website
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_PUBLIC_WORDPRESS_URL: ${{ vars.WORDPRESS_URL || secrets.WORDPRESS_URL }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://webnexdesigns.com' }}
+          NEXT_PUBLIC_RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY || secrets.RECAPTCHA_SITE_KEY }}
+
+      - name: Check the build output
+        run: |
+          test -f out/index.html || { echo "out/index.html is missing — the build did not produce a site."; exit 1; }
+          echo "Pages built: $(find out -name index.html | wc -l)"
+
+      - name: Upload to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          security: ${{ vars.FTP_SECURITY || 'loose' }}
+          local-dir: ./out/
+          # "./" when the FTP account opens straight into public_html (recommended).
+          # Use "public_html/" if you log in with the main cPanel account.
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}

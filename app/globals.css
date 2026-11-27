@@ -1,0 +1,7361 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+@layer base {
+  :root {
+    /* Dark theme to match Figma */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 100% 60%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 217 100% 60%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 217 100% 60%;
+    --radius: 0.75rem;
+
+    /* Figma design colors */
+    --blue-primary: 217 100% 60%;
+    /* #3A82F7 */
+    --purple-primary: 290 95% 51%;
+    /* #B60CF2 */
+    --dark-bg: 0 0% 0%;
+    /* #000000 */
+    --light-text: 218 26% 93%;
+    /* #E0EEEE */
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    background: #000000;
+    color: #ffffff;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  .font-heading {
+    font-family:
+      "Bricolage Grotesque",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+  }
+
+  .font-display {
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.4;
+  }
+
+  /* Global H2 heading font size override across entire website */
+  h2,
+  main h2,
+  main section h2,
+  main section:not(#hero) h2,
+  .about-us-section-title,
+  .features-header,
+  .features-label,
+  .features-services,
+  .features-discover {
+    font-size: clamp(28px, 4vw, 48px) !important;
+    font-weight: 900 !important;
+    font-family:
+      "Boldonse",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif !important;
+    text-transform: uppercase !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Professional Design System */
+@layer utilities {
+  /* ==========================================================================
+     GLOBAL SECTION IMAGE ENHANCEMENT (ALL SECTIONS, ALL PAGES)
+     Scales section visual images by ~12% - 15% for a bolder, cooler presentation.
+     Layout structure, grids, text alignment, and responsive flow are 100% PRESERVED.
+     ========================================================================== */
+
+  /* 1. Hero visual graphics & aspect-ratio image containers */
+  div[style*="aspectRatio"]:has(img),
+  .hero-visual-block img,
+  div[class*="-visual"] img {
+    transform: scale(1.15) !important;
+    transition: transform 0.4s ease-out !important;
+    transform-origin: center center !important;
+  }
+
+  /* ==========================================================================
+     SMOOTH IMAGE HOVER ZOOM SYSTEM
+     Applies smooth, elegant hover zoom to all section images and visual cards.
+     ========================================================================== */
+  /* ==========================================================================
+     UNIVERSAL SMOOTH IMAGE HOVER ZOOM SYSTEM
+     Applies smooth, elegant 700ms hover zoom to all service page images.
+     ========================================================================== */
+  section img:not(#cta img):not([class*="testimonial"] img),
+  main section img:not(#cta img):not([class*="testimonial"] img),
+  div[class*="-section"] img:not(#cta img):not([class*="testimonial"] img),
+  .relative > img {
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    will-change: transform;
+  }
+
+  /* Hover Zoom Effect on Images & Image Container Hover */
+  section img:not(#cta img):not([class*="testimonial"] img):hover,
+  main section img:not(#cta img):not([class*="testimonial"] img):hover,
+  div[class*="-section"]
+    img:not(#cta img):not([class*="testimonial"] img):hover,
+  .relative:hover > img,
+  .group:hover > img,
+  .group:hover img,
+  div[class*="-visual"]:hover img,
+  .main-grid > div:hover img {
+    transform: scale(1.05) !important;
+  }
+
+  /* ==========================================================================
+     HERO SECTION BUTTON CONSISTENCY & PERFECT CENTERING
+     Ensures HERO section buttons across all pages sit centered without breaking tab bars or pricing components.
+     ========================================================================== */
+
+  /* Force parent wrapper divs of hero buttons strictly in HERO sections to flex-center */
+  .hero-button-wrapper,
+  .hero-top-section > div,
+  div[class*="hero"] > div.hero-btn-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Category tabs & filter buttons horizontal layout guarantees */
+  .portfolio-filter-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .portfolio-filter-buttons div,
+  .portfolio-filter-buttons > div,
+  .portfolio-filter-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .pricing-tabs-bar,
+  div.pricing-tabs-bar,
+  .packages-category-tabs,
+  #pricing .pricing-tabs-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: auto !important;
+  }
+
+  .portfolio-filter-buttons button,
+  .pricing-tabs-bar button,
+  .packages-category-tabs button,
+  #pricing .pricing-tabs-bar button {
+    min-width: unset !important;
+    height: auto !important;
+    display: inline-block !important;
+    width: auto !important;
+  }
+
+  /* Hero buttons uniform sizing & auto margin centering */
+  main
+    > section:first-of-type
+    button:not(#pricing button):not(.pricing-tabs-bar *),
+  section#hero button,
+  section[id*="hero"] button,
+  div[class*="hero"] button,
+  .hero-top-section button {
+    min-width: 270px !important;
+    height: 58px !important;
+    padding: 0 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
+  }
+
+  /* Force identical font size on text inside HERO section buttons across all pages */
+  main
+    > section:first-of-type
+    button:not(#pricing button):not(.pricing-tabs-bar *)
+    span,
+  section#hero button span,
+  section[id*="hero"] button span,
+  div[class*="hero"] button span,
+  .hero-top-section button span,
+  .view-all-text {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+  }
+
+  @media (max-width: 480px) {
+    main
+      > section:first-of-type
+      button:not(#pricing button):not(.pricing-tabs-bar *),
+    section#hero button,
+    section[id*="hero"] button,
+    div[class*="hero"] button,
+    .hero-top-section button {
+      min-width: 250px !important;
+      height: 54px !important;
+      padding: 0 16px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    main
+      > section:first-of-type
+      button:not(#pricing button):not(.pricing-tabs-bar *)
+      span,
+    section#hero button span,
+    section[id*="hero"] button span,
+    div[class*="hero"] button span,
+    .hero-top-section button span,
+    .view-all-text {
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+    }
+  }
+
+  /* Brand Colors */
+  .text-figma-blue {
+    color: #3a82f7;
+  }
+
+  .text-figma-purple {
+    color: #b60cf2;
+  }
+
+  .text-figma-light {
+    color: #e0eeee;
+  }
+
+  .bg-figma-blue {
+    background-color: #3a82f7;
+  }
+
+  .bg-figma-purple {
+    background-color: #b60cf2;
+  }
+
+  .border-figma-blue {
+    border-color: #3a82f7;
+  }
+
+  /* Professional Gradients */
+  .gradient-primary {
+    background: linear-gradient(135deg, #3a82f7 0%, #b60cf2 100%);
+  }
+
+  .gradient-dark {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+  }
+
+  .gradient-overlay {
+    background: linear-gradient(
+      135deg,
+      rgba(58, 130, 247, 0.1) 0%,
+      rgba(182, 12, 242, 0.1) 100%
+    );
+  }
+
+  /* Glass Morphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Professional Shadows */
+  .shadow-professional {
+    box-shadow:
+      0 20px 40px rgba(0, 0, 0, 0.3),
+      0 8px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .shadow-glow-blue {
+    box-shadow: 0 0 30px rgba(58, 130, 247, 0.3);
+  }
+
+  .shadow-glow-purple {
+    box-shadow: 0 0 30px rgba(182, 12, 242, 0.3);
+  }
+
+  /* Typography Enhancements */
+  .text-gradient {
+    background: linear-gradient(135deg, #3a82f7 0%, #b60cf2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(58, 130, 247, 0.5);
+  }
+
+  /* Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+  }
+
+  .hover-glow {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 40px rgba(58, 130, 247, 0.4);
+  }
+}
+
+/* Professional Animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth Scrolling Enhancement */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(58, 130, 247, 0.3);
+  color: white;
+}
+
+/* Focus Styles */
+*:focus-visible {
+  outline: 2px solid #3a82f7;
+  outline-offset: 2px;
+}
+
+/* ===== UNIFIED DESKTOP HEADING STYLES ===== */
+/* Consistent typography for all homepage section headings (except Hero) */
+/* PRIMARY SECTION TITLES - Large white/blue text like "DISCOVER OUR", "START WITH", "FREQUENTLY" */
+/* Unified font-size: 80px, line-height: 1.25, letter-spacing: -0.02em */
+.features-discover,
+.features-services,
+.features-label {
+  font-size: clamp(28px, 4vw, 48px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+
+.pricing-start-with,
+.pricing-affordable,
+.agency-intro-title,
+.agency-intro-title-row span,
+.faq-frequently,
+.faq-questions {
+  font-size: clamp(40px, 8vw, 80px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* SECONDARY LABELS - Blue accent text like "OUR PRICING", "FAQS" */
+.pricing-label,
+.faq-label,
+.who-we-are-label div {
+  font-size: clamp(20px, 4vw, 35px) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Reset h2 default margins for heading containers */
+h2.features-header,
+h2.pricing-header,
+h2.faq-header {
+  font-weight: inherit;
+}
+
+/* ===== UNIFIED MOBILE HEADING STYLES ===== */
+/* Consistent heading sizes and line spacing for all sections EXCEPT Hero on mobile */
+/* Desktop/Laptop layout is completely preserved - only mobile affected */
+
+@media (max-width: 768px) {
+  /* Force all h1, h2, h3 headings to be centered on mobile screens while 100% preserving desktop layout */
+  h1,
+  h2,
+  h3,
+  main h1,
+  main h2,
+  main h3,
+  section h1,
+  section h2,
+  section h3,
+  .features-header,
+  .features-label,
+  .features-services,
+  .features-discover {
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  /* Hero Section H1 Mobile Line Spacing Fix */
+  .hero-top-section h1,
+  .hero-text-block h1,
+  .hero-section h1,
+  .seo-hero-top-section h1,
+  .merch-hero-top-section h1,
+  .ecom-hero-top-section h1,
+  .mg-hero-section h1,
+  main section:first-of-type h1 {
+    line-height: 1.8 !important;
+  }
+
+  h1 span,
+  h2 span,
+  h3 span,
+  h1 div,
+  h2 div,
+  h3 div {
+    text-align: center !important;
+  }
+
+  /* Primary headings (large white text like "DISCOVER OUR", "FREQUENTLY", etc.) */
+  main section:not(#hero) h1,
+  main section:not(#hero) .text-6xl,
+  main section:not(#hero) .text-7xl,
+  main section:not(#hero) .text-8xl,
+  main section:not(#hero) span[style*="fontSize"],
+  #agency-intro h1,
+  #features h1,
+  #faq h1,
+  .pricing-label,
+  .pricing-start-with,
+  .pricing-affordable,
+  .agency-intro-title-row span,
+  .agency-intro-title-we-are {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    /* line-height: 1.2 !important; */
+    letter-spacing: -0.01em !important;
+  }
+
+  /* Secondary headings (blue accent text like "QUESTIONS", "SERVICES", etc.) */
+  main section:not(#hero) .text-4xl,
+  main section:not(#hero) .text-5xl,
+  .agency-intro-heading span,
+  .agency-intro-heading div {
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Pricing Package Titles - Refinement for professional look */
+  .pricing-card h3 {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.01em !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  /* Unified Paragraph Styles */
+  main section p:not(.why-custom-list-item-text),
+  main section:not(#hero) p:not(.why-custom-list-item-text),
+  .pricing-card p,
+  #agency-intro p,
+  #features p,
+  #pricing p,
+  #faq p,
+  #testimonials p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 1) !important;
+  }
+
+  /* Section labels - standardizing to 32px as well for "all heading text equal" */
+  main section:not(#hero) .tracking-wider,
+  main section:not(#hero) .uppercase.text-figma-blue,
+  .pricing-label {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Hero Section H1 Mobile Line Spacing Fix - Phone screen refinement */
+  .hero-top-section h1,
+  .hero-text-block h1,
+  .hero-section h1,
+  .seo-hero-top-section h1,
+  .merch-hero-top-section h1,
+  .ecom-hero-top-section h1,
+  .mg-hero-section h1,
+  main section:first-of-type h1 {
+    line-height: 1.8 !important;
+  }
+
+  /* Primary headings - smaller on phones */
+  main section:not(#hero) h1,
+  main section:not(#hero) .text-6xl,
+  main section:not(#hero) .text-7xl,
+  main section:not(#hero) .text-8xl,
+  main section:not(#hero) span[style*="fontSize"],
+  .pricing-label,
+  .pricing-start-with,
+  .pricing-affordable,
+  .agency-intro-title-row span {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  /* Secondary headings */
+  main section:not(#hero) .text-4xl,
+  main section:not(#hero) .text-5xl {
+    font-size: 22px !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Section labels */
+  main section:not(#hero) .tracking-wider,
+  .pricing-label {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Unified Paragraph Styles - Small Phone */
+  main section p:not(.why-custom-list-item-text),
+  main section:not(#hero) p:not(.why-custom-list-item-text),
+  .pricing-card p {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  /* Primary headings - smallest */
+  main section:not(#hero) h1,
+  main section:not(#hero) .text-6xl,
+  main section:not(#hero) .text-7xl,
+  main section:not(#hero) .text-8xl,
+  main section:not(#hero) span[style*="fontSize"],
+  .pricing-label,
+  .pricing-start-with,
+  .pricing-affordable,
+  .agency-intro-title-row span {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+  }
+
+  /* Secondary headings */
+  main section:not(#hero) .text-4xl,
+  main section:not(#hero) .text-5xl {
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Section labels */
+  main section:not(#hero) .tracking-wider {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+}
+
+/* ===== FAQ Section Mobile Responsive Styles ===== */
+/* These styles ONLY apply on mobile/tablet - Desktop layout is preserved */
+
+@media (max-width: 1024px) {
+  /* FAQ Section - ensure full width */
+  #faq {
+    overflow-x: visible !important;
+    width: 100% !important;
+  }
+
+  #faq > .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* FAQ Content Layout - Stack on tablets */
+  #faq .flex-row {
+    flex-direction: column !important;
+    gap: 32px !important;
+    width: 100% !important;
+  }
+
+  /* Astronaut column only — do not use .flex-shrink-0 (FAQ chevron buttons use it too) */
+  #faq .faq-image-wrapper {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  #faq .faq-image-wrapper img {
+    width: 80vw !important;
+    max-width: 450px !important;
+    height: auto !important;
+  }
+
+  /* Remove left margin on FAQ accordion */
+  #faq .ml-\[50\] {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Full width FAQ cards */
+  #faq .space-y-6 {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* About Us FAQ: avoid oversized heading + overlap between tablet and xl breakpoint */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .about-us-page-wrapper #faq .faq-questions,
+  .about-us-page-wrapper #faq .faq-frequently {
+    font-size: clamp(28px, 4.5vw, 56px) !important;
+    line-height: 1.15 !important;
+  }
+
+  #faq .faq-main-columns {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #faq .faq-arrow-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+  }
+
+  #faq .faq-arrow-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* FAQ Section Padding */
+  #testimonials {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+  }
+
+  #testimonials > .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Header margin bottom */
+  #testimonials .space-y-8 {
+    margin-bottom: 24px !important;
+  }
+
+  /* FAQ Header - Stack vertically */
+  #testimonials .space-y-8 > div > div {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  /* Center the FAQS label */
+  #testimonials .flex-start.items-center {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* Center FREQUENTLY QUESTIONS */
+  #testimonials .flex-start.flex-col {
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  /* FREQUENTLY text styling */
+  #testimonials .flex-start.flex-col > .text-left {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  #testimonials .flex-start.flex-col > .text-left > span {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Hide GIF on mobile */
+  #testimonials .flex-start.flex-col > .text-left > img {
+    display: none !important;
+  }
+
+  /* QUESTIONS text styling */
+  #testimonials .flex-start.flex-col > .flex.items-center.justify-center {
+    justify-content: center !important;
+  }
+
+  #testimonials .flex-start.flex-col > .flex.items-center.justify-center span {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    margin-left: 0 !important;
+    text-align: center !important;
+  }
+
+  /* Hide decorative circles on mobile */
+  #testimonials
+    .flex-start.flex-col
+    > .flex.items-center.justify-center
+    > div
+    > div:last-child {
+    display: none !important;
+  }
+
+  /* Astronaut image - FULL WIDTH on mobile */
+  #testimonials .faq-astronaut,
+  #testimonials .faq-image-wrapper img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  #testimonials .faq-image-wrapper {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  /* FAQ accordion section - FULL WIDTH */
+  #testimonials .flex-1 {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  /* FAQ Cards Container - full width */
+  #testimonials .space-y-6 {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* FAQ Card Styling */
+  #testimonials .space-y-6 > div {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  #testimonials .px-8 {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  #testimonials .py-6 {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+
+  /* FAQ Question text */
+  #testimonials .space-y-6 h3 {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* FAQ Arrow button - SMALL on mobile */
+  #testimonials .w-9,
+  #testimonials .faq-arrow-btn {
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    border-radius: 4px !important;
+  }
+
+  /* FAQ Arrow icon - SMALL on mobile */
+  #testimonials .faq-arrow-icon {
+    width: 8px !important;
+    height: 8px !important;
+  }
+
+  /* FAQ Answer text */
+  #testimonials .space-y-6 p {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Smaller pricing titles on phones */
+  .pricing-card h3 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #testimonials > .container {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  /* Astronaut image - still large on small phones */
+  #testimonials .flex-shrink-0 img,
+  #testimonials .faq-astronaut {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Smaller text on phones */
+  #testimonials .flex-start.flex-col > .text-left > span {
+    font-size: 24px !important;
+  }
+
+  #testimonials .flex-start.flex-col > .flex.items-center.justify-center span {
+    font-size: 22px !important;
+  }
+
+  /* Smaller FAQ question text */
+  #testimonials .space-y-6 h3 {
+    font-size: 12px !important;
+  }
+
+  /* Tighter FAQ cards */
+  #testimonials .px-8 {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  /* FAQ Arrow button - TINY on small phones */
+  #testimonials .w-9,
+  #testimonials .faq-arrow-btn {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    border-radius: 3px !important;
+  }
+
+  /* FAQ Arrow icon - TINY on small phones */
+  #testimonials .faq-arrow-icon {
+    width: 7px !important;
+    height: 7px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  #testimonials .flex-start.flex-col > .text-left > span {
+    font-size: 20px !important;
+  }
+
+  #testimonials .flex-start.flex-col > .flex.items-center.justify-center span {
+    font-size: 18px !important;
+  }
+
+  #testimonials .space-y-6 h3 {
+    font-size: 11px !important;
+  }
+
+  /* FAQ Arrow button - SMALLEST on tiny phones */
+  #testimonials .w-9,
+  #testimonials .faq-arrow-btn {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    border-radius: 3px !important;
+  }
+
+  /* FAQ Arrow icon - SMALLEST on tiny phones */
+  #testimonials .faq-arrow-icon {
+    width: 6px !important;
+    height: 6px !important;
+  }
+}
+
+/* ===== FOOTER MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is preserved - only mobile affected */
+
+@media (max-width: 1024px) {
+  footer#contact > div {
+    padding: 40px 20px !important;
+  }
+
+  footer#contact .flex-row {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  footer#contact .flex-3 {
+    flex: 1 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  footer#contact > div {
+    padding: 40px 20px 24px !important;
+  }
+
+  /* Main container stacks vertically */
+  footer#contact > div > div > .flex-row {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  /* Logo section - compact and centered */
+  footer#contact .flex-1:first-child {
+    text-align: center !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  footer#contact .flex-1:first-child .flex-col {
+    align-items: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  footer#contact .flex-1:first-child img {
+    max-width: 220px !important;
+    height: auto !important;
+    margin-bottom: 8px !important;
+  }
+
+  footer#contact .flex-1:first-child p {
+    max-width: 280px !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin-top: 12px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Social icons - centered */
+  footer#contact .flex-1:first-child .flex.gap-4 {
+    justify-content: center !important;
+    gap: 20px !important;
+    margin-top: 16px !important;
+    width: 100% !important;
+    display: flex !important;
+  }
+
+  footer#contact .flex-1:first-child .flex.gap-4 a {
+    padding: 0 !important;
+  }
+
+  /* Hide the empty spacer div */
+  footer#contact > div > div > .flex-row > .flex-1:nth-child(2) {
+    display: none !important;
+  }
+
+  /* Tagline section */
+  footer#contact .flex-3 {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  footer#contact .flex-3 > .flex-col {
+    align-items: center !important;
+  }
+
+  footer#contact .flex-3 > .flex-col > div:first-child {
+    margin-bottom: 24px !important;
+  }
+
+  /* Tagline heading */
+  footer#contact .flex-3 span {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+    display: inline !important;
+  }
+
+  /* Links container - full width with equal spacing */
+  footer#contact .flex-3 > .flex-col > .flex-1 {
+    margin-top: 0 !important;
+    width: 100% !important;
+  }
+
+  footer#contact .flex-3 .flex-1.flex-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: space-evenly !important;
+    align-items: flex-start !important;
+    gap: 24px 0 !important;
+    width: 100% !important;
+    padding: 0 16px !important;
+  }
+
+  /* Links columns - equal width, top aligned */
+  footer#contact .flex-3 .flex-1.flex-col,
+  footer#contact .flex-3 .flex-row > .flex-1 {
+    text-align: center !important;
+    padding: 0 !important;
+    flex: 0 0 45% !important;
+    max-width: 45% !important;
+    align-self: flex-start !important;
+  }
+
+  /* Location column - full width centered */
+  footer#contact .flex-3 .flex-row > .flex-1:last-child {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  footer#contact .flex-3 li svg {
+    margin-left: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  footer#contact .flex-3 ul {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Column titles */
+  footer#contact .flex-3 ul > span {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    display: block !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Link text */
+  footer#contact .flex-3 li a {
+    font-size: 12px !important;
+  }
+
+  /* Link items */
+  footer#contact .flex-3 li {
+    padding: 3px 0 !important;
+  }
+
+  /* Location section - CENTERED on mobile */
+  footer#contact .location-section {
+    align-items: center !important;
+  }
+
+  footer#contact .location-spacer {
+    display: none !important;
+  }
+
+  footer#contact .location-wrapper {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+
+  footer#contact .location-list {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* Location items with icons - each on own row */
+  footer#contact .location-list li.flex {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: auto !important;
+  }
+
+  footer#contact .location-list li.flex svg {
+    margin-top: 3px !important;
+    margin-left: 0 !important;
+  }
+
+  /* Bottom bar */
+  footer#contact > div > div:last-child {
+    padding-top: 20px !important;
+    margin-top: 16px !important;
+  }
+
+  footer#contact > div > div:last-child .flex-row {
+    flex-direction: column !important;
+    gap: 8px !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  footer#contact > div > div:last-child p {
+    font-size: 10px !important;
+    margin: 0 !important;
+  }
+
+  footer#contact > div > div:last-child .justify-end {
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 480px) {
+  footer#contact > div {
+    padding: 32px 16px 20px !important;
+  }
+
+  footer#contact .flex-1:first-child img {
+    max-width: 180px !important;
+  }
+
+  footer#contact .flex-1:first-child p {
+    font-size: 11px !important;
+    max-width: 260px !important;
+  }
+
+  footer#contact .flex-3 span {
+    font-size: 16px !important;
+  }
+
+  footer#contact .flex-3 ul > span {
+    font-size: 13px !important;
+  }
+
+  footer#contact .flex-3 li a {
+    font-size: 11px !important;
+  }
+
+  footer#contact > div > div:last-child p {
+    font-size: 9px !important;
+  }
+}
+
+/* ===== PACKAGES PAGE MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is preserved - only mobile affected */
+
+/* --- Carousel Navigation Buttons (hidden by default, shown on mobile) --- */
+.carousel-nav-btn {
+  display: none;
+}
+
+/* --- Packages Page Hero Section --- */
+/* Reduce hero min-height on mobile */
+@media (max-width: 768px) {
+  .packages-hero {
+    min-height: auto !important;
+  }
+
+  /* Reduce hero padding on mobile */
+  .packages-hero-section {
+    padding-top: 11rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  /* Hero title responsive */
+  .packages-hero-title {
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.2px !important;
+  }
+
+  /* Hero description responsive */
+  .packages-hero-description {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    padding: 0 1rem !important;
+    max-width: 100% !important;
+  }
+
+  /* Show carousel navigation buttons on mobile */
+  .carousel-nav-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(58, 130, 247, 0.5);
+    background: rgba(0, 0, 0, 0.7);
+    color: #3a82f7;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .carousel-nav-btn:hover {
+    background: rgba(58, 130, 247, 0.2);
+    border-color: #3a82f7;
+  }
+
+  .carousel-nav-prev {
+    left: -5px;
+  }
+
+  .carousel-nav-next {
+    right: -5px;
+  }
+
+  .packages-carousel-wrapper {
+    position: relative;
+    padding: 0 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .packages-hero-section {
+    padding-top: 10rem !important;
+  }
+
+  .packages-hero-title {
+    font-size: 26px !important;
+    line-height: 1.25 !important;
+  }
+
+  .packages-hero-description {
+    font-size: 13px !important;
+  }
+
+  .carousel-nav-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .carousel-nav-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .packages-hero-section {
+    padding-top: 9rem !important;
+  }
+
+  .packages-hero-title {
+    font-size: 22px !important;
+  }
+
+  .carousel-nav-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .carousel-nav-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .packages-carousel-wrapper {
+    padding: 0 20px;
+  }
+}
+
+/* --- Packages List Section --- */
+@media (max-width: 768px) {
+  /* Reduce section padding */
+  .packages-list-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* Container padding */
+  .packages-list-container {
+    padding: 0 1rem !important;
+  }
+
+  /* Category tabs container */
+  .packages-category-tabs {
+    gap: 0.5rem !important;
+    padding: 0 0.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  /* Category tab buttons - smaller on mobile */
+  .packages-category-tabs button {
+    padding: 0.5rem 1rem !important;
+    font-size: 12px !important;
+  }
+
+  /* Packages carousel container */
+  .packages-carousel {
+    gap: 1rem !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* Package card sizing on mobile - one card at a time */
+  .package-card {
+    min-width: calc(100% - 10px) !important;
+    max-width: calc(100% - 10px) !important;
+    padding: 1.5rem !important;
+    border-radius: 16px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Package card title */
+  .package-card h3 {
+    font-size: 22px !important;
+    margin-bottom: 0.375rem !important;
+  }
+
+  /* Package card description */
+  .package-card > p:first-of-type {
+    font-size: 13px !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Package price container */
+  .package-card > div:nth-of-type(1) {
+    margin-bottom: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  /* Package price */
+  .package-card > div > div:first-child {
+    font-size: 32px !important;
+  }
+
+  /* Features list */
+  .package-card ul {
+    max-height: 180px !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  /* Feature items */
+  .package-card ul li {
+    font-size: 13px !important;
+    padding: 0.5rem 0 !important;
+    gap: 0.5rem !important;
+  }
+
+  /* CTA button inside package card */
+  .package-card button {
+    height: 48px !important;
+    padding: 0 16px !important;
+  }
+
+  .package-card button .cta-text {
+    font-size: 15px !important;
+  }
+
+  .package-card button .arrow-container {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .package-card button .arrow-container svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Popular badge smaller on mobile */
+  .package-card > div:first-child[style*="position: absolute"] {
+    padding: 0.375rem 0.75rem !important;
+    font-size: 10px !important;
+    top: 0.75rem !important;
+    right: 0.75rem !important;
+  }
+
+  /* Modal on mobile */
+  .packages-list-section ~ div[style*="position: fixed"] > div {
+    padding: 20px !important;
+    max-width: 95vw !important;
+    max-height: 85vh !important;
+    margin: 0.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .packages-category-tabs {
+    gap: 0.375rem !important;
+  }
+
+  .packages-category-tabs button {
+    padding: 0.375rem 0.75rem !important;
+    font-size: 11px !important;
+  }
+
+  .package-card {
+    padding: 1.25rem !important;
+  }
+
+  .package-card h3 {
+    font-size: 20px !important;
+  }
+
+  .package-card > div > div:first-child {
+    font-size: 28px !important;
+  }
+
+  .package-card ul li {
+    font-size: 12px !important;
+  }
+
+  .package-card button {
+    height: 44px !important;
+    padding: 0 12px !important;
+  }
+
+  .package-card button .cta-text {
+    font-size: 14px !important;
+  }
+
+  .package-card button .arrow-container {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .package-card {
+    padding: 1rem !important;
+  }
+
+  .package-card h3 {
+    font-size: 18px !important;
+  }
+
+  .package-card > div > div:first-child {
+    font-size: 24px !important;
+  }
+
+  .package-card ul {
+    max-height: 150px !important;
+  }
+
+  .package-card ul li {
+    font-size: 11px !important;
+    padding: 0.375rem 0 !important;
+  }
+}
+
+/* --- Packages Page FAQ Section --- */
+@media (max-width: 768px) {
+  /* FAQ section padding */
+  .packages-faq-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* FAQ container */
+  .packages-faq-container {
+    padding: 0 1rem !important;
+  }
+
+  /* FAQ header */
+  .packages-faq-container > div.text-center h2 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* FAQ items container */
+  .packages-faq-items {
+    gap: 0.75rem !important;
+  }
+
+  /* FAQ item card */
+  .packages-faq-items > div {
+    border-radius: 10px !important;
+  }
+
+  /* FAQ question button */
+  .packages-faq-items button {
+    padding: 1rem !important;
+    gap: 0.75rem !important;
+  }
+
+  /* FAQ question text */
+  .packages-faq-items button h3 {
+    font-size: 14px !important;
+  }
+
+  /* FAQ arrow icon */
+  .packages-faq-items button > span {
+    font-size: 16px !important;
+  }
+
+  /* FAQ answer container */
+  .packages-faq-items > div > div:last-child {
+    padding: 1rem !important;
+    padding-top: 0.75rem !important;
+  }
+
+  /* FAQ answer text */
+  .packages-faq-items > div > div:last-child p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .packages-faq-container > div.text-center h2 {
+    font-size: 24px !important;
+  }
+
+  .packages-faq-items button h3 {
+    font-size: 13px !important;
+  }
+
+  .packages-faq-items button {
+    padding: 0.875rem !important;
+  }
+
+  .packages-faq-items > div > div:last-child p {
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .packages-faq-container > div.text-center h2 {
+    font-size: 20px !important;
+  }
+
+  .packages-faq-items button h3 {
+    font-size: 12px !important;
+  }
+
+  .packages-faq-items button {
+    padding: 0.75rem !important;
+  }
+}
+
+/* --- Packages Page CTA Section --- */
+@media (max-width: 768px) {
+  /* CTA section padding */
+  .packages-cta-section {
+    padding-top: 3rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  /* CTA container */
+  .packages-cta-container {
+    padding: 0 1rem !important;
+  }
+
+  /* CTA heading */
+  .packages-cta-container h2.uppercase {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* CTA description */
+  .packages-cta-container p {
+    font-size: 14px !important;
+    max-width: 100% !important;
+    padding: 0 0.5rem !important;
+  }
+
+  /* CTA buttons container */
+  .packages-cta-buttons {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    padding-top: 1.5rem !important;
+  }
+
+  /* CTA buttons */
+  .packages-cta-buttons a {
+    width: 100% !important;
+    max-width: 280px !important;
+    height: 52px !important;
+    justify-content: center !important;
+  }
+
+  .packages-cta-buttons a span {
+    font-size: 16px !important;
+  }
+
+  .packages-cta-buttons a .arrow-container,
+  .packages-cta-buttons a .arrow-container-secondary {
+    width: 46px !important;
+    height: 46px !important;
+  }
+
+  .packages-cta-buttons a svg {
+    width: 46px !important;
+    height: 46px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .packages-cta-container h2.uppercase {
+    font-size: 24px !important;
+  }
+
+  .packages-cta-container p {
+    font-size: 13px !important;
+  }
+
+  .packages-cta-buttons a {
+    max-width: 260px !important;
+    height: 48px !important;
+  }
+
+  .packages-cta-buttons a span {
+    font-size: 15px !important;
+  }
+
+  .packages-cta-buttons a .arrow-container,
+  .packages-cta-buttons a .arrow-container-secondary {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .packages-cta-container h2.uppercase {
+    font-size: 20px !important;
+  }
+
+  .packages-cta-buttons a {
+    max-width: 240px !important;
+    height: 44px !important;
+  }
+
+  .packages-cta-buttons a span {
+    font-size: 14px !important;
+  }
+}
+
+/* ===== PORTFOLIO PAGE MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is preserved - only mobile affected */
+
+/* --- Portfolio Page Hero Section --- */
+@media (max-width: 768px) {
+  .portfolio-hero {
+    min-height: auto !important;
+  }
+
+  .portfolio-hero-section {
+    padding-top: 11rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .portfolio-hero-title {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .portfolio-hero-subtitle {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-hero-section {
+    padding-top: 10rem !important;
+  }
+
+  .portfolio-hero-title {
+    font-size: 24px !important;
+  }
+
+  .portfolio-hero-subtitle {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .portfolio-hero-section {
+    padding-top: 9rem !important;
+  }
+
+  .portfolio-hero-title {
+    font-size: 20px !important;
+  }
+
+  .portfolio-hero-subtitle {
+    font-size: 20px !important;
+  }
+}
+
+/* --- Portfolio Projects Section --- */
+@media (max-width: 768px) {
+  .portfolio-projects-section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .portfolio-projects-container {
+    padding: 0 16px !important;
+  }
+
+  .portfolio-projects-title {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+
+  .portfolio-projects-title-blue {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Filter buttons mobile styling */
+  .portfolio-filter-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    margin-top: 16px !important;
+    margin-bottom: 20px !important;
+    width: 100% !important;
+  }
+
+  .portfolio-filter-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+  }
+
+  .portfolio-filter-buttons button {
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+    min-width: unset !important;
+    height: auto !important;
+    border-radius: 100px !important;
+    display: inline-flex !important;
+  }
+
+  /* Projects grid */
+  .portfolio-projects-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    justify-content: center !important;
+    padding: 0 8px !important;
+  }
+
+  .portfolio-projects-grid > div {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-projects-title {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+  }
+
+  .portfolio-projects-title-blue {
+    font-size: 28px !important;
+    line-height: 1.15 !important;
+  }
+
+  .portfolio-filter-buttons {
+    gap: 0.5rem !important;
+  }
+
+  .portfolio-filter-row {
+    gap: 0.35rem !important;
+  }
+
+  .portfolio-filter-buttons button {
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .portfolio-projects-grid {
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .portfolio-projects-title {
+    font-size: 24px !important;
+  }
+
+  .portfolio-projects-title-blue {
+    font-size: 24px !important;
+  }
+
+  .portfolio-filter-buttons button {
+    padding: 0.25rem 0.5rem !important;
+    font-size: 10px !important;
+  }
+
+  .portfolio-projects-grid {
+    gap: 6px !important;
+  }
+}
+
+/* --- Portfolio App Showcase Section --- */
+@media (max-width: 768px) {
+  .portfolio-app-showcase-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .portfolio-app-showcase-container {
+    padding: 0 1rem !important;
+  }
+
+  /* Section header */
+  .portfolio-app-showcase-container > div:first-of-type h2 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+  }
+
+  .portfolio-app-showcase-container > div:first-of-type p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* App cards */
+  .portfolio-app-card {
+    border-radius: 20px !important;
+    margin: 15px 0 !important;
+    padding: 20px !important;
+    overflow: visible !important;
+  }
+
+  /* App card inner container - center content on mobile */
+  .portfolio-app-card > div {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  /* App card image container */
+  .portfolio-app-card > div > div:first-child {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* App card content container */
+  .portfolio-app-card > div > div:last-child {
+    width: 100% !important;
+    margin-left: 0 !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 0 12px !important;
+  }
+
+  /* Center tags */
+  .portfolio-app-card > div > div:last-child > div:first-child {
+    justify-content: center !important;
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    display: flex !important;
+  }
+
+  /* App logo positioning */
+  .portfolio-app-card
+    > div
+    > div:last-child
+    > div[style*="position: absolute"] {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+    margin: 10px auto !important;
+  }
+
+  .portfolio-app-card h3 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    justify-content: center !important;
+    color: #1a1a1a !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #1a1a1a !important;
+    background-clip: unset !important;
+    margin: 12px 0 !important;
+  }
+
+  .portfolio-app-card p {
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+    text-align: center !important;
+    color: #555555 !important;
+    -webkit-text-fill-color: #555555 !important;
+  }
+
+  /* Subtitle blue color */
+  .portfolio-app-card p[style*="text-transform: uppercase"] {
+    color: #3a82f7 !important;
+    -webkit-text-fill-color: #3a82f7 !important;
+    font-weight: 600 !important;
+  }
+
+  /* Store buttons centered */
+  .portfolio-app-card > div > div:last-child > div:last-child {
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .portfolio-app-card a {
+    justify-content: center !important;
+  }
+
+  .portfolio-app-card a img {
+    height: 42px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-app-showcase-container > div:first-of-type h2 {
+    font-size: 24px !important;
+  }
+
+  .portfolio-app-card {
+    padding: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  .portfolio-app-card h3 {
+    font-size: 18px !important;
+  }
+
+  .portfolio-app-card p {
+    font-size: 12px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .portfolio-app-showcase-container > div:first-of-type h2 {
+    font-size: 20px !important;
+  }
+
+  .portfolio-app-card {
+    padding: 8px !important;
+    border-radius: 14px !important;
+  }
+
+  .portfolio-app-card h3 {
+    font-size: 16px !important;
+  }
+
+  .portfolio-app-card p {
+    font-size: 11px !important;
+  }
+}
+
+/* --- Website Design Brief Form Mobile Responsiveness --- */
+
+@media (max-width: 768px) {
+  .website-brief-hero {
+    padding-top: 10rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  .website-brief-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  .website-brief-subtitle {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+
+  .website-brief-steps-container {
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+    padding: 10px 5px !important;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .website-brief-steps-container::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari and Opera */
+  }
+
+  .website-brief-step-item {
+    min-width: 140px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .website-brief-form-card {
+    padding: 24px 16px 28px !important;
+    margin-top: 8px !important;
+  }
+
+  .website-brief-label-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+
+  .website-brief-label-container div {
+    text-align: left !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .website-brief-hero {
+    padding-top: 8rem !important;
+  }
+
+  .website-brief-title {
+    font-size: 24px !important;
+    line-height: 1.1 !important;
+  }
+
+  .website-brief-subtitle {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  .website-brief-step-item div:first-of-type {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .website-brief-step-item svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .website-brief-step-item div:last-of-type div:first-of-type {
+    font-size: 11px !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .website-brief-step-item div:last-of-type {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+  }
+
+  .website-brief-step-item div:last-of-type div:last-of-type {
+    font-size: 11px !important;
+    opacity: 0.7 !important;
+    margin-top: 1px !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+}
+
+/* --- Website Design Brief Form Professional Polish --- */
+
+@media (max-width: 768px) {
+  /* Active Step Highlighting */
+  .website-brief-step-item.active > div:first-child {
+    background: #006aff !important;
+    /* Blue color for active step circle */
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+  }
+
+  .website-brief-step-item.active > div:last-child div:first-child {
+    color: #fff !important;
+    /* Keep text white even when active */
+    font-weight: 900 !important;
+  }
+
+  /* Font Styles Grid Overlap Fix */
+  .website-brief-typo-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  /* Logo Styles Grid Polish */
+  .website-brief-logo-grid {
+    grid-template-columns: repeat(1, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .website-brief-typo-grid button,
+  .website-brief-logo-grid button {
+    height: auto !important;
+    min-height: 100px !important;
+    padding: 12px !important;
+  }
+
+  /* Form spacing polish */
+  .website-brief-form-card h3 {
+    font-size: 24px !important;
+  }
+
+  .website-brief-form-card p {
+    font-size: 13px !important;
+    margin-bottom: 24px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .website-brief-typo-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .website-brief-logo-grid {
+    grid-template-columns: repeat(1, 1fr) !important;
+  }
+}
+
+/* --- Website Design Brief Form Professional Polish V2 --- */
+
+@media (max-width: 768px) {
+  .website-brief-steps-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 30px !important;
+    overflow-x: visible !important;
+  }
+
+  .website-brief-step-item {
+    display: none !important;
+    /* Hide all by default on mobile */
+  }
+
+  .website-brief-step-item.mobile-visible {
+    display: flex !important;
+    /* Show only paired steps */
+    width: 140px !important;
+  }
+
+  /* Active Step Highlighting Polish */
+  .website-brief-step-item.active > div:first-child {
+    background: #006aff !important;
+    box-shadow: 0 0 20px rgba(0, 106, 255, 0.4) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  }
+
+  .website-brief-step-item.active > div:last-child div:first-child {
+    color: #fff !important;
+    /* Keep text white even when active */
+    font-weight: 900 !important;
+  }
+
+  /* Font Styles Overlap Fix */
+  .website-brief-typo-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  .website-brief-typo-grid button {
+    height: auto !important;
+    min-height: 110px !important;
+  }
+
+  /* Logo Styles Polish */
+  .website-brief-logo-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  /* Premium Form Card feel */
+  .website-brief-form-card {
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8) !important;
+  }
+}
+
+/* --- Website Design Brief Universal Spacing & Back Button --- */
+
+.website-brief-form-card h3 {
+  line-height: 1.2 !important;
+  margin-bottom: 8px !important;
+}
+
+.website-brief-form-card p {
+  line-height: 1.4 !important;
+  margin-bottom: 24px !important;
+}
+
+.website-brief-back-button:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+@media (max-width: 768px) {
+  .website-brief-button-container {
+    flex-direction: column-reverse !important;
+    gap: 12px !important;
+  }
+
+  .website-brief-back-button,
+  .website-brief-button-container button {
+    width: 100% !important;
+    min-width: 100% !important;
+  }
+
+  .website-brief-form-card h3 {
+    font-size: 24px !important;
+    line-height: 1.1 !important;
+  }
+
+  .website-brief-form-card p {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* --- Website Design Brief Form Typography & Grid Fixes --- */
+
+@media (max-width: 768px) {
+  .website-brief-form-card h3 {
+    line-height: 1.3 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .website-brief-step-item div:last-of-type div:first-of-type {
+    line-height: 1.4 !important;
+    margin-top: 4px !important;
+  }
+
+  .website-brief-pages-grid {
+    gap: 10px !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .website-brief-pages-item {
+    padding: 12px 10px !important;
+    gap: 8px !important;
+    min-height: 48px !important;
+    align-items: center !important;
+  }
+
+  .website-brief-pages-label {
+    font-size: 12px !important;
+    line-height: 1.2 !important;
+    word-break: normal !important;
+    white-space: normal !important;
+    hyphens: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .website-brief-pages-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .website-brief-pages-label {
+    font-size: 12px !important;
+  }
+}
+
+/* --- Mobile App Brief Form Styling --- */
+
+@media (max-width: 768px) {
+  .mobile-app-brief-steps-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 30px !important;
+  }
+
+  .mobile-app-brief-step-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    min-width: 140px !important;
+  }
+
+  .mobile-app-brief-step-item div:first-of-type {
+    width: 50px !important;
+    height: 50px !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .mobile-app-brief-step-item svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .mobile-app-brief-step-item div:last-of-type div:first-of-type {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+  .mobile-app-brief-step-item.active > div:first-child {
+    background: #006aff !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 106, 255, 0.5) !important;
+  }
+
+  .mobile-app-brief-step-item.active > div:last-child div:first-child {
+    color: #fff !important;
+    font-weight: 900 !important;
+  }
+}
+
+/* --- Mobile App Brief Step Text Improvements --- */
+
+@media (max-width: 768px) {
+  .mobile-app-brief-step-item div:last-of-type {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin-top: 8px !important;
+    width: 100% !important;
+  }
+
+  .mobile-app-brief-step-item div:last-of-type div:first-of-type {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.4px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .mobile-app-brief-step-item div:last-of-type div:last-of-type {
+    font-size: 11px !important;
+    opacity: 0.7 !important;
+    margin-top: 1px !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .mobile-app-brief-step-item {
+    min-width: 120px !important;
+  }
+
+  .mobile-app-brief-step-item div:first-of-type {
+    width: 45px !important;
+    height: 45px !important;
+  }
+
+  .mobile-app-brief-step-item svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .mobile-app-brief-step-item div:last-of-type div:first-of-type {
+    font-size: 9px !important;
+    max-width: 90px !important;
+  }
+}
+
+/* --- Logo Design Brief Form Styling --- */
+
+@media (max-width: 768px) {
+  .logo-brief-steps-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 25px !important;
+    padding: 0 16px !important;
+  }
+
+  .logo-brief-step-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    min-width: 90px !important;
+  }
+
+  .logo-brief-step-item div:first-of-type {
+    width: 50px !important;
+    height: 50px !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .logo-brief-step-item svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .logo-brief-step-item div:last-of-type {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+  }
+
+  .logo-brief-step-item div:last-of-type div:first-of-type {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .logo-brief-step-item div:last-of-type div:last-of-type {
+    font-size: 11px !important;
+    opacity: 0.7 !important;
+    margin-top: 1px !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .logo-brief-step-item.active > div:first-child {
+    background: #006aff !important;
+    border: 2px solid rgba(255, 255, 255, 0.4) !important;
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 106, 255, 0.5) !important;
+  }
+
+  .logo-brief-step-item.active > div:last-child div:first-child {
+    color: #fff !important;
+    font-weight: 900 !important;
+  }
+
+  .logo-brief-title {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+  }
+
+  .logo-brief-subtitle {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  .logo-brief-button-container {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .logo-brief-back-button {
+    min-width: 120px !important;
+  }
+
+  .logo-brief-upload-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .logo-brief-upload-row span {
+    margin-left: 0 !important;
+    text-align: center !important;
+  }
+
+  .logo-brief-dropzone {
+    height: auto !important;
+    min-height: 200px !important;
+    padding: 24px 16px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo-brief-steps-container {
+    gap: 15px !important;
+  }
+
+  .logo-brief-step-item {
+    min-width: 80px !important;
+  }
+
+  .logo-brief-step-item div:first-of-type {
+    width: 45px !important;
+    height: 45px !important;
+  }
+
+  .logo-brief-step-item svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .logo-brief-step-item div:last-of-type div:first-of-type {
+    font-size: 9px !important;
+  }
+
+  .logo-brief-button-container {
+    flex-direction: column !important;
+  }
+}
+
+/* --- Contact Us Page Mobile Responsiveness --- */
+
+@media (max-width: 768px) {
+  /* Hero Section */
+  .contact-us-hero-title {
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+    padding: 0 16px !important;
+  }
+
+  .contact-us-hero-subtitle {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Form Section */
+  .contact-us-form-section {
+    grid-template-columns: 1fr !important;
+    padding: 2rem 1rem 3rem !important;
+    gap: 32px !important;
+  }
+
+  .contact-us-section-title {
+    font-size: 36px !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+  }
+
+  .contact-us-form-section p {
+    text-align: center !important;
+  }
+
+  /* Contact Info Strip */
+  .contact-info-strip .wrap {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    text-align: center !important;
+  }
+
+  .contact-info-strip .wrap > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .contact-info-strip .wrap > div > div {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* Testimonials */
+  .contact-us-testimonials {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    max-height: none !important;
+    padding: 40px 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-us-hero-title {
+    font-size: 24px !important;
+  }
+
+  .contact-us-hero-subtitle {
+    font-size: 24px !important;
+  }
+
+  .contact-us-section-title {
+    line-height: 1.5 !important;
+    font-size: 28px !important;
+  }
+}
+
+/* --- FAQ Section Spacing Refinements --- */
+/* Tighter line-height for FAQ headings */
+.faq-frequently,
+.faq-questions {
+  line-height: 1.1 !important;
+  /* Tighter than 1.25 default */
+}
+
+@media (max-width: 768px) {
+  /* Remove excessive indentation on mobile */
+  .faq-questions {
+    margin-left: 0 !important;
+  }
+}
+
+/* ========================================
+   About Us Page - Base Styles (Desktop Default)
+   ======================================== */
+.about-us-page-wrapper .about-us-hero-title {
+  font-size: 50px;
+  line-height: 1.5;
+}
+
+.about-us-page-wrapper .about-us-hero-subtitle {
+  font-size: 50px;
+  line-height: 1.05;
+}
+
+.about-us-page-wrapper .about-us-section-title {
+  font-size: 42px !important;
+  line-height: 1.6 !important;
+  word-spacing: 0.1em;
+}
+
+.about-us-page-wrapper .about-us-content-section {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(20px, 4vw, 64px);
+  padding: 4rem 2rem 5rem;
+}
+
+/* ========================================
+   About Us Page - Mobile Responsive Styles
+   ======================================== */
+@media (max-width: 768px) {
+  /* Hero Section Mobile */
+  .about-us-page-wrapper .about-us-hero-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+  }
+
+  .about-us-page-wrapper .about-us-hero-subtitle {
+    font-size: 32px !important;
+    line-height: 1.1 !important;
+  }
+
+  .about-us-page-wrapper .about-us-section-title {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .about-us-page-wrapper .about-us-content-section {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    text-align: center !important;
+    padding: 2rem 1rem !important;
+    gap: 2rem !important;
+  }
+
+  .about-us-page-wrapper .about-us-content-section > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  .about-us-page-wrapper .about-us-content-section > div:last-child {
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Mission Section Mobile */
+  .about-us-mission-section {
+    padding: 5rem 1.5rem !important;
+    margin-top: 0 !important;
+    text-align: center !important;
+  }
+
+  .about-us-mission-section > div > div.flex {
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  /* Mobile: image first (on top), text second (below) */
+  .about-us-mission-section > div > div.flex > div:first-child {
+    order: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div:last-child {
+    order: 2 !important;
+    display: block !important;
+    text-align: center !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+
+  /* Heading styling */
+  .about-us-mission-section h2 {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    margin-bottom: 1rem !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .about-us-mission-section p {
+    text-align: center !important;
+    margin-inline: auto !important;
+    font-size: 16px !important;
+    display: block !important;
+  }
+
+  /* Why Section Mobile — equal spacing top/bottom */
+  .about-us-why-section {
+    padding: 5rem 1.5rem !important;
+    margin-top: 0 !important;
+  }
+
+  /* Why Section Mobile - Let Tailwind handle flex */
+
+  .about-us-why-section > div > div.flex {
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .about-us-why-section > div > div.flex > div {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+  }
+
+  .about-us-why-section > div > div.flex > div:last-child {
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .about-us-why-title {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  .about-us-why-section .flex-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    padding-left: 10px !important;
+    gap: 8px !important;
+  }
+
+  /* Fix SVG arrow icons to identical size and proper alignment */
+  .about-us-why-section .flex-row svg,
+  .about-us-why-section .space-y-3 svg {
+    width: 12px !important;
+    height: 12px !important;
+    min-width: 12px !important;
+    min-height: 12px !important;
+    flex-shrink: 0 !important;
+    margin-top: 5px !important;
+  }
+
+  .about-us-why-section span {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    flex: 1 !important;
+  }
+
+  /* Experience Section Mobile */
+  .about-us-experience-section {
+    padding: 5rem 1.5rem !important;
+  }
+
+  /* MobileUIUX (Why Custom) Section Mobile */
+  .about-us-why-custom-section {
+    padding: 0 !important;
+  }
+
+  .about-us-why-custom-section > div {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  .about-us-experience-section h2 {
+    font-size: 32px !important;
+    text-align: center !important;
+  }
+
+  .about-us-experience-section .flex-shrink-0 {
+    width: 220px !important;
+    height: 160px !important;
+  }
+
+  /* Testimonials Section Mobile */
+  .about-us-testimonials-section {
+    margin: 0 !important;
+    padding: 2.5rem 1.5rem !important;
+    border-radius: 0 !important;
+  }
+
+  .about-us-testimonials-section h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  .about-us-testimonials-section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+
+  /* FAQ Section Mobile */
+  .about-us-page-wrapper .faq-questions {
+    font-size: 32px !important;
+    line-height: 1.1 !important;
+  }
+
+  .about-us-page-wrapper .faq-frequently {
+    font-size: 32px !important;
+    line-height: 1.1 !important;
+  }
+
+  /* FAQ section equal top/bottom spacing */
+  #faq {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  /* FAQ layout: stack image on top, accordion below */
+  #faq .faq-layout-columns {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2rem !important;
+  }
+
+  #faq .faq-image-wrapper {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+
+  #faq .faq-right-column {
+    order: 2 !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  #faq .faq-accordion-container {
+    max-width: 100% !important;
+  }
+
+  #faq .faq-card {
+    padding: 16px 20px !important;
+    text-align: left !important;
+  }
+
+  #faq .faq-question-text {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  #faq .faq-answer-text {
+    font-size: 14px !important;
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-us-page-wrapper .about-us-hero-title {
+    font-size: 24px !important;
+  }
+
+  .about-us-page-wrapper .about-us-hero-subtitle {
+    font-size: 24px !important;
+  }
+
+  .about-us-page-wrapper .about-us-section-title {
+    font-size: 24px !important;
+  }
+
+  .about-us-mission-title {
+    font-size: 28px !important;
+  }
+
+  .about-us-why-title {
+    font-size: 28px !important;
+  }
+
+  .about-us-page-wrapper .faq-questions {
+    font-size: 32px !important;
+  }
+}
+
+/* ========================================
+   About Us Page - Desktop/Laptop Layout Lock
+   Hero grid from 769px; Mission/Why two-column only from 1024px (tablet stacks)
+   ======================================== */
+
+/* Tablet: stack Mission + Why — 50% + 48px gap was unreadable at 769–1023px */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .about-us-mission-section > div > div.flex {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 2rem !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    max-width: 100% !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div:first-child {
+    order: 2 !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div:last-child {
+    order: 1 !important;
+  }
+
+  .about-us-why-section > div > div.flex {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 2rem !important;
+  }
+
+  .about-us-why-section > div > div.flex > div {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (min-width: 769px) {
+  /* Hero Section - Maintain 2-column grid */
+  .about-us-page-wrapper .about-us-content-section {
+    display: grid !important;
+    grid-template-columns: 1.05fr 0.95fr !important;
+    text-align: left !important;
+  }
+
+  .about-us-page-wrapper .about-us-content-section div:first-child {
+    display: block !important;
+    text-align: left !important;
+  }
+
+  /* Section Title in Hero lower content */
+  .about-us-page-wrapper .about-us-section-title {
+    font-size: 48px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+    font-family: Boldonse, Arial, sans-serif !important;
+    text-transform: uppercase !important;
+    letter-spacing: -0.5px !important;
+    font-weight: 900 !important;
+  }
+
+  /* Experience Section */
+  .about-us-experience-section h2 {
+    text-align: left !important;
+  }
+
+  /* Testimonials Section */
+  .about-us-testimonials-section h1 {
+    text-align: left !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Ensure all About Us sections have equal top/bottom spacing on laptop/desktop */
+  /* Target the inner container div since that's where py-20 lg:py-28 lives */
+  .about-us-mission-section > div,
+  .about-us-why-custom-section > div,
+  .about-us-experience-section > .container,
+  .about-us-experience-section > div {
+    padding-top: 7rem !important;
+    padding-bottom: 7rem !important;
+  }
+
+  .about-us-testimonials-section {
+    height: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  #faq {
+    padding-top: 7rem !important;
+    padding-bottom: 7rem !important;
+  }
+
+  /* MobileUIUX Section - Text LEFT, Image RIGHT (side-by-side on laptop) */
+  .about-us-why-custom-section > div > div {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 48px !important;
+  }
+
+  .about-us-why-custom-section > div > div > div:first-child {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    order: 1 !important;
+  }
+
+  .about-us-why-custom-section > div > div > div:last-child {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    order: 2 !important;
+  }
+
+  /* Mission Section - Image LEFT, Text RIGHT */
+  .about-us-mission-section > div > div.flex {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 48px !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div:first-child {
+    order: 1 !important;
+  }
+
+  .about-us-mission-section > div > div.flex > div:last-child {
+    order: 2 !important;
+  }
+
+  .about-us-mission-section {
+    text-align: left !important;
+  }
+
+  .about-us-mission-title {
+    font-size: 64px !important;
+    line-height: 1.1 !important;
+    text-align: left !important;
+    font-family: Boldonse, Arial, sans-serif !important;
+    text-transform: uppercase !important;
+    letter-spacing: -0.5px !important;
+    font-weight: 900 !important;
+  }
+
+  .about-us-mission-section p {
+    text-align: left !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Why Section - Text LEFT, Image RIGHT */
+  .about-us-why-section > div > div.flex {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 48px !important;
+  }
+
+  .about-us-why-section > div > div.flex > div {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+  }
+
+  .about-us-why-title {
+    font-size: 64px !important;
+    line-height: 1.1 !important;
+    text-align: left !important;
+    font-family: Boldonse, Arial, sans-serif !important;
+    text-transform: uppercase !important;
+    letter-spacing: -0.5px !important;
+    font-weight: 900 !important;
+  }
+
+  .about-us-why-section .flex-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .about-us-why-section .flex-row svg,
+  .about-us-why-section .space-y-3 svg {
+    flex-shrink: 0 !important;
+    margin-top: 6px !important;
+  }
+
+  .about-us-why-section span {
+    flex: 1 !important;
+  }
+}
+
+/* components/website-development-section/hero.css */
+
+.wd-hero-main {
+  min-height: 100svh;
+  background: radial-gradient(
+    1000px 600px at 50% -10%,
+    #16162f 0%,
+    #0b0b1a 35%,
+    #000 75%
+  );
+  color: #fff;
+  overflow: hidden;
+  font-family:
+    Boldonse,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+}
+
+/* ==== Top Center Section ==== */
+.wd-hero-top-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 18rem;
+  padding-bottom: 2.5rem;
+  text-align: center;
+}
+
+.wd-hero-bg-container {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wd-hero-bg-inner {
+  width: min(1200px, 100vw);
+  height: min(1200px, 150vw);
+  background-image: url("/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: blur(55px) saturate(140%);
+  opacity: 0.75;
+  transform: translateY(-5%);
+  mix-blend-mode: screen;
+}
+
+.wd-hero-h1 {
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+  font-size: 50px;
+  font-family:
+    Boldonse,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  margin: 0;
+}
+
+.wd-hero-h2 {
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  line-height: 1.05;
+  font-size: 50px;
+  color: #3a82f7;
+  margin-top: 0.4rem;
+  font-family:
+    Boldonse,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  margin-bottom: 0.3rem;
+}
+
+.wd-hero-btn-wrapper {
+  margin-top: 1.2rem;
+}
+
+.wd-hero-btn {
+  height: 58px;
+  padding: 0 20px;
+  gap: 4px;
+  background-color: #ffffff;
+  border-radius: 27px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(
+    45deg,
+    #ffffff 0%,
+    #ffffff 50%,
+    #3444da 50%,
+    #3444da 100%
+  );
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition:
+    all 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+    background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family:
+    Boldonse,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+}
+
+.wd-hero-btn:hover {
+  background-position: 100% 100%;
+}
+
+.wd-hero-btn-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 22px;
+  color: #000000;
+}
+
+.wd-hero-btn:hover .wd-hero-btn-text {
+  color: #ffffff;
+}
+
+.wd-hero-btn-arrow {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    #3444da 0%,
+    #3444da 50%,
+    #ffffff 50%,
+    #ffffff 100%
+  );
+  background-size: 300% 300%;
+  background-position: 0% 0%;
+  transition:
+    all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-position 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wd-hero-btn:hover .wd-hero-btn-arrow {
+  background-position: 100% 100%;
+}
+
+.wd-hero-btn-svg {
+  transform: rotate(0deg);
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.wd-hero-btn-path {
+  stroke: white;
+  transition: stroke 0.8s;
+}
+
+.wd-hero-btn:hover .wd-hero-btn-path {
+  stroke: #3444da;
+}
+
+/* ==== Lower Content ==== */
+.wd-hero-lower-section {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 4rem 2rem 5rem;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(20px, 4vw, 64px);
+  align-items: center;
+}
+
+.wd-hero-h3 {
+  font-size: 50px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+  margin: 0;
+  font-family:
+    Boldonse,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+}
+
+.wd-hero-h3-span {
+  color: #3a82f7;
+  font-family:
+    Boldonse,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+}
+
+.wd-hero-p {
+  color: #fff;
+  font-size: clamp(18px, 1.25vw, 17px);
+  line-height: 1.85;
+  max-width: 760px;
+  margin-top: 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+}
+
+.wd-hero-right-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.wd-hero-blur-circle {
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: #000;
+  filter: blur(90px);
+  opacity: 0.8;
+}
+
+.wd-hero-img-inner {
+  position: relative;
+  width: min(95%, 840px);
+  aspect-ratio: 1/1;
+}
+
+/* ==== MOBILE RESPONSIVE ==== */
+@media (max-width: 768px) {
+  .wd-hero-top-section {
+    padding-top: 10rem;
+    /* Reduced from 18rem */
+    padding-bottom: 2rem;
+  }
+
+  .wd-hero-h1 {
+    font-size: 36px;
+    /* Reduced from 50px */
+  }
+
+  .wd-hero-h2 {
+    font-size: 28px;
+    /* Reduced from 50px */
+    line-height: 1.2;
+  }
+
+  .wd-hero-lower-section {
+    grid-template-columns: 1fr;
+    /* Stack columns */
+    padding: 2rem 1.5rem;
+    gap: 3rem;
+    text-align: center;
+    /* Center align text on mobile */
+  }
+
+  .wd-hero-h3 {
+    font-size: 32px;
+    /* Reduced from 50px */
+  }
+
+  .wd-hero-p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .wd-hero-right-visual {
+    order: -1;
+    /* Optional: move image above text? User didn't ask, but typical. I'll stick to default or just let it be below. Let's keep it below as per DOM order usually unless specifically requested. */
+    /* order: -1; actually creates a nice visual flow: Hero Title -> Image -> Text. 
+       But here it's "Lower Content". 
+       DOM order: Text then Visual. 
+       If I stack, Text then Visual. That's fine.
+    */
+    width: 100%;
+  }
+
+  .wd-hero-blur-circle {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1/1;
+  }
+}
+
+/* ===== SEO PAGE UNIFIED BULLET LIST STYLES ===== */
+/* Consistent bullet icon alignment across all sections */
+
+.seo-bullet-item {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.seo-bullet-icon {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  margin-top: 5px;
+  /* Aligns icon with first line of text */
+}
+
+.seo-bullet-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.seo-bullet-text {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .seo-bullet-text {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .seo-bullet-item {
+    gap: 10px;
+  }
+
+  .seo-bullet-icon {
+    width: 12px;
+    height: 12px;
+    margin-top: 4px;
+  }
+
+  .seo-bullet-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .seo-bullet-text {
+    font-size: 16px;
+  }
+}
+
+/* ===== SEO PROCESS SECTION MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is completely preserved - only mobile affected */
+
+/* Hide mobile connectors by default (desktop) */
+.seo-process-mobile-connector {
+  display: none;
+}
+
+/* Desktop SVG connectors visible by default */
+.seo-process-desktop-svg {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  /* Hide desktop SVG connectors on mobile */
+  .seo-process-desktop-svg {
+    display: none !important;
+  }
+
+  /* Flow container adjustments */
+  .seo-process-flow-container {
+    min-height: auto !important;
+    padding: 0 16px !important;
+  }
+
+  /* Stack all rows vertically - override inline styles */
+  .seo-process-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .seo-process-top-row {
+    margin-bottom: 0 !important;
+  }
+
+  /* Card wrapper styling for vertical layout */
+  .seo-process-card-wrapper {
+    flex: none !important;
+    width: 100% !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* Reorder cards on mobile for correct flow:
+     1. Research & Audit
+     2. Strategy  
+     3. On-Page/Technical Optimization
+     4. Content/Keywords
+     5. Link Building
+     6. Reporting and Growth
+  */
+  .seo-process-top-row .seo-process-card-wrapper:nth-child(1) {
+    order: 1;
+  }
+
+  .seo-process-top-row .seo-process-card-wrapper:nth-child(2) {
+    order: 2;
+  }
+
+  .seo-process-top-row .seo-process-card-wrapper:nth-child(3) {
+    order: 3;
+  }
+
+  .seo-process-bottom-row .seo-process-card-4 {
+    order: 4;
+  }
+
+  .seo-process-bottom-row .seo-process-card-5 {
+    order: 5;
+  }
+
+  .seo-process-bottom-row .seo-process-card-6 {
+    order: 6;
+  }
+
+  /* Card styling on mobile */
+  .seo-process-card {
+    height: auto !important;
+    min-height: 160px;
+    padding: 24px 20px !important;
+    width: 100%;
+  }
+
+  .seo-process-card h3 {
+    font-size: 18px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .seo-process-card p {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Mobile connector lines - vertical flow */
+  .seo-process-mobile-connector {
+    display: block !important;
+    width: 3px;
+    height: 40px;
+    background-color: #ffffff;
+    margin: 0 auto;
+  }
+
+  /* Hide connector on last card */
+  .seo-process-card-6 .seo-process-mobile-connector {
+    display: none !important;
+  }
+
+  /* Section heading adjustments */
+  .seo-process-heading h2 {
+    font-size: 28px !important;
+    padding: 0 16px;
+  }
+
+  .seo-process-heading p {
+    font-size: 14px !important;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .seo-process-card {
+    min-height: 140px;
+    padding: 20px 16px !important;
+  }
+
+  .seo-process-card h3 {
+    font-size: 16px !important;
+  }
+
+  .seo-process-card p {
+    font-size: 13px !important;
+  }
+
+  .seo-process-mobile-connector {
+    height: 32px;
+  }
+
+  .seo-process-heading h2 {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .seo-process-card h3 {
+    font-size: 15px !important;
+  }
+
+  .seo-process-card p {
+    font-size: 12px !important;
+  }
+
+  .seo-process-mobile-connector {
+    height: 28px;
+  }
+
+  .seo-process-heading h2 {
+    font-size: 22px !important;
+  }
+}
+
+/* ===== SEO PAGE COMPREHENSIVE MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is completely preserved - only mobile affected */
+
+@media (max-width: 768px) {
+  /* ===== HERO SECTION MOBILE ===== */
+  .seo-hero-main {
+    min-height: auto !important;
+  }
+
+  .seo-hero-top-section {
+    padding-top: 10rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .seo-hero-top-section h2 {
+    font-size: 32px !important;
+    line-height: 1.3 !important;
+  }
+
+  .seo-hero-lower-section {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+    padding: 2rem 1rem 3rem !important;
+  }
+
+  .seo-hero-lower-section h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center;
+  }
+
+  .seo-hero-lower-section p {
+    font-size: 16px !important;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .seo-hero-visual {
+    order: -1;
+  }
+
+  .seo-hero-visual > div {
+    width: 100% !important;
+    max-width: 300px !important;
+    margin: 0 auto;
+  }
+
+  /* ===== TWO-COLUMN SECTIONS MOBILE ===== */
+  /* Affects: Prototype Design, Android Design, Custom UI/UX, Mobile UI/UX, Benefits of Working, Trusted Ecommerce */
+
+  .seo-content-section .grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px !important;
+  }
+
+  .seo-content-section .lg\:col-span-6,
+  .seo-content-section .lg\:col-span-5 {
+    width: 100% !important;
+    text-align: center;
+  }
+
+  .seo-content-section h2 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+
+  .seo-content-section h3 {
+    font-size: 18px !important;
+  }
+
+  .seo-content-section p {
+    font-size: 15px !important;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .seo-content-section .space-y-3 {
+    text-align: left;
+  }
+
+  /* Image container adjustments */
+  .seo-content-section .relative.w-full.max-w-\[500px\] {
+    max-width: 280px !important;
+    height: 250px !important;
+    margin: 0 auto;
+  }
+
+  /* ===== MOBILE APP DESIGN TRENDS SECTION (Best SEO / Affordable SEO) ===== */
+  .seo-trends-section .grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 40px !important;
+  }
+
+  /* Hide the vertical divider on mobile */
+  .seo-trends-section .bg-\[white\].w-\[1px\] {
+    display: none !important;
+  }
+
+  .seo-trends-section h2 {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    text-align: center;
+  }
+
+  .seo-trends-section p {
+    font-size: 15px !important;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* General section container adjustments */
+  .seo-content-section > div,
+  .seo-trends-section > div {
+    padding: 2rem 1rem !important;
+  }
+
+  /* Nested container padding fix */
+  .seo-trends-section > div > div {
+    padding: 1rem 0 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .seo-hero-top-section {
+    padding-top: 8rem !important;
+  }
+
+  .seo-hero-top-section h2 {
+    font-size: 26px !important;
+  }
+
+  .seo-hero-lower-section h1 {
+    font-size: 24px !important;
+  }
+
+  .seo-content-section h2,
+  .seo-trends-section h2 {
+    font-size: 24px !important;
+  }
+
+  .seo-content-section .relative.w-full.max-w-\[500px\] {
+    max-width: 240px !important;
+    height: 220px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .seo-hero-top-section h2 {
+    font-size: 22px !important;
+  }
+
+  .seo-hero-lower-section h1 {
+    font-size: 20px !important;
+  }
+
+  .seo-content-section h2,
+  .seo-trends-section h2 {
+    font-size: 20px !important;
+  }
+
+  .seo-content-section p,
+  .seo-trends-section p,
+  .seo-hero-lower-section p {
+    font-size: 14px !important;
+  }
+}
+
+/* ===== SEO CTA SECTION (START RANKING HIGHER TODAY) MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .seo-cta-section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-inline: 0 !important;
+    padding: 3rem 1rem !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Override the Tailwind w-[1240px] class */
+  .seo-cta-section .seo-cta-content,
+  .seo-cta-section .w-\[1240px\],
+  .seo-cta-section [class*="w-[1240px]"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 1rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .seo-cta-section .seo-cta-text,
+  .seo-cta-section [class*="w-[1240px]"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .seo-cta-section h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    max-width: 100% !important;
+    padding: 0 0.5rem;
+    word-wrap: break-word !important;
+  }
+
+  .seo-cta-section p {
+    font-size: 15px !important;
+    max-width: 100% !important;
+    padding: 0 0.5rem;
+    word-wrap: break-word !important;
+  }
+
+  /* Button adjustments */
+  .seo-cta-section button {
+    margin-bottom: 20px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .seo-cta-section {
+    padding: 2rem 0.75rem !important;
+  }
+
+  .seo-cta-section h1 {
+    font-size: 24px !important;
+  }
+
+  .seo-cta-section p {
+    font-size: 14px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .seo-cta-section h1 {
+    font-size: 20px !important;
+  }
+
+  .seo-cta-section p {
+    font-size: 13px !important;
+  }
+}
+
+/* ===== SEO LOCAL SECTION (BEST LOCAL SEO SERVICES) MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .seo-local-section {
+    padding: 2rem 1rem !important;
+    margin-top: 30px !important;
+  }
+
+  .seo-local-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+  }
+
+  .seo-local-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    order: unset !important;
+  }
+
+  /* Image container - show second on mobile */
+  .seo-local-grid > div:first-child {
+    order: 2 !important;
+  }
+
+  /* Text container - show first on mobile */
+  .seo-local-grid > div:last-child {
+    order: 1 !important;
+  }
+
+  .seo-local-grid > div:first-child > div {
+    max-width: 280px !important;
+    height: 250px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Text container */
+  .seo-local-section h2 {
+    font-size: 28px !important;
+    text-align: center !important;
+    line-height: 1.2 !important;
+  }
+
+  .seo-local-section p {
+    font-size: 15px !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .seo-local-section h2 {
+    font-size: 24px !important;
+  }
+
+  .seo-local-section p {
+    font-size: 14px !important;
+  }
+
+  .seo-local-grid > div:first-child > div {
+    max-width: 240px !important;
+    height: 200px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .seo-local-section h2 {
+    font-size: 20px !important;
+  }
+
+  .seo-local-section p {
+    font-size: 13px !important;
+  }
+}
+
+/* ===== MERCHANDISE DESIGN PAGE MOBILE STYLES ===== */
+/* Mobile-only styles to ensure proper responsiveness */
+/* Desktop/laptop layouts remain completely unchanged */
+
+@media (max-width: 767px) {
+  /* ----- Hero Section Lower Content ----- */
+  .merch-hero-lower {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    padding: 2rem 1.25rem 3rem !important;
+    gap: 2rem !important;
+    box-sizing: border-box !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .merch-hero-text {
+    order: 1 !important;
+    text-align: center !important;
+  }
+
+  .merch-hero-text h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .merch-hero-text p {
+    font-size: 15px !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .merch-hero-visual {
+    order: 2 !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    margin: 0 auto !important;
+  }
+
+  .merch-hero-visual > div:first-child {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .merch-hero-visual > div:last-child {
+    width: 100% !important;
+    max-width: 280px !important;
+    height: auto !important;
+    aspect-ratio: 1/1 !important;
+    margin: 0 auto !important;
+  }
+
+  /* ----- Prototype Design Section ----- */
+  .merch-prototype-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .merch-prototype-grid > div:first-child {
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  .merch-prototype-grid > div:last-child {
+    order: 1 !important;
+    text-align: center !important;
+  }
+
+  .merch-prototype-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .merch-prototype-section h3 {
+    font-size: 18px !important;
+    text-align: center !important;
+  }
+
+  .merch-prototype-section p {
+    font-size: 15px !important;
+    text-align: center !important;
+  }
+
+  .merch-prototype-grid > div:first-child > div {
+    max-width: 280px !important;
+    height: 250px !important;
+    margin: 0 auto !important;
+  }
+
+  /* ----- Features Section ----- */
+  .merch-features-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .merch-features-section header p {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+
+  .merch-features-section h3 {
+    font-size: 22px !important;
+    /* Slightly reduced for better hierarchy */
+    text-align: left !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .merch-features-section section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+  }
+
+  /* ----- Android Design Section ----- */
+  .merch-android-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .merch-android-grid > div:first-child {
+    order: 1 !important;
+    text-align: center !important;
+  }
+
+  .merch-android-grid > div:last-child {
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  .merch-android-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .merch-android-section p {
+    font-size: 15px !important;
+    text-align: center !important;
+  }
+
+  .merch-android-grid > div:last-child > div {
+    max-width: 280px !important;
+    height: 250px !important;
+    margin: 0 auto !important;
+  }
+
+  /* ----- Mobile UI/UX Section ----- */
+  .merch-uiux-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .merch-uiux-grid > div:first-child {
+    order: 1 !important;
+    text-align: center !important;
+  }
+
+  .merch-uiux-grid > div:nth-child(2) {
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  .merch-uiux-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .merch-uiux-section h3 {
+    font-size: 16px !important;
+    text-align: center !important;
+    padding: 0 1rem !important;
+  }
+
+  .merch-uiux-grid > div:nth-child(2) > div {
+    max-width: 280px !important;
+    height: 250px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Bullet list items centering for all merch sections */
+  .merch-prototype-section .seo-bullet-item,
+  .merch-android-section .space-y-3 > div,
+  .merch-uiux-section .space-y-3 > div {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+/* Smaller mobile adjustments */
+@media (max-width: 480px) {
+  .merch-hero-text h1 {
+    font-size: 24px !important;
+  }
+
+  .merch-prototype-section h2,
+  .merch-android-section h2 {
+    font-size: 24px !important;
+  }
+
+  .merch-uiux-section h2 {
+    font-size: 22px !important;
+  }
+
+  .merch-features-section header p {
+    font-size: 24px !important;
+  }
+
+  .merch-hero-visual > div:last-child,
+  .merch-prototype-grid > div:first-child > div,
+  .merch-android-grid > div:last-child > div,
+  .merch-uiux-grid > div:nth-child(2) > div {
+    max-width: 240px !important;
+    height: 220px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .merch-hero-text h1 {
+    font-size: 20px !important;
+  }
+
+  .merch-prototype-section h2,
+  .merch-android-section h2 {
+    font-size: 20px !important;
+  }
+
+  .merch-uiux-section h2 {
+    font-size: 18px !important;
+  }
+
+  .merch-features-section header p {
+    font-size: 20px !important;
+  }
+}
+
+/* ===== MERCHANDISE HERO TOP SECTION MOBILE ===== */
+@media (max-width: 767px) {
+  .merch-hero-top-section {
+    padding-top: 10rem !important;
+    padding-bottom: 1.5rem !important;
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .merch-hero-top-section h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .merch-hero-top-section h2 {
+    font-size: 24px !important;
+    line-height: 1.2 !important;
+  }
+
+  .merch-hero-top-section button {
+    height: 50px !important;
+    padding: 0 16px !important;
+  }
+
+  .merch-hero-top-section button span {
+    font-size: 15px !important;
+  }
+
+  .merch-hero-top-section .arrow-container {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .merch-hero-top-section .arrow-container svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .merch-hero-top-section {
+    padding-top: 8rem !important;
+  }
+
+  .merch-hero-top-section h1 {
+    font-size: 24px !important;
+  }
+
+  .merch-hero-top-section h2 {
+    font-size: 20px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .merch-hero-top-section h1 {
+    font-size: 20px !important;
+  }
+
+  .merch-hero-top-section h2 {
+    font-size: 18px !important;
+  }
+}
+
+/* ===== MERCHANDISE EXPERIENCE SECTION MOBILE ===== */
+@media (max-width: 767px) {
+  .merch-experience-section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .merch-experience-section .relative.py-16 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  /* Reduce logo card size on mobile */
+  .merch-experience-marquee > div {
+    width: 180px !important;
+    height: 140px !important;
+    gap: 40px !important;
+  }
+
+  .merch-experience-marquee .flex-shrink-0 {
+    width: 180px !important;
+    height: 140px !important;
+  }
+
+  .merch-experience-marquee .flex-shrink-0 > div {
+    padding: 1rem !important;
+  }
+
+  .merch-experience-marquee img {
+    max-height: 3rem !important;
+  }
+
+  /* Reduce gradient overlays */
+  .merch-experience-section .w-24 {
+    width: 3rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .merch-experience-marquee .flex-shrink-0 {
+    width: 150px !important;
+    height: 120px !important;
+  }
+}
+
+/* ===== MERCHANDISE TESTIMONIALS SECTION MOBILE ===== */
+@media (max-width: 767px) {
+  .merch-testimonials-section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-inline: 0 !important;
+    padding: 2.5rem 1rem !important;
+    max-height: none !important;
+  }
+
+  .merch-testimonials-section > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .merch-testimonials-content {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .merch-testimonials-section h1 {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    max-width: 100% !important;
+  }
+
+  .merch-testimonials-section p {
+    font-size: 15px !important;
+    max-width: 100% !important;
+    padding: 0 0.5rem !important;
+  }
+
+  .merch-testimonials-section button {
+    height: 50px !important;
+    padding: 0 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .merch-testimonials-section button span {
+    font-size: 14px !important;
+  }
+
+  .merch-testimonials-section .arrow-container {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .merch-testimonials-section .arrow-container svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .merch-testimonials-section h1 {
+    font-size: 22px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .merch-testimonials-section h1 {
+    font-size: 20px !important;
+  }
+
+  .merch-testimonials-section p {
+    font-size: 13px !important;
+  }
+}
+
+/* ===== MERCHANDISE FAQ SECTION MOBILE ===== */
+@media (max-width: 767px) {
+  #testimonials {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+    margin: 0 !important;
+  }
+
+  .faq-header {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 1rem !important;
+  }
+
+  .faq-header > div {
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+
+  .faq-questions {
+    margin-left: 0 !important;
+    text-align: center !important;
+  }
+
+  .faq-gif {
+    margin: 0 auto !important;
+    top: 10px !important;
+  }
+
+  .faq-image-wrapper {
+    display: none !important;
+    /* Hide image on smaller screens to save space */
+  }
+
+  .faq-astronaut {
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  .faq-arrow-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+  }
+}
+
+/* Desktop default for first row margin */
+.ecom-process-row:first-of-type {
+  margin-bottom: 80px;
+}
+
+/* ===== E-COMMERCE PROCESS WORKFLOW SECTION MOBILE ===== */
+@media (max-width: 767px) {
+  .ecom-process-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-process-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .ecom-process-section > div > div > p {
+    font-size: 15px !important;
+    text-align: center !important;
+  }
+
+  /* Hide SVG desktop connectors on mobile */
+  .ecom-process-flow-svg {
+    display: none !important;
+  }
+
+  /* Stack cards vertically */
+  .ecom-process-row {
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 0 !important;
+    position: relative;
+    overflow: visible !important;
+  }
+
+  /* Inter-row connector: add after last card of first row */
+  .ecom-process-row:first-of-type .ecom-process-card-wrapper:last-child::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 30px;
+    background-color: #ffffff;
+    z-index: 5;
+  }
+
+  .ecom-process-row:first-of-type {
+    margin-bottom: 30px !important;
+  }
+
+  /* Remove margin from last card of first row so inter-row gap matches */
+  .ecom-process-row:first-of-type
+    .ecom-process-card-wrapper:last-child
+    .ecom-process-card {
+    margin-bottom: 0 !important;
+  }
+
+  .ecom-process-card-wrapper {
+    flex: none !important;
+    width: 100% !important;
+    position: relative;
+    margin-bottom: 0 !important;
+  }
+
+  /* Hide the spacer div */
+  .ecom-process-spacer {
+    display: none !important;
+  }
+
+  /* Mobile vertical connectors - pseudo-elements for cards connecting to previous */
+  .ecom-process-card-wrapper:not(:first-child)::before {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: -30px;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 30px;
+    background-color: #ffffff;
+    z-index: 5;
+  }
+
+  .ecom-process-card {
+    height: auto !important;
+    min-height: 120px !important;
+    padding: 1.5rem !important;
+    margin-bottom: 30px !important;
+  }
+
+  .ecom-process-card h3 {
+    font-size: 18px !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .ecom-process-card p {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Remove minHeight from flow container on mobile */
+  .ecom-process-section .relative.isolate {
+    min-height: auto !important;
+  }
+
+  /* Hide the spacer div on mobile */
+  .ecom-process-section .relative.isolate > div[style*="height: 40"] {
+    display: none !important;
+  }
+
+  .ecom-process-footer {
+    margin-top: 1rem !important;
+  }
+
+  .ecom-process-footer h6 {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Reorder cards on mobile for correct flow */
+  /* Top row: Research → Interactive → Custom (already in correct order) */
+  /* Bottom row: Testing first, then Launch - we need to swap their order */
+  .ecom-process-row:last-of-type .ecom-process-card-wrapper:first-child {
+    order: 2 !important;
+    /* Launch moves after Testing */
+  }
+
+  .ecom-process-row:last-of-type .ecom-process-card-wrapper:last-child {
+    order: 1 !important;
+    /* Testing comes first */
+  }
+}
+
+@media (max-width: 480px) {
+  .ecom-process-section h2 {
+    font-size: 24px !important;
+  }
+
+  .ecom-process-card h3 {
+    font-size: 16px !important;
+  }
+}
+
+/* ===== E-COMMERCE PAGE MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is completely preserved - only mobile affected */
+
+@media (max-width: 767px) {
+  /* ----- E-Commerce Hero Section ----- */
+  .ecom-hero-top-section {
+    padding-top: 10rem !important;
+    padding-bottom: 1.5rem !important;
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-hero-top-section h1,
+  .ecom-hero-top-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .ecom-hero-lower {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 2rem 1.25rem 3rem !important;
+    gap: 2rem !important;
+  }
+
+  .ecom-hero-lower > div {
+    width: 100% !important;
+    text-align: left !important;
+  }
+
+  .ecom-hero-lower > div:first-child {
+    order: 1 !important;
+  }
+
+  .ecom-hero-lower > div:last-child {
+    order: 2 !important;
+  }
+
+  .ecom-hero-lower h3 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .ecom-hero-lower p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* ----- Agency Intro Section ----- */
+  .ecom-agency-intro-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-agency-intro-section .ecom-agency-intro-grid,
+  .ecom-agency-intro-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .ecom-agency-intro-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ecom-agency-intro-grid > div:first-child {
+    order: 1 !important;
+  }
+
+  .ecom-agency-intro-grid > div:last-child {
+    order: 2 !important;
+  }
+
+  .ecom-agency-intro-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  .ecom-agency-intro-section p,
+  .ecom-agency-intro-section h6 {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  .ecom-agency-intro-section .seo-bullet-item {
+    justify-content: flex-start !important;
+  }
+
+  /* ----- Mobile UI/UX Section ----- */
+  .ecom-mobile-uiux-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-mobile-uiux-section .ecom-mobile-uiux-grid,
+  .ecom-mobile-uiux-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .ecom-mobile-uiux-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ecom-mobile-uiux-grid > div:first-child {
+    order: 1 !important;
+  }
+
+  .ecom-mobile-uiux-grid > div:last-child {
+    order: 2 !important;
+  }
+
+  .ecom-mobile-uiux-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  .ecom-mobile-uiux-section p {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  .ecom-mobile-uiux-section .seo-bullet-item {
+    justify-content: flex-start !important;
+  }
+
+  /* ----- Prototype Design Section ----- */
+  .ecom-prototype-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-prototype-section .ecom-prototype-grid,
+  .ecom-prototype-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .ecom-prototype-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    order: unset !important;
+  }
+
+  /* Text first on mobile, then image (DOM has image first) */
+  .ecom-prototype-grid > div:first-child {
+    order: 2 !important;
+  }
+
+  .ecom-prototype-grid > div:last-child {
+    order: 1 !important;
+  }
+
+  .ecom-prototype-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  .ecom-prototype-section p {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  .ecom-prototype-section .seo-bullet-item {
+    justify-content: flex-start !important;
+  }
+
+  /* ----- Custom UI/UX Section ----- */
+  .ecom-custom-uiux-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-custom-uiux-section .ecom-custom-uiux-grid,
+  .ecom-custom-uiux-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .ecom-custom-uiux-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ecom-custom-uiux-grid > div:first-child {
+    order: 1 !important;
+  }
+
+  .ecom-custom-uiux-grid > div:last-child {
+    order: 2 !important;
+  }
+
+  .ecom-custom-uiux-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  .ecom-custom-uiux-section > div > div > span {
+    font-size: 20px !important;
+    text-align: left !important;
+    display: block !important;
+    line-height: 1.4 !important;
+  }
+
+  .ecom-custom-uiux-section p {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  .ecom-custom-uiux-section .seo-bullet-item {
+    justify-content: flex-start !important;
+  }
+
+  /* ----- Trusted E-Commerce Section ----- */
+  .ecom-trusted-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-trusted-section .ecom-trusted-grid,
+  .ecom-trusted-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .ecom-trusted-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    order: unset !important;
+  }
+
+  /* Text first on mobile, then image (DOM has image first) */
+  .ecom-trusted-grid > div:first-child {
+    order: 2 !important;
+  }
+
+  .ecom-trusted-grid > div:last-child {
+    order: 1 !important;
+  }
+
+  .ecom-trusted-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  .ecom-trusted-section h3 {
+    font-size: 16px !important;
+    text-align: left !important;
+  }
+
+  .ecom-trusted-section p {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  .ecom-trusted-section .seo-bullet-item {
+    justify-content: flex-start !important;
+  }
+
+  /* ----- Benefits of Working Section ----- */
+  .ecom-benefits-section {
+    padding-inline: 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .ecom-benefits-section .ecom-benefits-grid,
+  .ecom-benefits-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2rem !important;
+  }
+
+  .ecom-benefits-grid > div {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .ecom-benefits-grid > div:first-child {
+    order: 1 !important;
+  }
+
+  .ecom-benefits-grid > div:last-child {
+    order: 2 !important;
+  }
+
+  .ecom-benefits-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+  }
+
+  .ecom-benefits-section p {
+    font-size: 15px !important;
+    text-align: left !important;
+  }
+
+  .ecom-benefits-section .seo-bullet-item {
+    justify-content: flex-start !important;
+  }
+
+  /* ----- Image containers on mobile ----- */
+  .ecom-agency-intro-grid > div .relative,
+  .ecom-mobile-uiux-grid > div .relative,
+  .ecom-prototype-grid > div .relative,
+  .ecom-custom-uiux-grid > div .relative,
+  .ecom-trusted-grid > div .relative,
+  .ecom-benefits-grid > div .relative {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 300px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .ecom-hero-top-section h1,
+  .ecom-hero-top-section h2,
+  .ecom-hero-lower h3,
+  .ecom-agency-intro-section h2,
+  .ecom-mobile-uiux-section h2,
+  .ecom-prototype-section h2,
+  .ecom-custom-uiux-section h2,
+  .ecom-trusted-section h2,
+  .ecom-benefits-section h2 {
+    font-size: 24px !important;
+  }
+
+  .ecom-custom-uiux-section > div > div > span {
+    font-size: 18px !important;
+  }
+}
+
+/* ===== COPYWRITING BULLET ICONS ===== */
+.copywriting-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.copywriting-bullet-icon {
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  min-height: 15px;
+  margin-top: 5px;
+}
+
+.copywriting-bullet-text {
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.copywriting-bullet-text strong {
+  font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  .copywriting-bullet-text {
+    font-size: 16px;
+  }
+
+  .copywriting-bullet-icon {
+    margin-top: 6px;
+  }
+}
+
+/* ===== COPYWRITING PROCESS WORKFLOW - MOBILE RESPONSIVE ===== */
+@media (max-width: 767px) {
+  /* Container adjustments */
+  .cw-process-flow-container {
+    min-height: auto !important;
+    padding: 0 !important;
+  }
+
+  /* Hide desktop SVG connectors on mobile */
+  .cw-process-svg-connectors {
+    display: none !important;
+  }
+
+  /* Stack rows vertically */
+  .cw-process-row {
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .cw-process-row-top {
+    margin-bottom: 0 !important;
+  }
+
+  /* Card wrapper - position relative for flow lines */
+  .cw-process-card-wrapper {
+    position: relative;
+    flex: none !important;
+    width: 100% !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Card styling */
+  .cw-process-card {
+    height: auto !important;
+    min-height: 120px;
+    margin-bottom: 30px !important;
+  }
+
+  /* All card wrappers get flow lines by default */
+  .cw-process-card-wrapper::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 30px;
+    background-color: #ffffff;
+    z-index: 5;
+  }
+
+  /* Ensure row containers have overflow visible for flow lines */
+  .cw-process-row {
+    overflow: visible !important;
+  }
+
+  /* Hide the spacer on mobile */
+  .cw-process-spacer {
+    display: none !important;
+  }
+
+  /* Hide bottom spacer on mobile */
+  .cw-process-bottom-spacer {
+    display: none !important;
+  }
+
+  /* Reorder cards for proper flow on mobile:
+     Discovery -> Research -> Writing -> Editing -> Delivery */
+  .cw-process-row-top {
+    order: 1;
+    position: relative;
+    margin-bottom: 0 !important;
+  }
+
+  .cw-process-row-bottom {
+    order: 2;
+  }
+
+  /* Reorder bottom row cards: Editing first, then Delivery */
+  .cw-process-row-bottom {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cw-process-editing {
+    order: 1;
+  }
+
+  .cw-process-delivery {
+    order: 2;
+  }
+
+  /* Last card in the flow (Delivery) doesn't need connector after it */
+  .cw-process-delivery::after {
+    display: none !important;
+  }
+
+  /* Heading font size adjustments */
+  .cw-process-section h2 {
+    font-size: 28px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .cw-process-section h3 {
+    font-size: 18px !important;
+  }
+
+  .cw-process-section p {
+    font-size: 14px !important;
+    line-height: 22px !important;
+  }
+}
+
+/* ===== COPYWRITING PAGE - REMAINING SECTIONS RESPONSIVENESS ===== */
+@media (max-width: 767px) {
+  /* Hero Section */
+  .cw-hero-section {
+    min-height: auto !important;
+    padding-bottom: 40px !important;
+  }
+
+  .cw-hero-top-container {
+    padding-top: 10rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  .cw-hero-title-main,
+  .cw-hero-title-sub {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .cw-hero-lower-section {
+    grid-template-columns: 1fr !important;
+    padding: 2rem 1.5rem !important;
+    gap: 2rem !important;
+    text-align: center;
+  }
+
+  .cw-hero-left-block h1 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .cw-hero-left-block p {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    margin-inline: auto;
+  }
+
+  .cw-hero-right-visual div {
+    width: 80% !important;
+    margin: 0 auto;
+  }
+
+  /* Features Section */
+  .cw-features-section {
+    min-height: auto !important;
+    padding: 4rem 1.5rem !important;
+  }
+
+  .cw-features-header p:first-child {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .cw-features-header p:last-child {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+
+  .cw-features-section h3 {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    text-align: center;
+  }
+
+  .cw-features-section p {
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+    text-align: center;
+  }
+
+  /* Experience Section */
+  .cw-experience-section {
+    padding: 3rem 0 !important;
+  }
+
+  .cw-brand-logo-card {
+    width: 200px !important;
+    height: 140px !important;
+    padding: 1.5rem !important;
+  }
+
+  /* Testimonials Section */
+  .cw-testimonials-section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 4rem 1.5rem !important;
+    max-height: none !important;
+  }
+
+  .cw-testimonials-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .cw-testimonials-section h5 {
+    font-size: 26px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .cw-testimonials-section p {
+    font-size: 15px !important;
+    line-height: 1.8 !important;
+  }
+
+  /* Industries, Choose SDH, Best Copy Sections */
+  .cw-agency-intro-section,
+  .cw-industries-section,
+  .cw-choose-section,
+  .cw-best-copy-section {
+    margin-top: 30px !important;
+  }
+
+  .cw-agency-intro-section .grid,
+  .cw-industries-section .grid,
+  .cw-choose-section .grid,
+  .cw-best-copy-section .grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 40px !important;
+    text-align: left;
+    align-items: center;
+    width: 100% !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .cw-agency-intro-section .grid > div,
+  .cw-industries-section .grid > div,
+  .cw-choose-section .grid > div,
+  .cw-best-copy-section .grid > div {
+    width: 100% !important;
+  }
+
+  .cw-order-1 {
+    order: 1 !important;
+  }
+
+  .cw-order-2 {
+    order: 2 !important;
+  }
+
+  .cw-industries-section h2,
+  .cw-choose-section h2,
+  .cw-best-copy-section h2,
+  .cw-agency-intro-section h2 {
+    font-size: 30px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 20px !important;
+    text-align: center !important;
+  }
+
+  .cw-industries-section p,
+  .cw-choose-section p,
+  .cw-best-copy-section p,
+  .cw-agency-intro-section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    max-width: 100% !important;
+    text-align: left !important;
+    margin-inline: auto !important;
+  }
+
+  /* Removed old order overrides to allow Tailwind order-1/2 to work */
+
+  .copywriting-bullet-item {
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  /* Fix for PrototypeDesign bullets (grid-cols-2) */
+  .cw-best-copy-section .space-y-3 .grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+  }
+}
+
+/* ===== INQUIRY & BRIEF FORM HEADINGS ===== */
+.inquiry-modal-heading {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.logo-brief-title,
+.website-brief-title {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .inquiry-modal-heading {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+  }
+
+  .logo-brief-title,
+  .website-brief-title {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .inquiry-modal-heading {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  .logo-brief-title,
+  .website-brief-title {
+    font-size: 18px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* ===== MARKETING COLLATERAL PAGE - MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is preserved - only mobile affected (max-width: 767px) */
+
+/* Mobile styles for "The Importance of Marketing Collateral" section */
+@media (max-width: 767px) {
+  /* Equal horizontal spacing */
+  .mc-prototype-design-section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Force single column grid on mobile */
+  .mc-prototype-design-section .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Image container (first child) - comes AFTER text on mobile */
+  .mc-prototype-design-section .grid > div:first-child {
+    order: 2 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* Text container (last child) - comes FIRST on mobile */
+  .mc-prototype-design-section .grid > div:last-child {
+    order: 1 !important;
+    width: 100% !important;
+  }
+
+  /* Image sizing for mobile - VISIBLE */
+  .mc-prototype-design-section .grid > div:first-child > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 300px !important;
+    position: relative !important;
+  }
+
+  /* Heading styling for mobile - CENTERED */
+  .mc-prototype-design-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  /* Paragraph styling for mobile - CENTERED */
+  .mc-prototype-design-section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+
+  /* Bullet list container - LEFT ALIGNED */
+  .mc-prototype-design-section .space-y-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* Bullet list items - LEFT ALIGNED */
+  .mc-prototype-design-section .space-y-3 > div {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+  }
+
+  .mc-prototype-design-section .space-y-3 span {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+  }
+
+  .mc-prototype-design-section .space-y-3 svg {
+    width: 12px !important;
+    height: 12px !important;
+    flex-shrink: 0 !important;
+    margin-top: 4px !important;
+  }
+}
+
+/* Mobile styles for "Why Choose Webnex Designs?" section */
+@media (max-width: 767px) {
+  /* Equal horizontal spacing */
+  .mc-why-choose-section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Force single column grid on mobile */
+  .mc-why-choose-section .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Text content (first child) comes first on mobile */
+  .mc-why-choose-section .grid > div:first-child {
+    order: 1 !important;
+    width: 100% !important;
+  }
+
+  /* Image (last child) comes second on mobile */
+  .mc-why-choose-section .grid > div:last-child {
+    order: 2 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* Image sizing for mobile - VISIBLE */
+  .mc-why-choose-section .grid > div:last-child > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 300px !important;
+    position: relative !important;
+  }
+
+  /* Heading styling for mobile - CENTERED */
+  .mc-why-choose-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  /* Paragraph styling for mobile - CENTERED */
+  .mc-why-choose-section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+
+  /* Bullet list container - LEFT ALIGNED */
+  .mc-why-choose-section .space-y-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  /* Bullet list items - LEFT ALIGNED */
+  .mc-why-choose-section .space-y-3 > div {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+  }
+
+  .mc-why-choose-section .space-y-3 span {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+  }
+
+  .mc-why-choose-section .space-y-3 svg {
+    width: 12px !important;
+    height: 12px !important;
+    flex-shrink: 0 !important;
+    margin-top: 4px !important;
+  }
+}
+
+/* Mobile styles for "Our Marketing Collateral Design Services" section */
+@media (max-width: 767px) {
+  .mc-features-section {
+    min-height: auto !important;
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .mc-features-section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+  /* Header styling */
+  .mc-features-section header {
+    margin-bottom: 24px !important;
+  }
+
+  .mc-features-section h3 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    margin-bottom: 8px !important;
+  }
+
+  .mc-features-section header h3 {
+    font-size: 24px !important;
+    text-align: center !important;
+    margin-bottom: 12px !important;
+  }
+
+  .mc-features-section header p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+  }
+
+  /* Content sections */
+  .mc-features-section .space-y-10 {
+    gap: 24px !important;
+  }
+
+  .mc-features-section p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ===== MOTION GRAPHICS PAGE - BULLET ICON STANDARDIZATION ===== */
+/* Applies to all bullet list sections on the motion-graphics page */
+
+/* Standardize bullet item layout */
+.mg-prototype-design-section .space-y-3 > div,
+.mg-benefits-section .space-y-3 > div,
+.mg-android-section .space-y-3 > div {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+}
+
+/* Standardize SVG bullet icons - identical 15x15 size */
+.mg-prototype-design-section .space-y-3 svg,
+.mg-benefits-section .space-y-3 svg,
+.mg-android-section .space-y-3 svg {
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  min-height: 15px !important;
+  flex-shrink: 0 !important;
+  margin-top: 5px !important;
+}
+
+/* Remove extra margin from SVG wrapper divs */
+.mg-prototype-design-section .space-y-3 > div > div:first-child,
+.mg-benefits-section .space-y-3 > div > div:first-child,
+.mg-android-section .space-y-3 > div > div:first-child {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-shrink: 0 !important;
+}
+
+/* Standardize text alignment and spacing */
+.mg-prototype-design-section .space-y-3 span,
+.mg-benefits-section .space-y-3 span,
+.mg-android-section .space-y-3 span {
+  margin-left: 0 !important;
+  text-align: left !important;
+  line-height: 1.5 !important;
+}
+
+/* ===== MOTION GRAPHICS - PROCESS WORKFLOW MOBILE RESPONSIVE ===== */
+/* Desktop/Laptop layout is preserved - only mobile affected (max-width: 767px) */
+
+@media (max-width: 767px) {
+  /* Section padding */
+  .mg-process-workflow-section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Hide the SVG connector lines on mobile */
+  .mg-process-workflow-section svg {
+    display: none !important;
+  }
+
+  /* Make the isolate container the single flex parent for all cards */
+  .mg-process-workflow-section .isolate {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    min-height: auto !important;
+  }
+
+  /* Make row containers transparent (contents-like behavior) */
+  .mg-process-workflow-section .isolate > div.relative.z-10,
+  .mg-process-workflow-section .isolate > div[style*="display: flex"] {
+    display: contents !important;
+  }
+
+  /* Card wrapper styling - all cards need position relative */
+  .mg-process-workflow-section .mg-card-1,
+  .mg-process-workflow-section .mg-card-2,
+  .mg-process-workflow-section .mg-card-3,
+  .mg-process-workflow-section .mg-card-4,
+  .mg-process-workflow-section .mg-card-5,
+  .mg-process-workflow-section .mg-card-6 {
+    flex: none !important;
+    width: 100% !important;
+    position: relative !important;
+    margin-bottom: 40px !important;
+  }
+
+  /* Re-order cards: Discovery → Research → Scriptwriting → Design & Animation → Edit and Review → Delivery */
+  .mg-process-workflow-section .mg-card-1 {
+    order: 1 !important;
+  }
+
+  .mg-process-workflow-section .mg-card-2 {
+    order: 2 !important;
+  }
+
+  .mg-process-workflow-section .mg-card-3 {
+    order: 3 !important;
+  }
+
+  .mg-process-workflow-section .mg-card-4 {
+    order: 4 !important;
+  }
+
+  .mg-process-workflow-section .mg-card-5 {
+    order: 5 !important;
+  }
+
+  .mg-process-workflow-section .mg-card-6 {
+    order: 6 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Card inner container height */
+  .mg-process-workflow-section .mg-card-1 > div,
+  .mg-process-workflow-section .mg-card-2 > div,
+  .mg-process-workflow-section .mg-card-3 > div,
+  .mg-process-workflow-section .mg-card-4 > div,
+  .mg-process-workflow-section .mg-card-5 > div,
+  .mg-process-workflow-section .mg-card-6 > div {
+    height: auto !important;
+    min-height: 150px !important;
+    padding: 24px !important;
+  }
+
+  /* Add vertical connecting lines between cards using CSS */
+  .mg-process-workflow-section .mg-card-1::after,
+  .mg-process-workflow-section .mg-card-2::after,
+  .mg-process-workflow-section .mg-card-3::after,
+  .mg-process-workflow-section .mg-card-4::after,
+  .mg-process-workflow-section .mg-card-5::after {
+    content: "";
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 40px;
+    background-color: #fff;
+    z-index: 10;
+  }
+
+  /* Card title styling */
+  .mg-process-workflow-section .isolate h3 {
+    font-size: 18px !important;
+    margin-bottom: 8px !important;
+  }
+
+  /* Card description styling */
+  .mg-process-workflow-section .isolate p {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Heading styling */
+  .mg-process-workflow-section h2 {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* Description below heading */
+  .mg-process-workflow-section .text-center.mb-16 {
+    margin-bottom: 32px !important;
+  }
+
+  .mg-process-workflow-section .text-center.mb-16 > p {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+}
+
+/* ===== MOTION GRAPHICS PAGE - FULL MOBILE RESPONSIVE STYLES ===== */
+/* Desktop/Laptop layout is preserved - only mobile affected (max-width: 767px) */
+
+@media (max-width: 767px) {
+  /* === PROTOTYPE DESIGN SECTION === */
+  /* Equal horizontal spacing */
+  .mg-prototype-design-section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Force single column grid */
+  .mg-prototype-design-section .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Text container (last child) comes FIRST on mobile */
+  .mg-prototype-design-section .grid > div:last-child {
+    order: 1 !important;
+    width: 100% !important;
+  }
+
+  /* Image container (first child) comes SECOND on mobile */
+  .mg-prototype-design-section .grid > div:first-child {
+    order: 2 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  /* Image sizing for mobile */
+  .mg-prototype-design-section .grid > div:first-child > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 280px !important;
+  }
+
+  /* Heading styling - CENTERED */
+  .mg-prototype-design-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  /* Paragraph styling - CENTERED */
+  .mg-prototype-design-section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+
+  .mg-prototype-design-section h3 {
+    text-align: center !important;
+  }
+
+  /* === BENEFITS SECTION === */
+  .mg-benefits-section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .mg-benefits-section .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Text container comes FIRST */
+  .mg-benefits-section .grid > div:first-child {
+    order: 1 !important;
+    width: 100% !important;
+  }
+
+  /* Image container comes SECOND */
+  .mg-benefits-section .grid > div:last-child {
+    order: 2 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .mg-benefits-section .grid > div:last-child > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 280px !important;
+  }
+
+  .mg-benefits-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .mg-benefits-section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+  }
+
+  /* === ANDROID SECTION === */
+  .mg-android-section > div {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  .mg-android-section .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* Text container comes FIRST */
+  .mg-android-section .grid > div:first-child {
+    order: 1 !important;
+    width: 100% !important;
+  }
+
+  /* Image container comes SECOND */
+  .mg-android-section .grid > div:last-child {
+    order: 2 !important;
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  .mg-android-section .grid > div:last-child > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 280px !important;
+  }
+
+  .mg-android-section h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .mg-android-section h3 {
+    text-align: center !important;
+  }
+
+  .mg-android-section p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+  }
+
+  /* === BULLET POINTS - LEFT ALIGNED FOR ALL SECTIONS === */
+  .mg-prototype-design-section .space-y-3,
+  .mg-benefits-section .space-y-3,
+  .mg-android-section .space-y-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .mg-prototype-design-section .space-y-3 > div,
+  .mg-benefits-section .space-y-3 > div,
+  .mg-android-section .space-y-3 > div {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+  }
+
+  .mg-prototype-design-section .space-y-3 span,
+  .mg-benefits-section .space-y-3 span,
+  .mg-android-section .space-y-3 span {
+    text-align: left !important;
+    line-height: 1.5 !important;
+  }
+
+  /* === HERO SECTION === */
+  .mg-hero-section {
+    min-height: auto !important;
+  }
+
+  .mg-hero-section section:first-of-type {
+    padding-top: 10rem !important;
+    padding-bottom: 1.5rem !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    text-align: center !important;
+  }
+
+  .mg-hero-section section:first-of-type h2 {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  /* Lower content section - grid to stack */
+  .mg-hero-section section:last-of-type {
+    display: flex !important;
+    flex-direction: column !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    gap: 2rem !important;
+  }
+
+  /* Text comes first */
+  .mg-hero-section section:last-of-type > div:first-child {
+    order: 1 !important;
+  }
+
+  /* Image comes second */
+  .mg-hero-section section:last-of-type > div:last-child {
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  /* Hide blur overlay on mobile */
+  .mg-hero-section section:first-of-type > div[aria-hidden="true"] {
+    display: none !important;
+  }
+
+  /* Make image visible on mobile */
+  .mg-hero-section section:last-of-type > div:last-child > div:first-child {
+    display: none !important;
+  }
+
+  .mg-hero-section section:last-of-type > div:last-child > div:last-child {
+    width: 100% !important;
+    height: 250px !important;
+    position: relative !important;
+  }
+
+  .mg-hero-section section:last-of-type h1 {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .mg-hero-section section:last-of-type p {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+  }
+
+  /* === FEATURES SECTION === */
+  .mg-features-section {
+    min-height: auto !important;
+  }
+
+  .mg-features-section > div:last-child {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-top: 80px !important;
+    padding-bottom: 60px !important;
+  }
+
+  .mg-features-section header {
+    margin-bottom: 32px !important;
+  }
+
+  .mg-features-section header p {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .mg-features-section .space-y-10 h3 {
+    font-size: 18px !important;
+    text-align: center !important;
+  }
+
+  .mg-features-section .space-y-10 p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+  }
+
+  /* === TESTIMONIALS / CTA SECTION === */
+  .mg-testimonials-section {
+    margin-top: 30px !important;
+  }
+
+  .mg-testimonials-section section {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+    max-height: none !important;
+  }
+
+  .mg-testimonials-section .max-w-7xl {
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mg-testimonials-section .w-\[1240px\] {
+    width: 100% !important;
+  }
+
+  .mg-testimonials-section h5 {
+    font-size: 24px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .mg-testimonials-section p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+  }
+
+  .mg-testimonials-section button {
+    margin-bottom: 20px !important;
+  }
+}
+
+/* ===== GLOBAL CTA SECTIONS MOBILE RESPONSIVE ===== */
+@media (max-width: 767px) {
+  /* All CTA outer containers and specific legacy classes */
+  .cta-outer-container,
+  .cta-section,
+  .cw-testimonials-section,
+  .logo-testimonials-section,
+  .merch-testimonials-section,
+  .mg-testimonials-section,
+  .packages-cta-section,
+  .seo-cta-section,
+  .website-dev-cta,
+  .app-dev-cta,
+  .design-cta {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-inline: 0 !important;
+    padding: 60px 20px !important;
+    max-height: none !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .about-us-testimonials-section {
+    height: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .about-us-testimonials-section img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .about-us-testimonials-section h2 {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+    font-size: 20px !important;
+    line-height: 1.15 !important;
+  }
+
+  .about-us-testimonials-section p {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    padding: 0 16px !important;
+  }
+
+  .about-us-testimonials-section p.sec-desc-2 {
+    display: none !important;
+  }
+
+  @media (min-width: 640px) {
+    .about-us-testimonials-section p.sec-desc-2 {
+      display: block !important;
+    }
+  }
+
+  /* CTA content containers */
+  .cta-outer-container .max-w-7xl,
+  .cta-section .max-w-7xl,
+  [class*="-testimonials-section"] .max-w-7xl,
+  .cta-outer-container [class*="max-w-"],
+  .cta-section [class*="max-w-"],
+  [class*="-testimonials-section"] [class*="max-w-"],
+  .w-\[1240px\],
+  [class*="w-[1240px]"],
+  .max-w-\[1240px\],
+  [class*="max-w-[1240px]"],
+  .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* CTA headings - all h1, h2, h3, h5 and specific div headings */
+  .cta-outer-container h1,
+  .cta-section h1,
+  [class*="-testimonials-section"] h1,
+  .cta-outer-container h2,
+  .cta-section h2,
+  [class*="-testimonials-section"] h2,
+  .cta-outer-container h3,
+  .cta-section h3,
+  [class*="-testimonials-section"] h3,
+  .cta-outer-container h5,
+  .cta-section h5,
+  [class*="-testimonials-section"] h5,
+  .cta-outer-container h5 div,
+  .cta-section h5 div,
+  [class*="-testimonials-section"] h5 div {
+    font-size: 26px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    margin-bottom: 20px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    letter-spacing: normal !important;
+  }
+
+  /* CTA paragraphs */
+  .cta-outer-container p,
+  .cta-section p,
+  [class*="-testimonials-section"] p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    padding: 0 10px !important;
+    margin-bottom: 20px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* CTA buttons */
+  .cta-outer-container button,
+  .cta-section button,
+  [class*="-testimonials-section"] button {
+    margin-bottom: 20px !important;
+    height: 50px !important;
+    padding: 0 20px !important;
+    min-width: unset !important;
+    width: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+  }
+
+  .cta-outer-container button span,
+  .cta-section button span,
+  [class*="-testimonials-section"] button span {
+    font-size: 15px !important;
+  }
+
+  .cta-outer-container button .arrow-container,
+  .cta-section button .arrow-container,
+  [class*="-testimonials-section"] button .arrow-container,
+  .cta-outer-container button svg,
+  .cta-section button svg,
+  [class*="-testimonials-section"] button svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Remove any absolute positioning of decorative elements that might overflow */
+  .cta-outer-container [style*="top:"],
+  .cta-section [style*="top:"],
+  [class*="-testimonials-section"] [style*="top:"] {
+    /* Keep background elements but ensure they don't break layout */
+    max-width: 100vw !important;
+  }
+}
+
+/* ===== BRAND POTENTIAL SECTIONS MOBILE RESPONSIVE ===== */
+@media (max-width: 767px) {
+  /* Brand Potential section containers */
+  section#cta.relative.overflow-hidden {
+    padding: 60px 20px !important;
+    width: 100% !important;
+  }
+
+  section#cta .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Brand Potential grid - stack vertically */
+  section#cta .grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  /* Text content first on mobile */
+  section#cta .grid > div:first-child {
+    order: 1 !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  /* Image second on mobile */
+  section#cta .grid > div:last-child {
+    order: 2 !important;
+    width: 100% !important;
+  }
+
+  /* Brand Potential headings */
+  section#cta h5,
+  section#cta h5 div {
+    font-size: 28px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Brand Potential description */
+  section#cta p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Brand Potential image */
+  section#cta img {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 20px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Brand Potential button container */
+  section#cta .pt-4 {
+    display: flex !important;
+    justify-content: center !important;
+    padding-top: 20px !important;
+  }
+
+  /* Brand Potential button */
+  section#cta button {
+    min-width: auto !important;
+    width: auto !important;
+    height: 54px !important;
+    padding: 0 20px !important;
+  }
+
+  section#cta button span {
+    font-size: 16px !important;
+  }
+
+  section#cta button div[class*="ml-"] {
+    width: 46px !important;
+    height: 46px !important;
+    margin-left: 10px !important;
+  }
+}
+
+/* Custom Section Breakers/Separators */
+main > *:not(:last-child) {
+  position: relative;
+}
+
+main > *:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12) 20%,
+    rgba(255, 255, 255, 0.12) 80%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Global paragraph styling */
+p {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif !important;
+  font-size: clamp(18px, 2.5vw, 26px) !important;
+  line-height: 1.5 !important;
+}
+
+/* Global H1 heading styling */
+h1,
+.hero-heading,
+.hero-text-block h1,
+.wd-hero-h1,
+.merch-hero-text h1,
+.merch-hero-top-section h1,
+.ecom-hero-top-section h1,
+.cw-hero-left-block h1,
+.mg-hero-section section h1 {
+  font-size: clamp(36px, 6vw, 64px) !important;
+}
+
+/* Global H2 heading styling */
+h2:not(.hero-section h2),
+.features-header,
+.pricing-header,
+.faq-header,
+.agency-intro-heading {
+  font-size: clamp(32px, 6vw, 64px) !important;
+}
+
+/* Global H3 heading styling */
+h3,
+.features-service-title,
+.pricing-card h3,
+.package-card h3,
+.portfolio-app-card h3 {
+  font-size: clamp(20px, 3vw, 28px) !important;
+}
+
+/* About Section Description & Button Alignment overrides */
+.agency-intro-description {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.agency-intro-cta {
+  justify-content: flex-start !important;
+}
+
+@media (max-width: 768px) {
+  .agency-intro-description {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .agency-intro-cta {
+    justify-content: center !important;
+  }
+}
+
+/* Explore Service Button Hover Animations */
+.explore-service-btn:hover .view-all-text {
+  color: #ffffff !important;
+}
+
+.explore-service-btn:hover .arrow-container {
+  transform: rotate(180deg) !important;
+}
+
+.explore-service-btn:hover .arrow-container svg path {
+  stroke: #3444da !important;
+}
+
+/* Testimonial Card Sizing Rules */
+.testimonial-card-wrapper {
+  --card-width: 580px;
+}
+
+/* Override all legacy rule interference for homepage testimonials section */
+section#testimonials.overflow-hidden {
+  padding: 40px 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  /* min-height: 100vh !important; */
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+/* Ensure About Us testimonials section has blue gradient background, equal top/bottom padding and no forced min-height */
+section#testimonials.about-us-testimonials-section {
+  /* background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%) !important; */
+  min-height: 0 !important;
+  height: auto !important;
+  padding-top: 3.5rem !important;
+  padding-bottom: 3.5rem !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+@media (min-width: 1024px) {
+  section#testimonials.about-us-testimonials-section {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .testimonial-card-wrapper {
+    --card-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-card-wrapper {
+    --card-width: 320px;
+  }
+}
+
+/* Custom List Item Styling for About Us page */
+/* Custom List Item Styling for About Us page */
+.why-custom-list-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.why-custom-list-item-icon {
+  flex-shrink: 0 !important;
+  margin-top: 5px !important;
+}
+
+.why-custom-list-item-text {
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif !important;
+  margin: 0 !important;
+  font-size: 16px !important;
+  line-height: 1.625 !important;
+  color: #ffffff !important;
+  flex: 1 !important;
+}
+
+@media (min-width: 768px) {
+  .why-custom-list-item-text {
+    font-size: 24px !important;
+  }
+
+  .why-custom-list-item-icon {
+    margin-top: 12px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-custom-list-item-text {
+    font-size: 26px !important;
+  }
+
+  .why-custom-list-item-icon {
+    margin-top: 14px !important;
+  }
+}
+
+/* Force all paragraph text on the About Us page to be consistent on mobile viewports */
+@media (max-width: 768px) {
+  .about-us-page-wrapper main p {
+    font-size: 16px !important;
+    line-height: 1.625 !important;
+  }
+
+  .why-custom-list-item {
+    padding-left: 24px !important;
+    /* Spacing before bullet icons on mobile */
+    padding-right: 24px !important;
+  }
+}
+
+/* ==========================================================================
+   GLOBAL MOBILE RESPONSIVE CENTERING & BALANCED HORIZONTAL SPACING
+   Applies ONLY on mobile viewports (max-width: 768px).
+   Desktop/Tablet layouts are 100% PRESERVED with ZERO changes.
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  /* 1. Outer sections & section wrappers: 100% full bleed for backgrounds on mobile */
+  section,
+  main section,
+  main > section,
+  div[class*="-section"],
+  .site-section {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Inner content containers: Equal spacing from right and left on mobile */
+  .container,
+  .site-container,
+  section > div:not(.absolute),
+  main section > div:not(.absolute) {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Override hardcoded large margins (e.g., mx-[100]) that distort mobile layouts */
+  [class*="mx-[100]"],
+  [class*="mx-[100px]"],
+  [class*="lg:mx-[100]"],
+  [class*="md:mx-[100]"],
+  [class*="mx-[50]"] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+
+  /* 3. Reset large inline horizontal offset margins on mobile (e.g. marginLeft: 120px) */
+  section span[style*="marginLeft"],
+  section span[style*="margin-left"],
+  section div[style*="marginLeft"],
+  section div[style*="margin-left"],
+  section p[style*="marginLeft"],
+  section p[style*="margin-left"] {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* 4. Center all standard section headings, subheadings, text blocks, and body paragraphs on mobile */
+  section h1,
+  section h2,
+  section h3,
+  section h4,
+  section h5,
+  section h6,
+  section p:not(.why-custom-list-item-text):not(li p),
+  section label,
+  section .hero-heading,
+  section .title-heading,
+  section .section-title,
+  section .agency-intro-heading,
+  section .agency-intro-description,
+  section .features-header,
+  section .features-description,
+  section .features-service-title,
+  section .features-service-desc,
+  section .hero-text-block h1,
+  section .hero-text-block h2,
+  section .hero-text-block p,
+  main section h1,
+  main section h2,
+  main section h3,
+  main section p:not(.why-custom-list-item-text):not(li p) {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* 5. Center flex/grid container items, header blocks, and text wrapper divs on mobile */
+  section .flex-col:not(.why-custom-list-item),
+  section div[class*="-header"],
+  section div[class*="-top-section"],
+  section div[class*="-cta"],
+  section div[class*="-intro"],
+  section div[class*="-content"],
+  section div[class*="-block"] {
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Center row header blocks (like FAQS, Testimonials, Stats headers) when stacked on mobile */
+  section .flex-row:not(.why-custom-list-item):not(li):not(ul):not(ol) {
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* 6. Center Hero buttons and button container divs horizontally on mobile */
+  .hero-button-wrapper,
+  .hero-top-section > div,
+  div[class*="hero"] > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  section button,
+  main section button,
+  div[class*="hero"] button,
+  .hero-top-section button,
+  section a[class*="btn"],
+  section .explore-service-btn,
+  section div[class*="-cta"] button,
+  section div[class*="-cta"] a {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
+    display: inline-flex !important;
+  }
+
+  /* 7. Center standalone hero visual graphics & order above lower content on mobile */
+  section:not(#cta):not([id*="cta"]):not(.home-cta-section):not(
+      .brand-potential-section
+    )
+    .hero-visual-block,
+  section:not(#cta):not([id*="cta"]):not(.home-cta-section):not(
+      .brand-potential-section
+    )
+    .logo-hero-visual,
+  div[class*="hero-visual"] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    order: -1 !important;
+    transform: scale(1.2) !important;
+    transition: transform 0.4s ease-out !important;
+  }
+
+  /* ==========================================================================
+     MOBILE IMAGE SIZE ENHANCEMENT (ENTIRE WEBSITE)
+     Increases image sizes on mobile screens by ~18%–20%.
+     All desktop layouts, page grids, alignments, and padding remain 100% PRESERVED.
+     ========================================================================== */
+
+  /* Hero visual graphics & aspect-ratio image blocks on mobile */
+  div[style*="aspectRatio"]:has(img),
+  .hero-visual-block img,
+  .logo-hero-visual img,
+  div[class*="hero-visual"] img {
+    transform: scale(1.2) !important;
+    transition: transform 0.4s ease-out !important;
+    transform-origin: center center !important;
+  }
+
+  /* All section visual content images across all pages on mobile (EXCLUDING CTA sections) */
+  section:not(#cta):not([id*="cta"]):not(.home-cta-section):not(
+      .brand-potential-section
+    )
+    img:not([src*="logo"]):not([src*="Logo"]):not([src*="icon"]):not(
+      [src*="Icon"]
+    ):not([aria-hidden]):not([class*="absolute"]),
+  main
+    section:not(#cta):not([id*="cta"]):not(.home-cta-section):not(
+      .brand-potential-section
+    )
+    img:not([src*="logo"]):not([src*="Logo"]):not([src*="icon"]):not(
+      [src*="Icon"]
+    ):not([aria-hidden]):not([class*="absolute"]) {
+    transform: scale(1.18);
+    transition: transform 0.4s ease-out;
+    transform-origin: center center;
+  }
+
+  /* Explicitly reset CTA & Testimonial Section images on mobile */
+  #cta img,
+  section#cta img,
+  section[id*="cta"] img,
+  div[class*="cta"] img,
+  .home-cta-section img,
+  .brand-potential-section img,
+  [class*="testimonial"] img,
+  #testimonials img,
+  .testimonial-card-wrapper img {
+    transform: none !important;
+  }
+
+  /* 8. EXCLUDE BULLET POINTS AND LIST ITEMS - Keep bullet point content left-aligned on mobile */
+  ul,
+  ol,
+  li,
+  .why-custom-list-item,
+  .why-custom-list-item-text,
+  .why-custom-list-item-icon,
+  [class*="list-item"],
+  [class*="list-disc"],
+  section ul,
+  section ol,
+  section li,
+  section ul li,
+  section ol li,
+  section ul li *,
+  section ol li *,
+  section .why-custom-list-item,
+  section .why-custom-list-item * {
+    text-align: left !important;
+  }
+
+  section .why-custom-list-item,
+  section ul li,
+  section ol li {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    margin-left: 0 !important;
+  }
+
+  section ul,
+  section ol,
+  section div[class*="list-container"],
+  section div[class*="bullet"] {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+
+  /* 9. CTA SECTIONS & BRAND POTENTIAL - FULL-BLEED BACKGROUND GIF & BALANCED CONTENT */
+  #cta,
+  section#cta,
+  section[id*="cta"],
+  div[class*="-cta"],
+  div[class*="cta-section"],
+  .home-cta-section,
+  .brand-potential-section,
+  .app-design-cta-section {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  /* Force absolute background containers, background overlays, and background GIFs to cover 100% of section background on mobile */
+  #cta .absolute,
+  section#cta .absolute,
+  section[id*="cta"] .absolute,
+  div[class*="-cta"] .absolute,
+  div[class*="cta-section"] .absolute,
+  .home-cta-section .absolute,
+  .brand-potential-section .absolute,
+  #cta .absolute > div,
+  section#cta .absolute > div,
+  section[id*="cta"] .absolute > div,
+  .brand-potential-section .absolute > div,
+  #cta .absolute img,
+  section#cta .absolute img,
+  section[id*="cta"] .absolute img,
+  div[class*="-cta"] .absolute img,
+  .brand-potential-section .absolute img,
+  .home-cta-section .absolute img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    margin: 0 !important;
+  }
+
+  /* Keep inner content text containers centered with equal left/right padding over the full background */
+  #cta > div:not(.absolute),
+  section#cta > div:not(.absolute),
+  section[id*="cta"] > div:not(.absolute),
+  div[class*="-cta"] > div:not(.absolute),
+  div[class*="cta-section"] > div:not(.absolute),
+  .home-cta-section > div:not(.absolute),
+  .brand-potential-section > div:not(.absolute),
+  #cta .container,
+  section#cta .container,
+  section[id*="cta"] .container,
+  .brand-potential-section .container {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 10 !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Center text elements inside CTA inner content */
+  #cta h1,
+  #cta h2,
+  #cta h3,
+  #cta h4,
+  #cta h5,
+  #cta h6,
+  #cta p,
+  #cta span,
+  section#cta h1,
+  section#cta h2,
+  section#cta h3,
+  section#cta h4,
+  section#cta h5,
+  section#cta h6,
+  section#cta p,
+  section#cta span,
+  section[id*="cta"] h1,
+  section[id*="cta"] h2,
+  section[id*="cta"] h3,
+  section[id*="cta"] h4,
+  section[id*="cta"] h5,
+  section[id*="cta"] h6,
+  section[id*="cta"] p,
+  section[id*="cta"] span,
+  div[class*="cta-section"] h1,
+  div[class*="cta-section"] h2,
+  div[class*="cta-section"] h3,
+  div[class*="cta-section"] h4,
+  div[class*="cta-section"] h5,
+  div[class*="cta-section"] h6,
+  div[class*="cta-section"] p,
+  div[class*="cta-section"] span,
+  .home-cta-section h1,
+  .home-cta-section h2,
+  .home-cta-section h3,
+  .home-cta-section h4,
+  .home-cta-section h5,
+  .home-cta-section h6,
+  .home-cta-section p,
+  .home-cta-section span,
+  .brand-potential-section h1,
+  .brand-potential-section h2,
+  .brand-potential-section h3,
+  .brand-potential-section h4,
+  .brand-potential-section h5,
+  .brand-potential-section h6,
+  .brand-potential-section p,
+  .brand-potential-section span {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Adjust line heights for big CTA titles on mobile */
+  #cta h5 div,
+  section#cta h5 div,
+  section[id*="cta"] h5 div {
+    line-height: 1.35 !important;
+    text-align: center !important;
+  }
+
+  /* Center CTA buttons on mobile */
+  #cta button,
+  section#cta button,
+  section[id*="cta"] button,
+  div[class*="-cta"] button,
+  div[class*="cta-section"] button,
+  #cta a[class*="btn"],
+  section#cta a[class*="btn"] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* Foreground content images in CTA sections: centered as a content card on mobile */
+  #cta .container img:not(.absolute):not([class*="absolute"]),
+  section#cta .container img:not(.absolute):not([class*="absolute"]),
+  section[id*="cta"] .container img:not(.absolute):not([class*="absolute"]),
+  div[class*="-cta"] .container img:not(.absolute):not([class*="absolute"]),
+  .brand-potential-section
+    .container
+    img:not(.absolute):not([class*="absolute"]),
+  .home-cta-section .container img:not(.absolute):not([class*="absolute"]) {
+    max-width: 90% !important;
+    width: auto !important;
+    height: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important;
+    object-fit: contain !important;
+  }
+
+  /* Keep input fields and textareas user-friendly while form containers are centered */
+  section form input,
+  section form textarea,
+  section form select {
+    text-align: left !important;
+  }
+}
+
+
+/* ==========================================================================
+   Content written in the WordPress editor (legal pages, blog posts and
+   extra WordPress pages). Matches the original legal page styling.
+   ========================================================================== */
+.wp-content {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+  overflow-wrap: break-word;
+}
+.wp-content > * + * {
+  margin-top: 0;
+}
+.wp-content p {
+  margin-bottom: 20px;
+}
+.wp-content h2 {
+  font-family: Boldonse, Inter, sans-serif;
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #3a82f7;
+  margin: 40px 0 20px;
+}
+.wp-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff;
+  margin: 28px 0 12px;
+}
+.wp-content h4,
+.wp-content h5,
+.wp-content h6 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+  margin: 24px 0 10px;
+}
+.wp-content ul,
+.wp-content ol {
+  padding-left: 24px;
+  margin-bottom: 20px;
+}
+.wp-content ul {
+  list-style: disc;
+}
+.wp-content ol {
+  list-style: decimal;
+}
+.wp-content li {
+  margin-bottom: 8px;
+}
+.wp-content li > ul,
+.wp-content li > ol {
+  margin: 8px 0 0;
+}
+.wp-content a {
+  color: #3a82f7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wp-content a:hover {
+  color: #6aa3ff;
+}
+.wp-content strong,
+.wp-content b {
+  color: #fff;
+  font-weight: 600;
+}
+.wp-content img,
+.wp-content video,
+.wp-content iframe {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.wp-content figure {
+  margin: 28px 0;
+}
+.wp-content figcaption {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-top: 8px;
+  text-align: center;
+}
+.wp-content blockquote {
+  border-left: 3px solid #3a82f7;
+  padding: 4px 0 4px 20px;
+  margin: 28px 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-style: italic;
+}
+.wp-content hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 40px 0;
+}
+.wp-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 15px;
+}
+.wp-content th,
+.wp-content td {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 12px;
+  text-align: left;
+}
+.wp-content th {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+.wp-content pre {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 16px;
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+.wp-content code {
+  font-size: 0.9em;
+}
+.wp-content .aligncenter {
+  margin-left: auto;
+  margin-right: auto;
+}
+.wp-content .wp-block-image img {
+  display: block;
+}
+
+
+/* ==========================================================================
+   Blog (WordPress posts). Plain CSS on purpose: this project's Tailwind
+   setup only generates a few utilities.
+   ========================================================================== */
+.wn-blog-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.wn-blog-intro-block {
+  max-width: 760px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+.wn-blog-eyebrow {
+  color: #3a82f7;
+  font-family: Boldonse, sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+.wn-blog-intro {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+}
+.wn-blog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+@media (min-width: 640px) {
+  .wn-blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .wn-blog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.wn-blog-hidden {
+  display: none;
+}
+.wn-blog-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+  font-family: Inter, system-ui, sans-serif;
+  text-align: left;
+}
+.wn-blog-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+}
+.wn-blog-card-media {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+.wn-blog-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.wn-blog-card:hover .wn-blog-card-media img {
+  transform: scale(1.05);
+}
+.wn-blog-card-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(400px 220px at 30% 20%, rgba(58, 130, 247, 0.35), transparent 70%),
+    #0b0b1a;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: Boldonse, sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+.wn-blog-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+.wn-blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.wn-blog-cat {
+  color: #3a82f7;
+  font-weight: 500;
+}
+.wn-blog-card-title {
+  margin: 0 0 12px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-align: left !important;
+  color: #fff;
+}
+.wn-blog-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.wn-blog-card-title a:hover {
+  text-decoration: underline;
+}
+.wn-blog-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.65);
+}
+.wn-blog-readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: #3a82f7;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.wn-blog-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+.wn-blog-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 32px;
+  background: #3a82f7;
+  color: #fff;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wn-blog-button:hover {
+  opacity: 0.9;
+}
+.wn-blog-empty {
+  padding: 80px 0;
+  text-align: center;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.wn-post {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.wn-post-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+}
+.wn-post-back:hover {
+  color: #fff;
+}
+.wn-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 20px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+.wn-post-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 40px 0 48px;
+  border-radius: 18px;
+}
+.wn-post-related {
+  max-width: 1240px;
+  margin: 96px auto 0;
+  padding: 0 24px;
+}
+.wn-post-related-title {
+  margin-bottom: 40px;
+  font-family: Boldonse, system-ui, sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  text-transform: uppercase;
+  color: #fff;
+}

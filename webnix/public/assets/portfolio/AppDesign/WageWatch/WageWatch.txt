@@ -1,0 +1,7 @@
+WageWatch
+
+Webnex Designs developed the strategic UI/UX for WageWatch, an application dedicated to promoting pay transparency and equity. Our design focuses on delivering a secure, anonymous, and incredibly user-friendly platform for comparing compensation data across roles and companies. We prioritized clear data visualization and intuitive navigation, empowering professionals to benchmark their salaries confidently. This collaborative effort resulted in a trusted tool that provides valuable market insights, helping users make informed career and negotiation decisions.
+
+https://play.google.com/store/apps/details?id=com.wagewatchapp.wagewatch&hl=en
+
+https://apps.apple.com/us/app/wagewatch-app/id6744068979

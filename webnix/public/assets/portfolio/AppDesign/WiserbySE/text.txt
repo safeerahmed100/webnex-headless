@@ -1,0 +1,7 @@
+Wiser by SE
+
+Centered on modernizing home energy management, this application was designed to provide users with intelligent control. Our team at Webnex Designs developed a clear and sophisticated interface for monitoring and optimizing energy consumption, device scheduling, and climate settings. The intuitive dashboard presents complex data through accessible visuals, enabling homeowners to make efficient and cost-effective decisions. This results in a smarter, more sustainable living experience that empowers users to reduce their environmental footprint effortlessly.
+
+https://play.google.com/store/apps/details?id=com.schneiderelectric.WiserBySE&hl=en
+
+https://apps.apple.com/au/app/wiser-by-se/id1026806919

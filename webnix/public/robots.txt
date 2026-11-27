@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+
+Disallow: /terms-and-conditions
+Disallow: /privacy-policy
+Disallow: /cookies-policy
+Disallow: /thankyou
+Disallow: /tag
+Disallow: /feed
+
+Sitemap: https://webnexdesigns.com/sitemap.xml

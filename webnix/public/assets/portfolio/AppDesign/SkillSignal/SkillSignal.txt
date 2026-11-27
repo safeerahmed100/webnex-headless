@@ -1,0 +1,7 @@
+SkillSignal
+
+Webnex Designs partnered with SkillSignal to transform complex career analytics into an intuitive and empowering mobile experience. Our user-centric design strategy simplified the presentation of key metrics like skills demand and salary trends, making data easily accessible for professionals. We crafted a clean, actionable dashboard that enables users to track their market value and make informed career decisions. This collaborative effort resulted in an engaging platform that visually communicates a user's competitive edge in the job market.
+
+https://apps.apple.com/us/app/skillsignal/id1413162982
+
+https://play.google.com/store/apps/details?id=com.analyticsfox.skillsignal&hl=en

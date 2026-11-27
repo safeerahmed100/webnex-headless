@@ -1,0 +1,7 @@
+Mojek Money
+
+With a focus on demystifying personal finance, our team engineered a clear and empowering UI for this financial tracker. Webnex Designs designed an intuitive dashboard that simplifies budget creation, expense logging, and financial goal management. The streamlined interface presents complex data through easy-to-understand visuals, helping users make informed spending and saving decisions. This approach transforms daily money management from a daunting task into an engaging and productive habit.
+
+https://play.google.com/store/apps/details?id=money.mojek.finance_manager_tracker&hl=en
+
+https://apps.apple.com/in/app/mojek-money-finance-tracker/id6468569182
