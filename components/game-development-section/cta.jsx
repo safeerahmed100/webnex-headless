@@ -1,11 +1,13 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CTA() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -23,8 +25,8 @@ export function CTA() {
         {/* Animated Background GIF - Smooth Radial Mask Blend */}
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct("game-development-section/cta:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+            alt={ct("game-development-section/cta:2", "Animated background")}
             className="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-screen"
             style={{
               width: "100%",
@@ -51,7 +53,10 @@ export function CTA() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="game-development-section/cta:3"
+              tag="h2"
+              animated
               className="text-white mt-0 mb-2 sm:mb-4 md:mb-6 mx-auto max-w-[1200px] text-center uppercase block w-full"
               style={{
                 fontFamily: "Boldonse, Arial, sans-serif",
@@ -69,11 +74,9 @@ export function CTA() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Start Your Game Development{" "}
-              <span className="text-[#2D7CFF]">Project</span>
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct("game-development-section/cta:4", "Start Your Game Development")}{" "}
+              <span className="text-[#2D7CFF]">{ct("game-development-section/cta:5", "Project")}</span>
+            </HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -88,12 +91,10 @@ export function CTA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Webnex Designs provides game development services in the USA for
-              2D and 3D games, mobile games, Unity development, Unreal Engine
-              projects, and interactive experiences. Every game is built with
-              immersive gameplay, fluid mechanics, and high-quality graphics.
-            </motion.p>
+            >{ct(
+              "game-development-section/cta:6",
+              "Webnex Designs provides game development services in the USA for 2D and 3D games, mobile games, Unity development, Unreal Engine projects, and interactive experiences. Every game is built with immersive gameplay, fluid mechanics, and high-quality graphics."
+            )}</motion.p>
 
             <motion.p
               className="sec-desc-2 text-white text-xs sm:text-base md:text-lg lg:text-xl leading-normal sm:leading-relaxed mt-0 mb-3 sm:mb-5 md:mb-6 max-w-3xl mx-auto text-center font-normal w-full block"
@@ -107,10 +108,10 @@ export function CTA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Contact Webnex Designs to discuss your game design and development
-              concept.
-            </motion.p>
+            >{ct(
+              "game-development-section/cta:7",
+              "Contact Webnex Designs to discuss your game design and development concept."
+            )}</motion.p>
 
             {/* CTA Button */}
             <motion.div
@@ -178,9 +179,7 @@ export function CTA() {
                     transition: "color 0.7s ease",
                     fontFamily: "Boldonse, Inter, system-ui, sans-serif",
                   }}
-                >
-                  Schedule a Consultation
-                </span>
+                >{ct("game-development-section/cta:8", "Schedule a Consultation")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                   style={{
@@ -233,7 +232,7 @@ export function CTA() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Game Development Consultation"
+        packageName={ct("game-development-section/cta:9", "Game Development Consultation")}
       />
     </div>
   );

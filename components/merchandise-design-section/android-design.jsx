@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
+  const ct = useCt();
   return (
     <section
       className="merch-android-section bg-black text-white overflow-hidden"
@@ -14,23 +17,23 @@ export function AndroidDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="merchandise-design-section/android-design:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">Design Your Own </span>{" "}
-              <span className="text-[#fff]"> Custom Merchandise</span>
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("merchandise-design-section/android-design:2", "Design Your Own ")}</span>{" "}
+              <span className="text-[#fff]">{ct("merchandise-design-section/android-design:3", " Custom Merchandise")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              It’s easy to create your own merchandise. Whether you need
-              inspiration or already have a vision, we make the process
-              professional and seamless:
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "merchandise-design-section/android-design:4",
+              "It’s easy to create your own merchandise. Whether you need inspiration or already have a vision, we make the process professional and seamless:"
+            )}</p>
 
             {/* WE ENSURE Label */}
             {/* <h3
@@ -61,11 +64,10 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Concept Development:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    Tell us what you want, and we will prepare design drafts.
-                  </span>
+                <span className="seo-bullet-text">{ct("merchandise-design-section/android-design:5", "Concept Development:")}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/android-design:6",
+                    "Tell us what you want, and we will prepare design drafts."
+                  )}</span>
                 </span>
               </div>
 
@@ -84,11 +86,10 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Refinement:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    The designs are refined to fit your brand.
-                  </span>
+                <span className="seo-bullet-text">{ct("merchandise-design-section/android-design:7", "Refinement:")}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/android-design:8",
+                    "The designs are refined to fit your brand."
+                  )}</span>
                 </span>
               </div>
 
@@ -107,11 +108,10 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Production:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    We produce your merchandise using high-quality materials.
-                  </span>
+                <span className="seo-bullet-text">{ct("merchandise-design-section/android-design:9", "Production:")}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/android-design:10",
+                    "We produce your merchandise using high-quality materials."
+                  )}</span>
                 </span>
               </div>
 
@@ -130,11 +130,10 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Delivery:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    On-time delivery of finished, high-quality products.
-                  </span>
+                <span className="seo-bullet-text">{ct("merchandise-design-section/android-design:11", "Delivery:")}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/android-design:12",
+                    "On-time delivery of finished, high-quality products."
+                  )}</span>
                 </span>
               </div>
             </div>
@@ -142,8 +141,11 @@ export function AndroidDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMerchandise/merchandise.png"
-                alt="Android App Design"
+                src={ct(
+                  "merchandise-design-section/android-design:13",
+                  "/Website/WebnexDesignsMerchandise/merchandise.png"
+                )}
+                alt={ct("merchandise-design-section/android-design:14", "Android App Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

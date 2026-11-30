@@ -1,6 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const steps = [
   {
@@ -288,6 +289,7 @@ const timelineCSS = `
 `;
 
 export function ProcessWorkflow() {
+  const ct = useCt();
   return (
     <>
       <style>{timelineCSS}</style>
@@ -301,20 +303,19 @@ export function ProcessWorkflow() {
             transition={{ duration: 0.5 }}
           >
             <div className="pw-badge-dot" />
-            <span>Step-By-Step Workflow</span>
+            <span>{ct("game-development-section/process-workflow:1", "Step-By-Step Workflow")}</span>
           </motion.div>
 
-          <motion.h2
+          <HeadingTag
+            ck="game-development-section/process-workflow:2"
+            tag="h2"
+            animated
             className="pw-title"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            Our <span className="pw-title-gradient">Game Development</span>
-            <br />
-            Process
-          </motion.h2>
+            transition={{ duration: 0.7, delay: 0.1 }}>{ct("game-development-section/process-workflow:3", "Our ")}<span className="pw-title-gradient">{ct("game-development-section/process-workflow:4", "Game Development")}</span>
+            <br />{ct("game-development-section/process-workflow:5", "Process")}</HeadingTag>
         </div>
 
         <div className="pw-timeline">
@@ -359,11 +360,13 @@ export function ProcessWorkflow() {
                         <div
                           className="pw-card-tag-dot"
                           style={{ background: step.color }}
-                        />
-                        Step {step.number}
+                        />{ct("game-development-section/process-workflow:6", "Step ")}{step.number}
                       </div>
 
-                      <h3 className="pw-card-title">{step.title}</h3>
+                      <HeadingTag
+                        ck="game-development-section/process-workflow:7"
+                        tag="h3"
+                        className="pw-card-title">{step.title}</HeadingTag>
                       <p className="pw-card-desc">{step.description}</p>
                     </div>
                   </div>

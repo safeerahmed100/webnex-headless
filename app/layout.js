@@ -1,7 +1,7 @@
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { SITE_URL } from "@/lib/wordpress";
 
 const inter = localFont({
@@ -41,11 +41,26 @@ export const metadata = {
 };
 
 import { ClientLayout } from "@/components/shared/client-layout";
+import { ContentProvider } from "@/components/content/content-provider";
+import { getSiteContentMap } from "@/lib/content";
 
-export default function RootLayout({ children }) {
+// Tracking IDs are set on WordPress' "Site-wide content" page (Tracking tab).
+// "none" removes Tag Manager; anything that isn't an ID is ignored.
+function trackingId(value, pattern, fallback = "") {
+  const id = typeof value === "string" ? value.trim() : "";
+  if (/^none$/i.test(id)) return "";
+  return pattern.test(id) ? id : fallback;
+}
+
+export default async function RootLayout({ children }) {
+  const siteContent = await getSiteContentMap();
+  const gtmId = trackingId(siteContent?.["site/tracking:gtm"], /^GTM-[A-Z0-9]+$/, "GTM-5WWV7K22");
+  const gaId = trackingId(siteContent?.["site/tracking:ga4"], /^G-[A-Z0-9]+$/);
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <GoogleTagManager gtmId="GTM-5WWV7K22" />
+      {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
@@ -85,7 +100,9 @@ export default function RootLayout({ children }) {
           ></iframe>
         </noscript> */}
         {/* End Google Tag Manager (noscript) */}
-        <ClientLayout>{children}</ClientLayout>
+        <ContentProvider content={siteContent}>
+          <ClientLayout>{children}</ClientLayout>
+        </ContentProvider>
         {/* <Script
           id="tawk-script"
           strategy="lazyOnload"

@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 const heroMobileStyles = `
   @media (max-width: 768px) {
     .hero-lower-content {
@@ -27,6 +29,7 @@ const heroMobileStyles = `
 `;
 
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -79,7 +82,9 @@ export function Hero() {
             />
           </div>
 
-          <h1
+          <HeadingTag
+            ck="cloud-computing-section/hero:1"
+            tag="h1"
             style={{
               textTransform: "uppercase",
               fontWeight: 900,
@@ -93,10 +98,7 @@ export function Hero() {
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
-            }}
-          >
-            Cloud Computing Services
-          </h1>
+            }}>{ct("cloud-computing-section/hero:2", "Cloud Computing Services")}</HeadingTag>
 
           <p
             style={{
@@ -112,10 +114,10 @@ export function Hero() {
               position: "relative",
               zIndex: 2,
             }}
-          >
-            Cloud computing services in the USA focus on building secure,
-            reliable, and scalable cloud environments using AWS and Google Cloud
-            to support diverse business and project requirements.{" "}
+          >{ct(
+            "cloud-computing-section/hero:3",
+            "Cloud computing services in the USA focus on building secure, reliable, and scalable cloud environments using AWS and Google Cloud to support diverse business and project requirements."
+          )}{" "}
           </p>
 
           <div style={{ marginTop: "1.2rem", position: "relative", zIndex: 2 }}>
@@ -150,9 +152,7 @@ export function Hero() {
                   lineHeight: "22px",
                   color: "#000000",
                 }}
-              >
-                Get Started
-              </span>
+              >{ct("cloud-computing-section/hero:4", "Get Started")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                 style={{
@@ -204,7 +204,9 @@ export function Hero() {
           }}
         >
           <div className="hero-text-block">
-            <h2
+            <HeadingTag
+              ck="cloud-computing-section/hero:5"
+              tag="h2"
               style={{
                 fontSize: "44px",
                 fontWeight: 900,
@@ -213,11 +215,8 @@ export function Hero() {
                 margin: 0,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span style={{ color: blue }}>Cloud Computing Services </span>
-              in the USA
-            </h2>
+              }}>
+              <span style={{ color: blue }}>{ct("cloud-computing-section/hero:6", "Cloud Computing Services ")}</span>{ct("cloud-computing-section/hero:7", "in the USA")}</HeadingTag>
             <p
               style={{
                 color: "#fff",
@@ -226,12 +225,10 @@ export function Hero() {
                 marginTop: "1.5rem",
                 fontFamily: "system-ui, -apple-system, sans-serif",
               }}
-            >
-              Webnex Designs provides cloud computing services in the USA with a
-              focus on secure infrastructure, reliable performance, and
-              organized cloud environments. Every cloud solution is planned to
-              match the needs, workflows, and long-term direction of each
-              project.{" "}
+            >{ct(
+              "cloud-computing-section/hero:8",
+              "Webnex Designs provides cloud computing services in the USA with a focus on secure infrastructure, reliable performance, and organized cloud environments. Every cloud solution is planned to match the needs, workflows, and long-term direction of each project."
+            )}{" "}
             </p>
             <p
               style={{
@@ -241,13 +238,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, -apple-system, sans-serif",
               }}
-            >
-              Cloud computing at Webnex Designs brings together cloud
-              architecture, deployment, migration, storage, security, and
-              management into a unified platform. From AWS and Google Cloud
-              solutions to custom cloud environments, every project is built
-              with stability, flexibility, and performance in mind.
-            </p>
+            >{ct(
+              "cloud-computing-section/hero:9",
+              "Cloud computing at Webnex Designs brings together cloud architecture, deployment, migration, storage, security, and management into a unified platform. From AWS and Google Cloud solutions to custom cloud environments, every project is built with stability, flexibility, and performance in mind."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -256,10 +250,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, -apple-system, sans-serif",
               }}
-            >
-              Each project follows a clear process with careful planning,
-              structured implementation, and attention to every stage, from
-              cloud planning to deployment and ongoing management.{" "}
+            >{ct(
+              "cloud-computing-section/hero:10",
+              "Each project follows a clear process with careful planning, structured implementation, and attention to every stage, from cloud planning to deployment and ongoing management."
+            )}{" "}
             </p>
           </div>
 
@@ -279,8 +273,11 @@ export function Hero() {
               }}
             >
               <Image
-                src="/Website/Cloud Computing/banner-6822e28a07c98.webp"
-                alt="Cloud Computing Services"
+                src={ct(
+                  "cloud-computing-section/hero:11",
+                  "/Website/Cloud Computing/banner-6822e28a07c98.webp"
+                )}
+                alt={ct("cloud-computing-section/hero:12", "Cloud Computing Services")}
                 fill
                 priority
                 style={{ objectFit: "contain" }}
@@ -292,7 +289,7 @@ export function Hero() {
         <InquiryModal
           isOpen={isModalOpen}
           onClose={closeModal}
-          packageName="Cloud Computing Strategy Call"
+          packageName={ct("cloud-computing-section/hero:13", "Cloud Computing Strategy Call")}
         />
       </main>
     </>

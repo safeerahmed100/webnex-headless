@@ -1,6 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const steps = [
   {
@@ -346,6 +347,7 @@ const timelineCSS = `
 `;
 
 export function ProcessWorkflow() {
+  const ct = useCt();
   return (
     <>
       <style>{timelineCSS}</style>
@@ -360,20 +362,19 @@ export function ProcessWorkflow() {
             transition={{ duration: 0.5 }}
           >
             <div className="pw-badge-dot" />
-            <span>Step-By-Step Workflow</span>
+            <span>{ct("illustration-section/process-workflow:1", "Step-By-Step Workflow")}</span>
           </motion.div>
 
-          <motion.h2
+          <HeadingTag
+            ck="illustration-section/process-workflow:2"
+            tag="h2"
+            animated
             className="pw-title"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            Our <span className="pw-title-gradient">Illustration Design</span>
-            <br />
-            Process
-          </motion.h2>
+            transition={{ duration: 0.7, delay: 0.1 }}>{ct("illustration-section/process-workflow:3", "Our ")}<span className="pw-title-gradient">{ct("illustration-section/process-workflow:4", "Illustration Design")}</span>
+            <br />{ct("illustration-section/process-workflow:5", "Process")}</HeadingTag>
 
           <motion.p
             className="pw-subtitle"
@@ -381,9 +382,10 @@ export function ProcessWorkflow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            We follow a simple process to create illustrations that match your ideas, brand, and project requirements.
-          </motion.p>
+          >{ct(
+            "illustration-section/process-workflow:6",
+            "We follow a simple process to create illustrations that match your ideas, brand, and project requirements."
+          )}</motion.p>
         </div>
 
         {/* ── Timeline ── */}
@@ -446,11 +448,13 @@ export function ProcessWorkflow() {
                         <div
                           className="pw-card-tag-dot"
                           style={{ background: step.color }}
-                        />
-                        Step {step.number}
+                        />{ct("illustration-section/process-workflow:7", "Step ")}{step.number}
                       </div>
 
-                      <h3 className="pw-card-title">{step.title}</h3>
+                      <HeadingTag
+                        ck="illustration-section/process-workflow:8"
+                        tag="h3"
+                        className="pw-card-title">{step.title}</HeadingTag>
                       <p className="pw-card-desc">{step.description}</p>
                     </div>
                   </div>

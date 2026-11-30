@@ -24,6 +24,9 @@ import { CTA } from "@/components/copywriting-section/cta";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Copywriting Services | Professional Copywriting Agency USA",
   description:
@@ -40,35 +43,38 @@ export async function generateMetadata() {
 }
 
 export default async function CopywritingPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <div className="min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <AgencyIntro />
-        <Features />
-        {/* <AndroidDesign /> */}
-        <MobileUIUX />
-        <PrototypeDesign />
-        <CustomUIUX />
-        <ProcessWorkflow />
-        {/* <ResponsiveUIUX /> */}
-        {/* <MobileAppDesignTrends /> */}
-        {/* <DevelopingDesigns /> */}
-        {/* <Projects /> */}
-        {/* <Pricing /> */}
-        <Experience />
-        {/* <StatsLogos /> */}
-        <FAQ items={faqs} />
-        {/* <Testimonials /> */}
-        {/* <BrandPotential /> */}
-        {/* <Blog /> */}
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <AgencyIntro />
+          <Features />
+          {/* <AndroidDesign /> */}
+          <MobileUIUX />
+          <PrototypeDesign />
+          <CustomUIUX />
+          <ProcessWorkflow />
+          {/* <ResponsiveUIUX /> */}
+          {/* <MobileAppDesignTrends /> */}
+          {/* <DevelopingDesigns /> */}
+          {/* <Projects /> */}
+          {/* <Pricing /> */}
+          <Experience />
+          {/* <StatsLogos /> */}
+          <FAQ items={faqs} />
+          {/* <Testimonials /> */}
+          {/* <BrandPotential /> */}
+          {/* <Blog /> */}
+          <CTA />
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

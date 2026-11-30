@@ -13,7 +13,9 @@ import {
   X,
 } from "lucide-react";
 
-const quickLinks = [
+import { useContentList, useCt } from "@/components/content/content-provider";
+
+const quickLinks__d = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about-us" },
   { name: "Portfolio", href: "/portfolio" },
@@ -23,7 +25,7 @@ const quickLinks = [
   { name: "Logo Design Brief Form", href: "/logo-brief-form" },
 ];
 
-const services = [
+const services__d = [
   { name: "Digital Marketing", href: "/services/digital-marketing" },
   // { name: "App Design", href: "/services/app-design" },
   { name: "Copywriting", href: "/services/copywriting" },
@@ -36,7 +38,7 @@ const services = [
   { name: "Branding Services", href: "/services/branding-services" },
 ];
 
-const socialLinks = [
+const socialLinks__d = [
   {
     name: "Facebook",
     href: "https://www.facebook.com/webnexdesigns",
@@ -56,6 +58,10 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const ct = useCt();
+  const quickLinks = useContentList("shared/footer:1", quickLinks__d);
+  const services = useContentList("shared/footer:2", services__d);
+  const socialLinks = useContentList("shared/footer:3", socialLinks__d);
   return (
     <footer
       id="contact"
@@ -69,8 +75,8 @@ export function Footer() {
               <div className="flex-col">
                 <div>
                   <Image
-                    src="/Images/logo.png"
-                    alt="WEBNEX DESIGNS"
+                    src={ct("shared/footer:4", "/Images/logo.png")}
+                    alt={ct("shared/footer:5", "WEBNEX DESIGNS")}
                     width={150}
                     height={40}
                     className="h-[100px] lg:h-[120px] w-auto object-contain"
@@ -84,13 +90,10 @@ export function Footer() {
                       lineHeight: "1.5",
                       // letterSpacing: "-0.1em",
                     }}
-                  >
-                    A team focused on digital marketing services in the USA,
-                    bringing together creative thinking, practical ideas, and a
-                    clear approach to every project. Every piece of work is
-                    developed with attention to detail, consistency, and the
-                    identity of each brand.
-                  </div>
+                  >{ct(
+                    "shared/footer:6",
+                    "A team focused on digital marketing services in the USA, bringing together creative thinking, practical ideas, and a clear approach to every project. Every piece of work is developed with attention to detail, consistency, and the identity of each brand."
+                  )}</div>
                 </div>
                 <div>
                   <div className="flex gap-[4] mt-[4] justify-center md:justify-start">
@@ -111,11 +114,11 @@ export function Footer() {
                 <div className="mt-[8px] flex flex-col gap-[4] items-center md:items-start w-full">
                   <div className="flex flex-wrap  justify-around md:justify-around gap-[4] w-full">
                     <a
-                      href="https://search.google.com/local/writereview?placeid="
+                      href={ct("shared/footer:7", "https://search.google.com/local/writereview?placeid=")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/20 transition-all duration-300"
-                      title="Review us on Google"
+                      title={ct("shared/footer:8", "Review us on Google")}
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -140,16 +143,14 @@ export function Footer() {
                           d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                         />
                       </svg>
-                      <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">
-                        Google
-                      </span>
+                      <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">{ct("shared/footer:9", "Google")}</span>
                     </a>
                     <a
-                      href="https://www.trustpilot.com/review/webnexdesigns.com"
+                      href={ct("shared/footer:10", "https://www.trustpilot.com/review/webnexdesigns.com")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/20 transition-all duration-300"
-                      title="Trustpilot"
+                      title={ct("shared/footer:11", "Trustpilot")}
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -162,16 +163,14 @@ export function Footer() {
                           d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
                         />
                       </svg>
-                      <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">
-                        Trustpilot
-                      </span>
+                      <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">{ct("shared/footer:12", "Trustpilot")}</span>
                     </a>
                     <a
-                      href="https://clutch.co/profile/webnexdesigns"
+                      href={ct("shared/footer:13", "https://clutch.co/profile/webnexdesigns")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/20 transition-all duration-300"
-                      title="Clutch"
+                      title={ct("shared/footer:14", "Clutch")}
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -189,9 +188,7 @@ export function Footer() {
                           strokeWidth="2.5"
                         />
                       </svg>
-                      <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">
-                        Clutch
-                      </span>
+                      <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">{ct("shared/footer:15", "Clutch")}</span>
                     </a>
                   </div>
                 </div>
@@ -210,8 +207,7 @@ export function Footer() {
                       lineHeight: "1.5",
                       letterSpacing: "-0.01em",
                     }}
-                  >
-                    let’s build the next big thing{" "}
+                  >{ct("shared/footer:16", "let’s build the next big thing")}{" "}
                   </span>
                   <span
                     className="text-white text-sm mt-4 uppercase flex-wrap"
@@ -223,9 +219,7 @@ export function Footer() {
                       letterSpacing: "-0.02em",
                       color: "rgba(58, 130, 247, 1)",
                     }}
-                  >
-                    together
-                  </span>
+                  >{ct("shared/footer:17", "together")}</span>
                 </div>
                 <div className="flex flex-1">
                   <div className="flex flex-1 flex-row  w-full ">
@@ -240,9 +234,7 @@ export function Footer() {
                             lineHeight: "1.5",
                             letterSpacing: "-0.02em",
                           }}
-                        >
-                          Quick Links
-                        </span>
+                        >{ct("shared/footer:18", "Quick Links")}</span>
 
                         {quickLinks.map((link) => (
                           <li key={link.name} className="py-[5]">
@@ -272,9 +264,7 @@ export function Footer() {
                             lineHeight: "1.5",
                             letterSpacing: "-0.02em",
                           }}
-                        >
-                          Services
-                        </span>
+                        >{ct("shared/footer:19", "Services")}</span>
                         {services.map((service) => (
                           <li key={service.name} className="py-[5]">
                             <a
@@ -313,9 +303,7 @@ export function Footer() {
                               lineHeight: "1.5",
                               letterSpacing: "-0.02em",
                             }}
-                          >
-                            Location
-                          </span>
+                          >{ct("shared/footer:20", "Location")}</span>
                           {/* <li
                             className="py-[5] flex"
                             style={{ gap: "12px", alignItems: "flex-start" }}
@@ -360,9 +348,7 @@ export function Footer() {
                                 lineHeight: "1.5",
                                 letterSpacing: "-0.02em",
                               }}
-                            >
-                              151 Broadway Suite 310, Providence, RI 02903
-                            </a>
+                            >{ct("shared/footer:21", "151 Broadway Suite 310, Providence, RI 02903")}</a>
                           </li>
                           <li
                             className="py-[5] flex"
@@ -377,16 +363,14 @@ export function Footer() {
                               }}
                             />
                             <a
-                              href="tel:+(888) 832-0605"
+                              href={ct("shared/footer:22", "tel:+(888) 832-0605")}
                               className="text-white hover:text-blue-500 transition-colors no-underline"
                               style={{
                                 color: "#FFFFFF",
                                 lineHeight: "1.5",
                                 letterSpacing: "-0.02em",
                               }}
-                            >
-                              (888) 832-0605
-                            </a>
+                            >{ct("shared/footer:23", "(888) 832-0605")}</a>
                           </li>
                           <li
                             className="py-[5] flex"
@@ -401,16 +385,14 @@ export function Footer() {
                               }}
                             />
                             <a
-                              href="tel:+(716) 274-3800"
+                              href={ct("shared/footer:24", "tel:+(716) 274-3800")}
                               className="text-white hover:text-blue-500 transition-colors no-underline"
                               style={{
                                 color: "#FFFFFF",
                                 lineHeight: "1.5",
                                 letterSpacing: "-0.02em",
                               }}
-                            >
-                              (716) 274-3800
-                            </a>
+                            >{ct("shared/footer:25", "(716) 274-3800")}</a>
                           </li>
                           <li
                             className="py-[5] flex"
@@ -425,16 +407,14 @@ export function Footer() {
                               }}
                             />
                             <a
-                              href="mailto:info@webnexdesigns.com"
+                              href={ct("shared/footer:26", "mailto:info@webnexdesigns.com")}
                               className="text-white hover:text-blue-500 transition-colors no-underline"
                               style={{
                                 color: "#FFFFFF",
                                 lineHeight: "1.5",
                                 letterSpacing: "-0.02em",
                               }}
-                            >
-                              info@webnexdesigns.com
-                            </a>
+                            >{ct("shared/footer:27", "info@webnexdesigns.com")}</a>
                           </li>
                         </ul>
                       </div>
@@ -463,9 +443,7 @@ export function Footer() {
                     fontFamily: "Boldonse, sans-serif",
                     letterSpacing: "-0.02em",
                   }}
-                >
-                  © 2026 Webnex Designs. All rights reserved.
-                </div>
+                >{ct("shared/footer:28", "© 2026 Webnex Designs. All rights reserved.")}</div>
               </div>
               <div className="flex justify-end flex-1 flex-row">
                 <div className="flex  flex-col">
@@ -479,7 +457,7 @@ export function Footer() {
                     }}
                   >
                     <a
-                      href="/terms-and-conditions"
+                      href={ct("shared/footer:29", "/terms-and-conditions")}
                       style={{
                         color: "inherit",
                         textDecoration: "none",
@@ -490,12 +468,10 @@ export function Footer() {
                       }}
                       onMouseEnter={(e) => (e.target.style.color = "#3A82F7")}
                       onMouseLeave={(e) => (e.target.style.color = "inherit")}
-                    >
-                      Terms & Conditions
-                    </a>{" "}
+                    >{ct("shared/footer:30", "Terms & Conditions")}</a>{" "}
                     |{" "}
                     <a
-                      href="/privacy-policy"
+                      href={ct("shared/footer:31", "/privacy-policy")}
                       style={{
                         color: "inherit",
                         textDecoration: "none",
@@ -506,12 +482,10 @@ export function Footer() {
                       }}
                       onMouseEnter={(e) => (e.target.style.color = "#3A82F7")}
                       onMouseLeave={(e) => (e.target.style.color = "inherit")}
-                    >
-                      Privacy Policy
-                    </a>{" "}
+                    >{ct("shared/footer:32", "Privacy Policy")}</a>{" "}
                     |{" "}
                     <a
-                      href="/cookies-policy"
+                      href={ct("shared/footer:33", "/cookies-policy")}
                       style={{
                         color: "inherit",
                         textDecoration: "none",
@@ -522,9 +496,7 @@ export function Footer() {
                       }}
                       onMouseEnter={(e) => (e.target.style.color = "#3A82F7")}
                       onMouseLeave={(e) => (e.target.style.color = "inherit")}
-                    >
-                      Cookies Policy
-                    </a>{" "}
+                    >{ct("shared/footer:34", "Cookies Policy")}</a>{" "}
                     {/* |{" "}
                     <button
                       onClick={(e) => {

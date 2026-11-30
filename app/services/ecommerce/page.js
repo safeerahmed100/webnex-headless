@@ -26,6 +26,9 @@ import { CTA } from "@/components/ecommerce-section/cta";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Webnex Designs – E-Commerce & Shopify Development Services.",
   description:
@@ -42,32 +45,35 @@ export async function generateMetadata() {
 }
 
 export default async function EcommercePage() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <div className="min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <AgencyIntro />
-        <ProcessWorkflow />
-        {/* <Features /> */}
-        {/* <AndroidDesign /> */}
-        <MobileUIUX />
-        <PrototypeDesign />
-        <CustomUIUX />
-        <TrustedEcommerce />
-        <Pricing />
-        <Experience />
-        {/* <StatsLogos /> */}
-        <FAQ items={faqs} />
-        <Testimonials />
-        {/* <BrandPotential /> */}
-        {/* <Blog /> */}
-        {/* <CTA /> */}
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <AgencyIntro />
+          <ProcessWorkflow />
+          {/* <Features /> */}
+          {/* <AndroidDesign /> */}
+          <MobileUIUX />
+          <PrototypeDesign />
+          <CustomUIUX />
+          <TrustedEcommerce />
+          <Pricing />
+          <Experience />
+          {/* <StatsLogos /> */}
+          <FAQ items={faqs} />
+          <Testimonials />
+          {/* <BrandPotential /> */}
+          {/* <Blog /> */}
+          {/* <CTA /> */}
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

@@ -1,5 +1,6 @@
-# Builds the static website (with the latest WordPress content) and uploads
-# it to cPanel over FTP.
+# Builds the static website (with the latest WordPress content) and publishes
+# it. With the WEBNEX_DEPLOY_KEY secret set, files go through the WordPress
+# plugin (no FTP, only changed files). Without it, the old FTP upload is used.
 #
 # Runs when:
 #   - code is pushed to the main branch
@@ -8,10 +9,11 @@
 #   - you click "Run workflow" on the Actions tab
 #
 # Needs these repository settings (Settings → Secrets and variables → Actions):
-#   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-#   Variables: WORDPRESS_URL   (e.g. https://cms.webnexdesigns.com)
-#   Optional variables: SITE_URL, RECAPTCHA_SITE_KEY, FTP_SERVER_DIR,
-#                       FTP_PROTOCOL, FTP_SECURITY
+#   Variables: WORDPRESS_URL       (e.g. https://crm.webnexdesigns.com)
+#   Secrets:   WEBNEX_DEPLOY_KEY   (from WordPress → Settings → Webnex Headless)
+#   Optional variables: SITE_URL, RECAPTCHA_SITE_KEY, DEPLOY_PART_MB
+#   Only for the FTP fallback: secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+#   and variables FTP_SERVER_DIR, FTP_PROTOCOL, FTP_SECURITY
 
 name: Build and deploy website
 
@@ -31,7 +33,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    env:
+      USE_WORDPRESS_DEPLOY: ${{ secrets.WEBNEX_DEPLOY_KEY != '' }}
     steps:
       - name: Why this run started
         run: echo "Reason — ${{ github.event.client_payload.reason || github.event_name }}"
@@ -61,7 +65,17 @@ jobs:
           test -f out/index.html || { echo "out/index.html is missing — the build did not produce a site."; exit 1; }
           echo "Pages built: $(find out -name index.html | wc -l)"
 
-      - name: Upload to cPanel
+      - name: Publish through WordPress
+        if: env.USE_WORDPRESS_DEPLOY == 'true'
+        run: node scripts/deploy-to-wordpress.mjs out
+        env:
+          WORDPRESS_URL: ${{ vars.WORDPRESS_URL || secrets.WORDPRESS_URL }}
+          WEBNEX_DEPLOY_KEY: ${{ secrets.WEBNEX_DEPLOY_KEY }}
+          DEPLOY_PART_MB: ${{ vars.DEPLOY_PART_MB || '20' }}
+          DEPLOY_REASON: ${{ github.event.client_payload.reason || github.event_name }}
+
+      - name: Upload over FTP (fallback)
+        if: env.USE_WORDPRESS_DEPLOY != 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden seo-content-section"
@@ -12,36 +15,33 @@ export function PrototypeDesign() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="seo-section/prototype-design:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY WEBNEX DESIGNS FOR{" "}
+              }}>{ct("seo-section/prototype-design:2", "WHY WEBNEX DESIGNS FOR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                SEO?
-              </span>
-            </h2>
+              >{ct("seo-section/prototype-design:3", "SEO?")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              SEO services in the USA at Webnex Designs are managed through a
-              clear and organized process. Every project focuses on website
-              structure, content, technical SEO, and ongoing improvements.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "seo-section/prototype-design:4",
+              "SEO services in the USA at Webnex Designs are managed through a clear and organized process. Every project focuses on website structure, content, technical SEO, and ongoing improvements."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "SEO services managed from one place.",
+                ct("seo-section/prototype-design:5", "SEO services managed from one place."),
                 "Keyword research and website analysis.",
                 "On-page, technical, and local SEO services.",
                 "SEO plans for different business types.",
@@ -80,8 +80,11 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/0beb61d7-b2e0.png"
-                alt="Why Webnex Designs for SEO?"
+                src={ct(
+                  "seo-section/prototype-design:6",
+                  "/Website/WebnexDesignsSEOServices/0beb61d7-b2e0.png"
+                )}
+                alt={ct("seo-section/prototype-design:7", "Why Webnex Designs for SEO?")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

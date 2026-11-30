@@ -1,34 +1,57 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Experienced Editing Team",
+      title: ct("video-editing-section/benefits-of-working:8", "Experienced Editing Team"),
       description:
-        "Editors working across different video styles, industries, and content formats.",
+        ct(
+          "video-editing-section/benefits-of-working:9",
+          "Editors working across different video styles, industries, and content formats."
+        ),
     },
     {
-      title: "Flexible Editing Solutions",
+      title: ct(
+        "video-editing-section/benefits-of-working:10",
+        "Flexible Editing Solutions"
+      ),
       description:
-        "Editing services planned around different project sizes and production requirements.",
+        ct(
+          "video-editing-section/benefits-of-working:11",
+          "Editing services planned around different project sizes and production requirements."
+        ),
     },
     {
-      title: "Creative Production",
+      title: ct("video-editing-section/benefits-of-working:12", "Creative Production"),
       description:
-        "Every video follows the project's direction, pacing, and visual style.",
+        ct(
+          "video-editing-section/benefits-of-working:13",
+          "Every video follows the project's direction, pacing, and visual style."
+        ),
     },
     {
-      title: "Attention to Quality",
+      title: ct("video-editing-section/benefits-of-working:14", "Attention to Quality"),
       description:
-        "Editing, sound, graphics, and color are reviewed throughout the production process.",
+        ct(
+          "video-editing-section/benefits-of-working:15",
+          "Editing, sound, graphics, and color are reviewed throughout the production process."
+        ),
     },
     {
-      title: "Ongoing Editing Support",
+      title: ct("video-editing-section/benefits-of-working:16", "Ongoing Editing Support"),
       description:
-        "Support continues after delivery through updates, revisions, and future editing projects.",
+        ct(
+          "video-editing-section/benefits-of-working:17",
+          "Support continues after delivery through updates, revisions, and future editing projects."
+        ),
     },
   ];
+
+  const points = useContentList("video-editing-section/benefits-of-working:1", points__d);
 
   return (
     <section
@@ -40,31 +63,28 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="video-editing-section/benefits-of-working:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY BUSINESSES CHOOSE{" "}
+              }}>{ct("video-editing-section/benefits-of-working:3", "WHY BUSINESSES CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
-            </h2>
+              >{ct("video-editing-section/benefits-of-working:4", "WEBNEX DESIGNS")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Businesses work with Webnex Designs because we focus on producing
-              videos that are organized, visually consistent, and professionally
-              edited.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "video-editing-section/benefits-of-working:5",
+              "Businesses work with Webnex Designs because we focus on producing videos that are organized, visually consistent, and professionally edited."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -100,8 +120,14 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/VIdeo Editing/7da78658-e7c9-4324-b13d-24fb4ebc0756.png"
-                alt="Why Businesses Choose Webnex Designs"
+                src={ct(
+                  "video-editing-section/benefits-of-working:6",
+                  "/Website/VIdeo Editing/7da78658-e7c9-4324-b13d-24fb4ebc0756.png"
+                )}
+                alt={ct(
+                  "video-editing-section/benefits-of-working:7",
+                  "Why Businesses Choose Webnex Designs"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

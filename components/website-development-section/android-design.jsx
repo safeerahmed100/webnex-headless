@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 // Mobile responsive CSS for Industries section
 const industriesMobileStyles = `
   /* ===========================================
@@ -99,6 +101,7 @@ const industriesMobileStyles = `
 `;
 
 export function AndroidDesign() {
+  const ct = useCt();
   return (
     <section
       className="industries-section bg-black text-white overflow-hidden"
@@ -112,28 +115,29 @@ export function AndroidDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="industries-text-wrapper lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="website-development-section/android-design:1"
+              tag="h2"
               className="industries-heading uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">Industries</span>{" "}
-              <span className="text-[#fff]"> We Serve</span>
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("website-development-section/android-design:2", "Industries")}</span>{" "}
+              <span className="text-[#fff]">{ct("website-development-section/android-design:3", " We Serve")}</span>
+            </HeadingTag>
 
             {/* Description */}
             {/* <p className="industries-description text-[#fff] text-[15px] md:text-[20px] leading-[24px] max-w-[560px] mb-8 px-6 md:px-0 text-center md:text-left "> */}
-            <p className="industries-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-8">
-              We provide professional website development services in the USA
-              for businesses across many industries, including:
-            </p>
+            <p className="industries-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-8">{ct(
+              "website-development-section/android-design:4",
+              "We provide professional website development services in the USA for businesses across many industries, including:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8 mb-8">
               {[
-                "Retail & eCommerce",
+                ct("website-development-section/android-design:5", "Retail & eCommerce"),
                 "Healthcare & Wellness",
                 "Education & eLearning",
                 "Real Estate",
@@ -165,17 +169,19 @@ export function AndroidDesign() {
             </div>
 
             {/* <p className="industries-footer-text text-[#fff] text-[15px] md:text-[20px] leading-[24px] max-w-[560px] mt-8 px-6 md:px-0 text-center md:text-left mx-auto md:mx-0"> */}
-            <p className="industries-footer-text text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-8  md:px-0 ">
-              No matter your industry, our team creates custom websites that
-              match your business goals, strengthen your online presence, and
-              help you reach more customers.
-            </p>
+            <p className="industries-footer-text text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-8  md:px-0 ">{ct(
+              "website-development-section/android-design:6",
+              "No matter your industry, our team creates custom websites that match your business goals, strengthen your online presence, and help you reach more customers."
+            )}</p>
           </div>
           <div className="industries-image-wrapper lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="industries-image-container relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsWebsiteDevelopment/1891ab36-6d5b-4cda-8304.png"
-                alt="Android App Design"
+                src={ct(
+                  "website-development-section/android-design:7",
+                  "/Website/WebnexDesignsWebsiteDevelopment/1891ab36-6d5b-4cda-8304.png"
+                )}
+                alt={ct("website-development-section/android-design:8", "Android App Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

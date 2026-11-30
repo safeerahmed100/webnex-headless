@@ -4,7 +4,12 @@ import React from "react";
 
 
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+
+
 export function Hero() {
+  const ct = useCt();
   const blue = "#3A82F7";
 
   return (
@@ -62,7 +67,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="packages-section/hero:1"
+          tag="h1"
           className="packages-hero-title"
           style={{
             textTransform: "uppercase",
@@ -73,10 +80,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             margin: 0,
-          }}
-        >
-          Our Packages
-        </h1>
+          }}>{ct("packages-section/hero:2", "Our Packages")}</HeadingTag>
 
         <p
           className="packages-hero-description"
@@ -89,9 +93,10 @@ export function Hero() {
             maxWidth: "600px",
             fontFamily: "Inter, sans-serif",
           }}
-        >
-          Choose the package that best fits your business goals and budget. We offer flexible motion graphics solutions for startups, small businesses, and growing brands, with options designed to match your project requirements.
-        </p>
+        >{ct(
+          "packages-section/hero:3",
+          "Choose the package that best fits your business goals and budget. We offer flexible motion graphics solutions for startups, small businesses, and growing brands, with options designed to match your project requirements."
+        )}</p>
       </section>
     </main>
   );

@@ -1,14 +1,19 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "Understanding your brand identity and communication style",
     "Creating layouts that organize information clearly",
     "Maintaining consistency in colors, typography, and visual elements",
     "Designing materials that fit both print and digital use",
     "Developing visuals that support your overall brand presence",
   ];
+
+  const points = useContentList("marketing-collateral-section/mobile-ui-ux:1", points__d);
 
   return (
     <section
@@ -20,37 +25,35 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="marketing-collateral-section/mobile-ui-ux:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE{" "}
+              }}>{ct("marketing-collateral-section/mobile-ui-ux:3", "WHY CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>{" "}
-              FOR MARKETING COLLATERAL DESIGN?
-            </h2>
+              >{ct("marketing-collateral-section/mobile-ui-ux:4", "WEBNEX DESIGNS")}</span>{" "}{ct(
+              "marketing-collateral-section/mobile-ui-ux:5",
+              "FOR MARKETING COLLATERAL DESIGN?"
+            )}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs approaches marketing collateral design with a focus
-              on brand consistency, clear communication, and thoughtful visual
-              direction. We create materials that follow your brand style and
-              maintain a connected look across different platforms.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "marketing-collateral-section/mobile-ui-ux:6",
+              "Webnex Designs approaches marketing collateral design with a focus on brand consistency, clear communication, and thoughtful visual direction. We create materials that follow your brand style and maintain a connected look across different platforms."
+            )}</p>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">
-              Our design approach includes:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">{ct(
+              "marketing-collateral-section/mobile-ui-ux:7",
+              "Our design approach includes:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -78,18 +81,24 @@ export function MobileUIUX() {
             </div>
 
             {/* Bottom Note */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">
-              Each project is created with attention to detail to ensure your
-              marketing materials feel aligned with your brand.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">{ct(
+              "marketing-collateral-section/mobile-ui-ux:8",
+              "Each project is created with attention to detail to ensure your marketing materials feel aligned with your brand."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMarketingCollateral/Group.png"
-                alt="Why Choose Webnex Designs for Marketing Collateral Design?"
+                src={ct(
+                  "marketing-collateral-section/mobile-ui-ux:9",
+                  "/Website/WebnexDesignsMarketingCollateral/Group.png"
+                )}
+                alt={ct(
+                  "marketing-collateral-section/mobile-ui-ux:10",
+                  "Why Choose Webnex Designs for Marketing Collateral Design?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

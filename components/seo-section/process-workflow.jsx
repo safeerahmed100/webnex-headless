@@ -1,6 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const steps = [
   {
@@ -329,6 +330,7 @@ const timelineCSS = `
 `;
 
 export function ProcessWorkflow() {
+  const ct = useCt();
   return (
     <>
       <style>{timelineCSS}</style>
@@ -343,20 +345,19 @@ export function ProcessWorkflow() {
             transition={{ duration: 0.5 }}
           >
             <div className="seo-pw-badge-dot" />
-            <span>Step-By-Step Workflow</span>
+            <span>{ct("seo-section/process-workflow:1", "Step-By-Step Workflow")}</span>
           </motion.div>
 
-          <motion.h2
+          <HeadingTag
+            ck="seo-section/process-workflow:2"
+            tag="h2"
+            animated
             className="seo-pw-title"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            Our <span className="seo-pw-title-gradient">SEO</span>
-            <br />
-            Process
-          </motion.h2>
+            transition={{ duration: 0.7, delay: 0.1 }}>{ct("seo-section/process-workflow:3", "Our ")}<span className="seo-pw-title-gradient">{ct("seo-section/process-workflow:4", "SEO")}</span>
+            <br />{ct("seo-section/process-workflow:5", "Process")}</HeadingTag>
 
           <motion.p
             className="seo-pw-subtitle"
@@ -364,9 +365,10 @@ export function ProcessWorkflow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            A structured, results-driven process to improve your website rankings and search engine performance.
-          </motion.p>
+          >{ct(
+            "seo-section/process-workflow:6",
+            "A structured, results-driven process to improve your website rankings and search engine performance."
+          )}</motion.p>
         </div>
 
         {/* ── Timeline ── */}
@@ -415,11 +417,13 @@ export function ProcessWorkflow() {
                         <div
                           className="seo-pw-card-tag-dot"
                           style={{ background: step.color }}
-                        />
-                        Step {step.number}
+                        />{ct("seo-section/process-workflow:7", "Step ")}{step.number}
                       </div>
 
-                      <h3 className="seo-pw-card-title">{step.title}</h3>
+                      <HeadingTag
+                        ck="seo-section/process-workflow:8"
+                        tag="h3"
+                        className="seo-pw-card-title">{step.title}</HeadingTag>
                       <p className="seo-pw-card-desc">{step.description}</p>
                     </div>
                   </div>

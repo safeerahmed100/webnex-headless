@@ -3,7 +3,10 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -67,7 +70,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="app-design-section/hero:1"
+          tag="h1"
           className="sub-title"
           style={{
             textTransform: "uppercase",
@@ -78,10 +83,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             marginBottom: "0.3rem",
-          }}
-        >
-          App Design Services
-        </h1>
+          }}>{ct("app-design-section/hero:2", "App Design Services")}</HeadingTag>
 
         <p
           style={{
@@ -93,12 +95,10 @@ export function Hero() {
             fontFamily:
               "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
           }}
-        >
-          Mobile app design services in the USA focused on clean interfaces,
-          simple navigation, and layouts created for different business
-          requirements. Every app design is planned to provide a consistent
-          experience across iOS and Android devices.
-        </p>
+        >{ct(
+          "app-design-section/hero:3",
+          "Mobile app design services in the USA focused on clean interfaces, simple navigation, and layouts created for different business requirements. Every app design is planned to provide a consistent experience across iOS and Android devices."
+        )}</p>
 
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -149,9 +149,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("app-design-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -214,7 +212,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h2
+          <HeadingTag
+            ck="app-design-section/hero:5"
+            tag="h2"
             style={{
               fontSize: "clamp(28px, 4.5vw, 64px)",
               fontWeight: 900,
@@ -224,20 +224,15 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Mobile App Design
-              <br />
-            </span>
-            Services
-          </h2>
+            >{ct("app-design-section/hero:6", "Mobile App Design")}<br />
+            </span>{ct("app-design-section/hero:7", "Services")}</HeadingTag>
 
           <p
             style={{
@@ -249,13 +244,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs provides mobile app design services in the USA with a
-            focus on clear layouts, simple navigation, and consistent user
-            experience. Every app is designed to match the style, purpose, and
-            identity of the brand while keeping the interface clean and easy to
-            use.
-          </p>
+          >{ct(
+            "app-design-section/hero:8",
+            "Webnex Designs provides mobile app design services in the USA with a focus on clear layouts, simple navigation, and consistent user experience. Every app is designed to match the style, purpose, and identity of the brand while keeping the interface clean and easy to use."
+          )}</p>
 
           <p
             style={{
@@ -267,13 +259,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Mobile app design includes UI design, UX design, wireframes, user
-            flows, interactive prototypes, and screen designs for iOS and
-            Android applications. Every project follows a clear design process
-            with attention to structure, functionality, and visual consistency
-            across every screen.
-          </p>
+          >{ct(
+            "app-design-section/hero:9",
+            "Mobile app design includes UI design, UX design, wireframes, user flows, interactive prototypes, and screen designs for iOS and Android applications. Every project follows a clear design process with attention to structure, functionality, and visual consistency across every screen."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -307,8 +296,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsAppDesignServices/Banner-01.png"
-              alt="Neon animation"
+              src={ct(
+                "app-design-section/hero:10",
+                "/Website/WebnexDesignsAppDesignServices/Banner-01.png"
+              )}
+              alt={ct("app-design-section/hero:11", "Neon animation")}
               fill
               priority
               className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
@@ -319,7 +311,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="App Design Strategy Call"
+        packageName={ct("app-design-section/hero:12", "App Design Strategy Call")}
       />
       <style jsx>{`
         @media (max-width: 767px) {

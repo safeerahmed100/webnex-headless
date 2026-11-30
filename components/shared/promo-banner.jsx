@@ -1,11 +1,13 @@
 "use client";
-
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles, CheckCircle2, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PromoBanner() {
+  const ct = useCt();
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
 
@@ -111,7 +113,7 @@ export function PromoBanner() {
             {/* Close Button */}
             <button
               onClick={handleClose}
-              aria-label="Close promo banner"
+              aria-label={ct("shared/promo-banner:1", "Close promo banner")}
               style={{
                 position: "absolute",
                 top: "20px",
@@ -164,13 +166,13 @@ export function PromoBanner() {
                   color: "#3A82F7",
                   fontFamily: "Boldonse, Inter, sans-serif",
                 }}
-              >
-                Exclusive Welcome Deal
-              </span>
+              >{ct("shared/promo-banner:2", "Exclusive Welcome Deal")}</span>
             </div>
 
             {/* Headline Title */}
-            <h2
+            <HeadingTag
+              ck="shared/promo-banner:3"
+              tag="h2"
               style={{
                 fontSize: "clamp(24px, 4vw, 34px)",
                 fontFamily: "Boldonse, sans-serif",
@@ -180,19 +182,15 @@ export function PromoBanner() {
                 marginBottom: "14px",
                 textTransform: "uppercase",
                 letterSpacing: "-0.01em",
-              }}
-            >
-              High-End Website <br />
+              }}>{ct("shared/promo-banner:4", "High-End Website ")}<br />
               <span
                 style={{
                   background: "linear-gradient(135deg, #3A82F7 0%, #B60CF2 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
-              >
-                For Only $499
-              </span>
-            </h2>
+              >{ct("shared/promo-banner:5", "For Only $499")}</span>
+            </HeadingTag>
 
             {/* Subtitle / Description */}
             <p
@@ -202,9 +200,10 @@ export function PromoBanner() {
                 lineHeight: "1.6",
                 marginBottom: "24px",
               }}
-            >
-              Launch your business with a premium, high-converting digital presence complete with custom branding & modern responsive development.
-            </p>
+            >{ct(
+              "shared/promo-banner:6",
+              "Launch your business with a premium, high-converting digital presence complete with custom branding & modern responsive development."
+            )}</p>
 
             {/* Included Features List */}
             <div
@@ -220,7 +219,7 @@ export function PromoBanner() {
               }}
             >
               {[
-                "High-End Custom Website Design & Development",
+                ct("shared/promo-banner:7", "High-End Custom Website Design & Development"),
                 "Complete Branding (Logo, Typography & Palette)",
                 "Fully Responsive & Mobile Optimized",
                 "SEO-Ready Structure & High Speed Loading",
@@ -302,9 +301,7 @@ export function PromoBanner() {
                     color: "#000000",
                     fontFamily: "Boldonse, Inter, sans-serif",
                   }}
-                >
-                  Claim $499 Offer
-                </span>
+                >{ct("shared/promo-banner:8", "Claim $499 Offer")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                   style={{
@@ -374,9 +371,7 @@ export function PromoBanner() {
                   e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
                   e.currentTarget.style.color = "rgba(255, 255, 255, 0.7)";
                 }}
-              >
-                Maybe Later
-              </button>
+              >{ct("shared/promo-banner:9", "Maybe Later")}</button>
             </div>
           </motion.div>
         </div>

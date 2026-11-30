@@ -1,7 +1,8 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
+
+import { useContentList } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -18,7 +19,7 @@ const staggerContainer = {
 };
 
 // Brand logos data
-const brandLogos = [
+const brandLogos__d = [
   {
     id: 1,
     name: "Brand 1",
@@ -52,6 +53,7 @@ const brandLogos = [
 ];
 
 export function StatsLogos() {
+  const brandLogos = useContentList("sections/stats-logos:1", brandLogos__d);
   return (
     <section
       id="experience"

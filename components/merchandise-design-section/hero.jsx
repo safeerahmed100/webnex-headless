@@ -4,7 +4,10 @@ import React, { useState } from "react";
 
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -68,7 +71,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="merchandise-design-section/hero:1"
+          tag="h1"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -80,10 +85,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Merchandise Designing Services
-        </h1>
+          }}>{ct("merchandise-design-section/hero:2", "Merchandise Designing Services")}</HeadingTag>
         <p
           style={{
             color: "#fff",
@@ -92,11 +94,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          Merchandise designing services in the USA for branded products,
-          promotional items, apparel, packaging, and custom merchandise. Every
-          design is created to match your brand identity and product
-          requirements.{" "}
+        >{ct(
+          "merchandise-design-section/hero:3",
+          "Merchandise designing services in the USA for branded products, promotional items, apparel, packaging, and custom merchandise. Every design is created to match your brand identity and product requirements."
+        )}{" "}
         </p>
 
         {/* Gradient Button */}
@@ -148,9 +149,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("merchandise-design-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -214,7 +213,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div className="merch-hero-text">
-          <h1
+          <HeadingTag
+            ck="merchandise-design-section/hero:5"
+            tag="h1"
             style={{
               fontSize: "clamp(28px, 4.5vw, 54px)",
               fontWeight: 900,
@@ -223,19 +224,15 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Merchandise Designing{" "}
-            </span>
-            Services
-          </h1>
+            >{ct("merchandise-design-section/hero:6", "Merchandise Designing")}{" "}
+            </span>{ct("merchandise-design-section/hero:7", "Services")}</HeadingTag>
 
           <p
             style={{
@@ -247,13 +244,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs provides merchandise designing services in the USA
-            for businesses, brands, organizations, events, and promotional
-            campaigns. Merchandise design focuses on creating a consistent
-            visual identity across different products while keeping every design
-            aligned with your brand style.
-          </p>
+          >{ct(
+            "merchandise-design-section/hero:8",
+            "Webnex Designs provides merchandise designing services in the USA for businesses, brands, organizations, events, and promotional campaigns. Merchandise design focuses on creating a consistent visual identity across different products while keeping every design aligned with your brand style."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -264,14 +258,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            The service includes custom artwork for apparel, caps, hoodies,
-            t-shirts, mugs, bags, packaging, promotional items, labels,
-            stickers, and branded accessories. Every design is prepared with
-            attention to layout, colors, typography, print placement, and
-            product presentation to maintain a consistent brand identity across
-            every item.
-          </p>
+          >{ct(
+            "merchandise-design-section/hero:9",
+            "The service includes custom artwork for apparel, caps, hoodies, t-shirts, mugs, bags, packaging, promotional items, labels, stickers, and branded accessories. Every design is prepared with attention to layout, colors, typography, print placement, and product presentation to maintain a consistent brand identity across every item."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -302,8 +292,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsMerchandise/merch.png"
-              alt="Neon animation"
+              src={ct(
+                "merchandise-design-section/hero:10",
+                "/Website/WebnexDesignsMerchandise/merch.png"
+              )}
+              alt={ct("merchandise-design-section/hero:11", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
@@ -314,7 +307,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Merchandise Design Strategy Call"
+        packageName={ct("merchandise-design-section/hero:12", "Merchandise Design Strategy Call")}
       />
       <style jsx>{`
         @media (max-width: 768px) {

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AgencyIntro() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,47 +15,47 @@ export function AgencyIntro() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="copywriting-section/agency-intro:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WHY GOOD COPYWRITING
-              </span>{" "}
-              MATTERS
-            </h2>
+              >{ct("copywriting-section/agency-intro:2", "WHY GOOD COPYWRITING")}</span>{" "}{ct("copywriting-section/agency-intro:3", "MATTERS")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-4">
-              Good copywriting helps your business share information in a clear
-              and consistent way. The right words help explain your services,
-              introduce your brand, and make it easier for people to understand
-              what you offer.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-4">{ct(
+              "copywriting-section/agency-intro:4",
+              "Good copywriting helps your business share information in a clear and consistent way. The right words help explain your services, introduce your brand, and make it easier for people to understand what you offer."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="copywriting-section/agency-intro:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Webnex Designs creates copy that focuses on:
-            </h3>
+              }}>{ct(
+              "copywriting-section/agency-intro:6",
+              "Webnex Designs creates copy that focuses on:"
+            )}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
               {[
-                "Clear messaging that represents your brand",
+                ct(
+                  "copywriting-section/agency-intro:7",
+                  "Clear messaging that represents your brand"
+                ),
                 "Content structured around your services and audience",
                 "Consistent brand voice across digital platforms",
                 "Well-organized information for websites and marketing materials",
@@ -83,19 +86,21 @@ export function AgencyIntro() {
               ))}
             </div>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">
-              Our copywriting approach focuses on creating content that reflects
-              your business identity and keeps your message clear across every
-              platform.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">{ct(
+              "copywriting-section/agency-intro:8",
+              "Our copywriting approach focuses on creating content that reflects your business identity and keeps your message clear across every platform."
+            )}</p>
           </div>
 
           {/* RIGHT: GIF Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[300px] sm:h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsCopywritingServices/PinDown.gif"
-                alt="Why Good Copywriting Matters"
+                src={ct(
+                  "copywriting-section/agency-intro:9",
+                  "/Website/WebnexDesignsCopywritingServices/PinDown.gif"
+                )}
+                alt={ct("copywriting-section/agency-intro:10", "Why Good Copywriting Matters")}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

@@ -2,7 +2,10 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -19,39 +22,32 @@ export function PrototypeDesign() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:col-span-6 min-w-0 main-content"
           >
-            <h2
+            <HeadingTag
+              ck="logo-design-section/prototype-design:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                LOGO DESIGN
-              </span>{" "}
-              PLANS
-            </h2>
+              >{ct("logo-design-section/prototype-design:2", "LOGO DESIGN")}</span>{" "}{ct("logo-design-section/prototype-design:3", "PLANS")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[28px] max-w-[560px] mb-6">
-              Webnex Designs offers flexible logo design plans based on your
-              brand requirements and project needs. Our pricing options are
-              structured to provide businesses with professional logo design
-              solutions that match their goals, style preferences, and branding
-              needs.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[28px] max-w-[560px] mb-6">{ct(
+              "logo-design-section/prototype-design:4",
+              "Webnex Designs offers flexible logo design plans based on your brand requirements and project needs. Our pricing options are structured to provide businesses with professional logo design solutions that match their goals, style preferences, and branding needs."
+            )}</p>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[28px] max-w-[560px]">
-              Each plan can include different design requirements such as
-              concept development, revisions, logo formats, and brand
-              applications.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[28px] max-w-[560px]">{ct(
+              "logo-design-section/prototype-design:5",
+              "Each plan can include different design requirements such as concept development, revisions, logo formats, and brand applications."
+            )}</p>
           </motion.div>
 
           {/* RIGHT: Visual Image */}
@@ -64,8 +60,11 @@ export function PrototypeDesign() {
           >
             <div className="group relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsLogoDesignService/pensive-brunette-woman-shirt-sitting-floor-with-laptop-computer-looking-up-gra.png"
-                alt="Logo Design Plans"
+                src={ct(
+                  "logo-design-section/prototype-design:6",
+                  "/Website/WebnexDesignsLogoDesignService/pensive-brunette-woman-shirt-sitting-floor-with-laptop-computer-looking-up-gra.png"
+                )}
+                alt={ct("logo-design-section/prototype-design:7", "Logo Design Plans")}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

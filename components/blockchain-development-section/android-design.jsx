@@ -1,8 +1,11 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "Finance & Banking",
     "Healthcare",
     "Supply Chain & Logistics",
@@ -12,6 +15,8 @@ export function AndroidDesign() {
     "Education",
     "Professional Services",
   ];
+
+  const points = useContentList("blockchain-development-section/android-design:1", points__d);
 
   return (
     <section
@@ -23,31 +28,31 @@ export function AndroidDesign() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="blockchain-development-section/android-design:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              BLOCKCHAIN DEVELOPMENT FOR{" "}
+              }}>{ct(
+              "blockchain-development-section/android-design:3",
+              "BLOCKCHAIN DEVELOPMENT FOR"
+            )}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                DIFFERENT INDUSTRIES
-              </span>
-            </h2>
+              >{ct("blockchain-development-section/android-design:4", "DIFFERENT INDUSTRIES")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs provides blockchain development services in the USA
-              for businesses and organizations across different industries,
-              including:
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "blockchain-development-section/android-design:5",
+              "Webnex Designs provides blockchain development services in the USA for businesses and organizations across different industries, including:"
+            )}</p>
 
             {/* Feature List */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -79,18 +84,24 @@ export function AndroidDesign() {
               ))}
             </div>
 
-            <p className="text-[#a0a0ab] text-[16px] md:text-[18px] leading-[24px] max-w-[560px]">
-              Every blockchain solution is developed around the workflows,
-              operations, and technical requirements of each industry.
-            </p>
+            <p className="text-[#a0a0ab] text-[16px] md:text-[18px] leading-[24px] max-w-[560px]">{ct(
+              "blockchain-development-section/android-design:6",
+              "Every blockchain solution is developed around the workflows, operations, and technical requirements of each industry."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Blockchain Development/top10-blockchain-dev-companies.webp"
-                alt="Blockchain Development for Different Industries"
+                src={ct(
+                  "blockchain-development-section/android-design:7",
+                  "/Website/Blockchain Development/top10-blockchain-dev-companies.webp"
+                )}
+                alt={ct(
+                  "blockchain-development-section/android-design:8",
+                  "Blockchain Development for Different Industries"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

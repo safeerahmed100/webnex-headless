@@ -2,8 +2,10 @@
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 /* ─── Data ─────────────────────────────────────────────── */
-const services = [
+const services__d = [
   {
     number: "01",
     title: "Keyword Research",
@@ -166,7 +168,7 @@ function TiltCard({ item, index }) {
           <div className="dm-step-num">{item.number}</div>
 
           {/* Title */}
-          <h3 className="dm-title">{item.title}</h3>
+          <HeadingTag ck="seo-section/features:3" tag="h3" className="dm-title">{item.title}</HeadingTag>
 
           {/* Animated accent line */}
           <motion.div
@@ -198,21 +200,25 @@ function TiltCard({ item, index }) {
 
 /* ─── Headline word-by-word reveal ──────────────────────── */
 function AnimatedHeadline({ inView }) {
-  const words = [
-    { text: "SEO", blue: true },
-    { text: "SERVICES", blue: true },
-    { text: "WE", blue: false },
-    { text: "OFFER", blue: false },
+  const ct = useCt();
+  const words__d = [
+    { text: ct("seo-section/features:6", "SEO"), blue: true },
+    { text: ct("seo-section/features:7", "SERVICES"), blue: true },
+    { text: ct("seo-section/features:8", "WE"), blue: false },
+    { text: ct("seo-section/features:9", "OFFER"), blue: false },
   ];
 
+  const words = useContentList("seo-section/features:2", words__d);
+
   return (
-    <h2
+    <HeadingTag
+      ck="seo-section/features:4"
+      tag="h2"
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily: "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(32px, 5vw, 64px)",
-      }}
-    >
+      }}>
       {words.map((w, i) => (
         <motion.span
           key={i}
@@ -228,7 +234,7 @@ function AnimatedHeadline({ inView }) {
           {w.text}
         </motion.span>
       ))}
-    </h2>
+    </HeadingTag>
   );
 }
 
@@ -244,6 +250,8 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
 
 /* ─── Main Section ───────────────────────────────────────── */
 export function Features() {
+  const ct = useCt();
+  const services = useContentList("seo-section/features:1", services__d);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -301,9 +309,10 @@ export function Features() {
             initial={{ opacity: 0, y: 22 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            SEO services in the USA including keyword research, on page SEO, technical SEO, local SEO, and link building.
-          </motion.p>
+          >{ct(
+            "seo-section/features:5",
+            "SEO services in the USA including keyword research, on page SEO, technical SEO, local SEO, and link building."
+          )}</motion.p>
 
           {/* Decorative horizontal rule */}
           <motion.div

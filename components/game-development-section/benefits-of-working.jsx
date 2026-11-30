@@ -1,29 +1,58 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      label: "Experienced Team",
-      text: "Developers, designers, and artists working together across different types of game projects.",
+      label: ct("game-development-section/benefits-of-working:8", "Experienced Team"),
+      text: ct(
+        "game-development-section/benefits-of-working:9",
+        "Developers, designers, and artists working together across different types of game projects."
+      ),
     },
     {
-      label: "Flexible Solutions",
-      text: "Game development planned around different project sizes, goals, and requirements.",
+      label: ct("game-development-section/benefits-of-working:10", "Flexible Solutions"),
+      text: ct(
+        "game-development-section/benefits-of-working:11",
+        "Game development planned around different project sizes, goals, and requirements."
+      ),
     },
     {
-      label: "Custom Game Development",
-      text: "Every game is developed to match your concept, audience, and creative direction.",
+      label: ct(
+        "game-development-section/benefits-of-working:12",
+        "Custom Game Development"
+      ),
+      text: ct(
+        "game-development-section/benefits-of-working:13",
+        "Every game is developed to match your concept, audience, and creative direction."
+      ),
     },
     {
-      label: "Creative Design Approach",
-      text: "Gameplay, visuals, characters, and environments are developed as a unified experience.",
+      label: ct(
+        "game-development-section/benefits-of-working:14",
+        "Creative Design Approach"
+      ),
+      text: ct(
+        "game-development-section/benefits-of-working:15",
+        "Gameplay, visuals, characters, and environments are developed as a unified experience."
+      ),
     },
     {
-      label: "Ongoing Development Support",
-      text: "We continue to support projects through testing, improvements, updates, and future development when needed.",
+      label: ct(
+        "game-development-section/benefits-of-working:16",
+        "Ongoing Development Support"
+      ),
+      text: ct(
+        "game-development-section/benefits-of-working:17",
+        "We continue to support projects through testing, improvements, updates, and future development when needed."
+      ),
     },
   ];
+
+  const points = useContentList("game-development-section/benefits-of-working:1", points__d);
 
   return (
     <section
@@ -35,31 +64,28 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="game-development-section/benefits-of-working:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY BUSINESSES CHOOSE{" "}
+              }}>{ct("game-development-section/benefits-of-working:3", "WHY BUSINESSES CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
-            </h2>
+              >{ct("game-development-section/benefits-of-working:4", "WEBNEX DESIGNS")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Businesses work with Webnex Designs for game development because
-              of our structured approach, creative direction, and attention to
-              detail throughout every stage of development.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "game-development-section/benefits-of-working:5",
+              "Businesses work with Webnex Designs for game development because of our structured approach, creative direction, and attention to detail throughout every stage of development."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -94,8 +120,14 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Game Development/banner_p2e.webp"
-                alt="Why Businesses Choose Webnex Designs"
+                src={ct(
+                  "game-development-section/benefits-of-working:6",
+                  "/Website/Game Development/banner_p2e.webp"
+                )}
+                alt={ct(
+                  "game-development-section/benefits-of-working:7",
+                  "Why Businesses Choose Webnex Designs"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,18 +17,19 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1 text-center">
-            <h2
+            <HeadingTag
+              ck="contact-us-section/prototype-design:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               {/* <span className="text-[#fff]">Our </span>{" "} */}
-              <span className="text-[#2D7CFF]">Work</span>{" "}
-              <span className="text-[#fff]">with us </span>{" "}
+              <span className="text-[#2D7CFF]">{ct("contact-us-section/prototype-design:2", "Work")}</span>{" "}
+              <span className="text-[#fff]">{ct("contact-us-section/prototype-design:3", "with us ")}</span>{" "}
               {/* <span className="text-[#2D7CFF]">Webnex Designs</span>{" "} */}
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
             {/* <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">
@@ -41,23 +45,20 @@ export function PrototypeDesign() {
                 fontFamily:
                   "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Whether you are at an initial or an advanced level of your
-              profession, our team of creative professionals and innovative
-              minds is on board with you. From brand discovery actions all the
-              way to design implementation, we can be in the process to ensure
-              that your brand is a long-lasting one.
-            </p>
+            >{ct(
+              "contact-us-section/prototype-design:4",
+              "Whether you are at an initial or an advanced level of your profession, our team of creative professionals and innovative minds is on board with you. From brand discovery actions all the way to design implementation, we can be in the process to ensure that your brand is a long-lasting one."
+            )}</p>
             <p
               className=" text-[18px] md:text-[20px]  mb-4"
               style={{
                 fontFamily:
                   "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Webnex Designs today, and let it be the brand consulting agency
-              that will make your business fly even higher.
-            </p>
+            >{ct(
+              "contact-us-section/prototype-design:5",
+              "Webnex Designs today, and let it be the brand consulting agency that will make your business fly even higher."
+            )}</p>
             {/* <h3
               className=" text-[18px] md:text-[20px]  mb-4"
               style={{

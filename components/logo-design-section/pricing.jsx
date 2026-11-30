@@ -1,10 +1,11 @@
 "use client";
-
 import { motion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
-import { packagesData } from "@/lib/packagesData";
+import { packagesData as packagesData__d } from "@/lib/packagesData";
+
+import { HeadingTag, useContentList, useCt, useContentListGroup } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -21,7 +22,7 @@ const staggerContainer = {
 };
 
 // Service categories for the tablet selection
-const serviceCategories = [
+const serviceCategories__d = [
   { id: "logo", name: "Logo Design", active: true },
   { id: "website", name: "Website Design", active: false },
   { id: "ecommerce", name: "E-Commerce", active: false },
@@ -86,6 +87,9 @@ function ServiceButton({ service, isActive, onClick }) {
 }
 
 export function Pricing() {
+  const packagesData = useContentListGroup("lib/packagesData:1", packagesData__d);
+  const ct = useCt();
+  const serviceCategories = useContentList("logo-design-section/pricing:1", serviceCategories__d);
   const [activeService, setActiveService] = useState("logo");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
@@ -162,9 +166,7 @@ export function Pricing() {
                       fontSize: "35px",
                       fontWeight: 800,
                     }}
-                  >
-                    OUR PRICING
-                  </div>
+                  >{ct("logo-design-section/pricing:2", "OUR PRICING")}</div>
                 </div>
                 <div className="flex   flex-col">
                   <div className="">
@@ -177,9 +179,7 @@ export function Pricing() {
                         fontWeight: 800,
                         lineHeight: "120px",
                       }}
-                    >
-                      START WITH
-                    </span>
+                    >{ct("logo-design-section/pricing:3", "START WITH")}</span>
                      
                   </div>
                   <div className="flex items-center justify-center">
@@ -193,9 +193,7 @@ export function Pricing() {
                           fontWeight: 800,
                           lineHeight: "120px",
                         }}
-                      >
-                        AFFORDABLE PRICE
-                      </span>
+                      >{ct("logo-design-section/pricing:4", "AFFORDABLE PRICE")}</span>
                       {/* Blue Sphere */}
                     </div>
                   </div>
@@ -331,22 +329,21 @@ export function Pricing() {
                         fontWeight: "bold",
                         letterSpacing: "0.5px",
                       }}
-                    >
-                      POPULAR
-                    </div>
+                    >{ct("logo-design-section/pricing:5", "POPULAR")}</div>
                   )}
 
-                  <h3
+                  <HeadingTag
+                    ck="logo-design-section/pricing:6"
+                    tag="h3"
                     style={{
                       color: "#FFFFFF",
                       fontFamily: "Boldonse, sans-serif",
                       fontSize: "28px",
                       fontWeight: 400,
                       marginBottom: "0.5rem",
-                    }}
-                  >
+                    }}>
                     {pkg.name}
-                  </h3>
+                  </HeadingTag>
 
                   <p
                     style={{
@@ -494,9 +491,7 @@ export function Pricing() {
                           textDecorationLine: "none",
                           textUnderlineOffset: "unset",
                         }}
-                      >
-                        Get Started
-                      </span>
+                      >{ct("logo-design-section/pricing:7", "Get Started")}</span>
                       <div
                         className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                         style={{
@@ -589,9 +584,7 @@ export function Pricing() {
                       fontWeight: 500,
                       whiteSpace: "nowrap",
                     }}
-                  >
-                    Scroll
-                  </span>
+                  >{ct("logo-design-section/pricing:8", "Scroll")}</span>
                   <svg
                     width="20"
                     height="20"

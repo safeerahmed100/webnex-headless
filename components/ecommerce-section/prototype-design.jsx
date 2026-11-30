@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsE-Commerce/ecommerce-website-development-services.png"
-                alt="E-Commerce Website Design"
+                src={ct(
+                  "ecommerce-section/prototype-design:1",
+                  "/Website/WebnexDesignsE-Commerce/ecommerce-website-development-services.png"
+                )}
+                alt={ct("ecommerce-section/prototype-design:2", "E-Commerce Website Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,48 +32,41 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="ecommerce-section/prototype-design:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                E-COMMERCE WEBSITE
-              </span>{" "}
-              DESIGN
-            </h2>
+              >{ct("ecommerce-section/prototype-design:4", "E-COMMERCE WEBSITE")}</span>{" "}{ct("ecommerce-section/prototype-design:5", "DESIGN")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs provides e-commerce website design services in the
-              USA with layouts that make online stores simple to use and easy to
-              manage. Every website is designed with clear navigation, organized
-              product pages, responsive layouts, and a consistent shopping
-              experience across different devices.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "ecommerce-section/prototype-design:6",
+              "Webnex Designs provides e-commerce website design services in the USA with layouts that make online stores simple to use and easy to manage. Every website is designed with clear navigation, organized product pages, responsive layouts, and a consistent shopping experience across different devices."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="ecommerce-section/prototype-design:7"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Website features include:
-            </h3>
+              }}>{ct("ecommerce-section/prototype-design:8", "Website features include:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "Responsive website design",
+                ct("ecommerce-section/prototype-design:9", "Responsive website design"),
                 "Product page layouts",
                 "Shopping cart integration",
                 "Secure checkout pages",

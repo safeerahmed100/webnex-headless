@@ -1,11 +1,13 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Testimonials() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -72,8 +74,11 @@ export function Testimonials() {
           style={{ opacity: 0.3, zIndex: -1 }}
         >
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct(
+              "illustration-section/testimonials:1",
+              "/Images/Slider-Liquid-Blob-Ani.gif"
+            )}
+            alt={ct("illustration-section/testimonials:2", "Animated background")}
             className="w-full h-full"
             style={{
               width: "100%",
@@ -99,7 +104,10 @@ export function Testimonials() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="illustration-section/testimonials:3"
+              tag="h2"
+              animated
               className="text-white mb-6 mx-auto"
               style={{
                 fontFamily: "Boldonse, Arial, sans-serif",
@@ -115,10 +123,8 @@ export function Testimonials() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Illustration Design Solutions{" "}
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct("illustration-section/testimonials:4", "Illustration Design Solutions")}{" "}
+            </HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -131,12 +137,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Webnex Designs creates custom illustrations that help businesses
-              communicate ideas through visual design. Our work includes
-              illustrations for websites, books, packaging, marketing materials,
-              and digital platforms.
-            </motion.p>
+            >{ct(
+              "illustration-section/testimonials:5",
+              "Webnex Designs creates custom illustrations that help businesses communicate ideas through visual design. Our work includes illustrations for websites, books, packaging, marketing materials, and digital platforms."
+            )}</motion.p>
             <motion.p
               className="text-white text-base md:text-lg lg:text-xl leading-relaxed mb-8 max-w-lg mx-auto text-center"
               style={{
@@ -147,10 +151,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              We focus on creating artwork that reflects your brand identity,
-              project goals, and visual style.
-            </motion.p>
+            >{ct(
+              "illustration-section/testimonials:6",
+              "We focus on creating artwork that reflects your brand identity, project goals, and visual style."
+            )}</motion.p>
             {/* CTA Button */}
             <motion.div
               className="flex justify-center items-center w-full"
@@ -220,9 +224,7 @@ export function Testimonials() {
                     color: "#000000",
                     transition: "color 0.7s ease",
                   }}
-                >
-                  Book A Call
-                </span>
+                >{ct("illustration-section/testimonials:7", "Book A Call")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                   style={{
@@ -276,7 +278,7 @@ export function Testimonials() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Illustration Strategy Call"
+        packageName={ct("illustration-section/testimonials:8", "Illustration Strategy Call")}
       />
     </div>
   );

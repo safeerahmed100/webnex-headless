@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden seo-content-section"
@@ -12,48 +15,42 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="seo-section/mobile-ui-ux:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                TECHNICAL SEO
-              </span>{" "}
-              SERVICES
-            </h2>
+              >{ct("seo-section/mobile-ui-ux:2", "TECHNICAL SEO")}</span>{" "}{ct("seo-section/mobile-ui-ux:3", "SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Technical SEO services in the USA focus on the parts of a website
-              that affect search engine crawling, indexing, and overall website
-              performance. A well-structured website makes it easier for search
-              engines to understand and organize website content.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "seo-section/mobile-ui-ux:4",
+              "Technical SEO services in the USA focus on the parts of a website that affect search engine crawling, indexing, and overall website performance. A well-structured website makes it easier for search engines to understand and organize website content."
+            )}</p>
 
             {/* WE IMPROVE / INCLUDES Label */}
-            <h3
+            <HeadingTag
+              ck="seo-section/mobile-ui-ux:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[22px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Technical SEO Includes:
-            </h3>
+              }}>{ct("seo-section/mobile-ui-ux:6", "Technical SEO Includes:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "Website speed optimization",
+                ct("seo-section/mobile-ui-ux:7", "Website speed optimization"),
                 "Mobile responsiveness",
                 "HTTPS and website security",
                 "XML sitemap setup",
@@ -90,8 +87,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/seo_cove.png"
-                alt="Technical SEO Services"
+                src={ct(
+                  "seo-section/mobile-ui-ux:8",
+                  "/Website/WebnexDesignsSEOServices/seo_cove.png"
+                )}
+                alt={ct("seo-section/mobile-ui-ux:9", "Technical SEO Services")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

@@ -4,7 +4,10 @@ import React, { useState } from "react";
 
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -67,7 +70,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="seo-section/hero:1"
+          tag="h1"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -79,10 +84,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          SEO Services
-        </h1>
+          }}>{ct("seo-section/hero:2", "SEO Services")}</HeadingTag>
         <p
           style={{
             color: "#fff",
@@ -91,10 +93,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          SEO services in the USA including keyword research, on-page SEO,
-          technical SEO, local SEO, content optimization, and website analysis
-          for different business requirements.{" "}
+        >{ct(
+          "seo-section/hero:3",
+          "SEO services in the USA including keyword research, on-page SEO, technical SEO, local SEO, content optimization, and website analysis for different business requirements."
+        )}{" "}
         </p>
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -145,9 +147,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("seo-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -210,7 +210,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h2
+          <HeadingTag
+            ck="seo-section/hero:5"
+            tag="h2"
             style={{
               fontSize: "clamp(28px, 4.5vw, 64px)",
               fontWeight: 900,
@@ -218,19 +220,15 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              SEO{" "}
-            </span>
-            Services
-          </h2>
+            >{ct("seo-section/hero:6", "SEO")}{" "}
+            </span>{ct("seo-section/hero:7", "Services")}</HeadingTag>
           <p
             style={{
               color: "#fff",
@@ -241,12 +239,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs provides SEO services in the USA for businesses
-            across different industries. SEO includes keyword research, on-page
-            SEO, technical SEO, local SEO, content optimization, and website
-            analysis.
-          </p>
+          >{ct(
+            "seo-section/hero:8",
+            "Webnex Designs provides SEO services in the USA for businesses across different industries. SEO includes keyword research, on-page SEO, technical SEO, local SEO, content optimization, and website analysis."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -257,12 +253,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Every SEO project follows a structured process with attention to
-            website performance, content, search visibility, and long-term
-            maintenance. The focus is on building a clear website structure and
-            improving how search engines understand and index your website.
-          </p>
+          >{ct(
+            "seo-section/hero:9",
+            "Every SEO project follows a structured process with attention to website performance, content, search visibility, and long-term maintenance. The focus is on building a clear website structure and improving how search engines understand and index your website."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -293,8 +287,8 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsSEOServices/10.png"
-              alt="Neon animation"
+              src={ct("seo-section/hero:10", "/Website/WebnexDesignsSEOServices/10.png")}
+              alt={ct("seo-section/hero:11", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
@@ -305,7 +299,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="SEO Strategy Call"
+        packageName={ct("seo-section/hero:12", "SEO Strategy Call")}
       />
       <style jsx>{`
         @media (max-width: 768px) {

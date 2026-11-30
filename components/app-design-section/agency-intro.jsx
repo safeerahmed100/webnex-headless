@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AgencyIntro() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function AgencyIntro() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/1000001849.png"
-                alt="Mobile App Design Mockups"
+                src={ct(
+                  "app-design-section/agency-intro:1",
+                  "/Website/WebnexDesignsAppDesignServices/1000001849.png"
+                )}
+                alt={ct("app-design-section/agency-intro:2", "Mobile App Design Mockups")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,55 +32,62 @@ export function AgencyIntro() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="app-design-section/agency-intro:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE OUR{" "}
+              }}>{ct("app-design-section/agency-intro:4", "WHY CHOOSE OUR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                MOBILE APP
-              </span>{" "}
-              DESIGN SERVICES?
-            </h2>
+              >{ct("app-design-section/agency-intro:5", "MOBILE APP")}</span>{" "}{ct("app-design-section/agency-intro:6", "DESIGN SERVICES?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Mobile app design services in the USA at Webnex Designs focus on
-              clear design, simple navigation, and a consistent user experience
-              across every screen.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "app-design-section/agency-intro:7",
+              "Mobile app design services in the USA at Webnex Designs focus on clear design, simple navigation, and a consistent user experience across every screen."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
               {[
                 {
-                  title: "Clean layouts",
-                  desc: "Clean and easy-to-use app layouts.",
+                  title: ct("app-design-section/agency-intro:8", "Clean layouts"),
+                  desc: ct("app-design-section/agency-intro:9", "Clean and easy-to-use app layouts."),
                 },
                 {
-                  title: "UI and UX design",
-                  desc: "UI and UX design for iOS and Android applications.",
+                  title: ct("app-design-section/agency-intro:10", "UI and UX design"),
+                  desc: ct(
+                    "app-design-section/agency-intro:11",
+                    "UI and UX design for iOS and Android applications."
+                  ),
                 },
                 {
-                  title: "Wireframes & prototypes",
-                  desc: "Wireframes and interactive prototypes before the final design.",
+                  title: ct("app-design-section/agency-intro:12", "Wireframes & prototypes"),
+                  desc: ct(
+                    "app-design-section/agency-intro:13",
+                    "Wireframes and interactive prototypes before the final design."
+                  ),
                 },
                 {
-                  title: "Consistent style",
-                  desc: "Screen designs with a consistent visual style.",
+                  title: ct("app-design-section/agency-intro:14", "Consistent style"),
+                  desc: ct(
+                    "app-design-section/agency-intro:15",
+                    "Screen designs with a consistent visual style."
+                  ),
                 },
                 {
-                  title: "Simple navigation",
-                  desc: "User flows planned for simple and clear navigation.",
+                  title: ct("app-design-section/agency-intro:16", "Simple navigation"),
+                  desc: ct(
+                    "app-design-section/agency-intro:17",
+                    "User flows planned for simple and clear navigation."
+                  ),
                 },
               ].map((item, idx) => (
                 <div key={idx} className="why-custom-list-item">

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden seo-content-section"
@@ -12,49 +15,45 @@ export function CustomUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="seo-section/custom-ui-ux:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                ON-PAGE SEO
-              </span>{" "}
-              SERVICES
-            </h2>
+              >{ct("seo-section/custom-ui-ux:2", "ON-PAGE SEO")}</span>{" "}{ct("seo-section/custom-ui-ux:3", "SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Your website content should do more than provide information. It
-              should help search engines understand your pages and help
-              customers find the answers they need. At Webnex Designs, we
-              provide on-page SEO services in the USA to improve website
-              structure, content quality, and search visibility.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "seo-section/custom-ui-ux:4",
+              "Your website content should do more than provide information. It should help search engines understand your pages and help customers find the answers they need. At Webnex Designs, we provide on-page SEO services in the USA to improve website structure, content quality, and search visibility."
+            )}</p>
 
             {/* SUBHEADING / LIST INTRO */}
-            <h3
+            <HeadingTag
+              ck="seo-section/custom-ui-ux:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[22px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              We focus on:
-            </h3>
+              }}>{ct("seo-section/custom-ui-ux:6", "We focus on:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
               {[
-                "Keyword optimized title tags and meta descriptions",
+                ct(
+                  "seo-section/custom-ui-ux:7",
+                  "Keyword optimized title tags and meta descriptions"
+                ),
                 "Proper heading structure with H1, H2, and H3 tags",
                 "Image optimization with relevant alt text",
                 "Internal linking for better website navigation",
@@ -85,18 +84,21 @@ export function CustomUIUX() {
               ))}
             </div>
 
-            <p className="text-[#fff] text-[16px] md:text-[18px] leading-[24px] max-w-[560px]">
-              Our on-page SEO strategies help improve rankings while creating a
-              better experience for your visitors.
-            </p>
+            <p className="text-[#fff] text-[16px] md:text-[18px] leading-[24px] max-w-[560px]">{ct(
+              "seo-section/custom-ui-ux:8",
+              "Our on-page SEO strategies help improve rankings while creating a better experience for your visitors."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/magento_seo.png"
-                alt="On-Page SEO Services"
+                src={ct(
+                  "seo-section/custom-ui-ux:9",
+                  "/Website/WebnexDesignsSEOServices/magento_seo.png"
+                )}
+                alt={ct("seo-section/custom-ui-ux:10", "On-Page SEO Services")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

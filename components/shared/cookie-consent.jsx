@@ -1,7 +1,8 @@
 "use client";
-
 import { useState, useEffect } from "react";
 import { Cookie, Check, X, Shield, Settings } from "lucide-react";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 let globalOpenConsent = null;
 
@@ -15,6 +16,7 @@ export function openCookieConsent() {
 }
 
 export function CookieConsent() {
+  const ct = useCt();
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
@@ -272,35 +274,31 @@ export function CookieConsent() {
               <div className="flex flex-col">
                 <div className="flex items-center gap-[3]">
                   <Cookie className="w-4 h-4 text-[#3A82F7] flex-shrink-0" />
-                  <h3
+                  <HeadingTag
+                    ck="shared/cookie-consent:1"
+                    tag="h3"
                     className="text-xs font-semibold tracking-wider text-white uppercase"
-                    style={{ fontFamily: "Inter, sans-serif" }}
-                  >
-                    Privacy & Cookies
-                  </h3>
+                    style={{ fontFamily: "Inter, sans-serif" }}>{ct("shared/cookie-consent:2", "Privacy & Cookies")}</HeadingTag>
                 </div>
 
-                <span className="text-[11px] text-white/50 font-normal pl-6 mt-0.5">
-                  Webnex Designs Experience
-                </span>
+                <span className="text-[11px] text-white/50 font-normal pl-6 mt-0.5">{ct("shared/cookie-consent:3", "Webnex Designs Experience")}</span>
               </div>
 
               {/* Close Button X */}
               <button
                 onClick={handleAcceptNecessary}
                 className="cookie-close-btn"
-                aria-label="Close cookie banner"
+                aria-label={ct("shared/cookie-consent:4", "Close cookie banner")}
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Description */}
-            <p className="text-xs text-white/75 leading-relaxed font-normal">
-              We use cookies to personalize content, analyze traffic, and
-              enhance your digital experience. By clicking &quot;Accept
-              All&quot;, you consent to our policy.
-            </p>
+            <p className="text-xs text-white/75 leading-relaxed font-normal">{ct(
+              "shared/cookie-consent:5",
+              "We use cookies to personalize content, analyze traffic, and enhance your digital experience. By clicking \"Accept All\", you consent to our policy."
+            )}</p>
 
             {/* Action Buttons Row */}
             <div className="flex items-center gap-[5] pt-[1] flex-wrap">
@@ -308,24 +306,20 @@ export function CookieConsent() {
                 onClick={handleAcceptAll}
                 className="cookie-btn-accept text-xs"
               >
-                <Check className="w-4 h-4" />
-                Accept All
-              </button>
+                <Check className="w-4 h-4" />{ct("shared/cookie-consent:6", "Accept All")}</button>
 
               <button
                 onClick={handleAcceptNecessary}
                 className="cookie-btn-necessary text-xs"
-              >
-                Necessary Only
-              </button>
+              >{ct("shared/cookie-consent:7", "Necessary Only")}</button>
               <button
                 onClick={() => setShowPreferences(true)}
                 className="cookie-btn-prefs ml-auto"
-                aria-label="Cookie Preferences"
-                title="Preferences"
+                aria-label={ct("shared/cookie-consent:8", "Cookie Preferences")}
+                title={ct("shared/cookie-consent:9", "Preferences")}
               >
                 <Settings className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Preferences</span>
+                <span className="hidden sm:inline">{ct("shared/cookie-consent:10", "Preferences")}</span>
               </button>
             </div>
           </div>
@@ -361,17 +355,16 @@ export function CookieConsent() {
             <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
               <div className="flex items-center gap-[2.5]">
                 <Shield className="w-4 h-4 text-[#3A82F7]" />
-                <h3
+                <HeadingTag
+                  ck="shared/cookie-consent:11"
+                  tag="h3"
                   className="text-sm font-semibold uppercase tracking-wider text-white"
-                  style={{ fontFamily: "Inter, sans-serif" }}
-                >
-                  Privacy Preferences
-                </h3>
+                  style={{ fontFamily: "Inter, sans-serif" }}>{ct("shared/cookie-consent:12", "Privacy Preferences")}</HeadingTag>
               </div>
               <button
                 onClick={() => setShowPreferences(false)}
                 className="cookie-close-btn"
-                aria-label="Close modal"
+                aria-label={ct("shared/cookie-consent:13", "Close modal")}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -382,16 +375,13 @@ export function CookieConsent() {
               <div className="p-[10] rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between gap-[4]">
                 <div>
                   <div className="flex items-center gap-[2] mb-[0.5]">
-                    <span className="font-medium text-xs text-white">
-                      Essential
-                    </span>
-                    <span className="text-[9px] uppercase px-[1.5] py-[0.5] rounded bg-blue-500/20 text-blue-400 font-semibold">
-                      Always Active
-                    </span>
+                    <span className="font-medium text-xs text-white">{ct("shared/cookie-consent:14", "Essential")}</span>
+                    <span className="text-[9px] uppercase px-[1.5] py-[0.5] rounded bg-blue-500/20 text-blue-400 font-semibold">{ct("shared/cookie-consent:15", "Always Active")}</span>
                   </div>
-                  <p className="text-[11px] text-white/50 leading-normal">
-                    Required for core site functionality and security.
-                  </p>
+                  <p className="text-[11px] text-white/50 leading-normal">{ct(
+                    "shared/cookie-consent:16",
+                    "Required for core site functionality and security."
+                  )}</p>
                 </div>
                 <label className="cookie-switch">
                   <input type="checkbox" checked={true} disabled />
@@ -402,12 +392,8 @@ export function CookieConsent() {
               {/* Analytics */}
               <div className="p-[10]  rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-between gap-4">
                 <div>
-                  <span className="font-medium text-xs text-white block mb-0.5">
-                    Analytics & Performance
-                  </span>
-                  <p className="text-[11px] text-white/50 leading-normal">
-                    Helps us improve performance and content.
-                  </p>
+                  <span className="font-medium text-xs text-white block mb-0.5">{ct("shared/cookie-consent:17", "Analytics & Performance")}</span>
+                  <p className="text-[11px] text-white/50 leading-normal">{ct("shared/cookie-consent:18", "Helps us improve performance and content.")}</p>
                 </div>
                 <label className="cookie-switch">
                   <input
@@ -427,12 +413,11 @@ export function CookieConsent() {
               {/* Marketing */}
               <div className="p-[10]  rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-start justify-between gap-4">
                 <div>
-                  <span className="font-medium text-xs text-white block mb-0.5">
-                    Marketing
-                  </span>
-                  <p className="text-[11px] text-white/50 leading-normal">
-                    Allows us to tailor relevant offerings to you.
-                  </p>
+                  <span className="font-medium text-xs text-white block mb-0.5">{ct("shared/cookie-consent:19", "Marketing")}</span>
+                  <p className="text-[11px] text-white/50 leading-normal">{ct(
+                    "shared/cookie-consent:20",
+                    "Allows us to tailor relevant offerings to you."
+                  )}</p>
                 </div>
                 <label className="cookie-switch">
                   <input
@@ -454,16 +439,12 @@ export function CookieConsent() {
               <button
                 onClick={handleAcceptNecessary}
                 className="cookie-btn-necessary"
-              >
-                Reject Optional
-              </button>
+              >{ct("shared/cookie-consent:21", "Reject Optional")}</button>
               <button
                 onClick={handleSavePreferences}
                 className="cookie-btn-accept"
               >
-                <Check className="w-4 h-4" />
-                Save Settings
-              </button>
+                <Check className="w-4 h-4" />{ct("shared/cookie-consent:22", "Save Settings")}</button>
             </div>
           </div>
         </div>

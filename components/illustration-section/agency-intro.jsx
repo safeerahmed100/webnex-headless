@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AgencyIntro() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,14 @@ export function AgencyIntro() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start">
             <div className="group relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsillustration/Concept-Art-Low-Re1.png"
-                alt="Why Choose Webnex Designs for Illustration Services?"
+                src={ct(
+                  "illustration-section/agency-intro:1",
+                  "/Website/WebnexDesignsillustration/Concept-Art-Low-Re1.png"
+                )}
+                alt={ct(
+                  "illustration-section/agency-intro:2",
+                  "Why Choose Webnex Designs for Illustration Services?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"
@@ -26,48 +35,47 @@ export function AgencyIntro() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="illustration-section/agency-intro:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE{" "}
+              }}>{ct("illustration-section/agency-intro:4", "WHY CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>{" "}
-              INC. FOR ILLUSTRATION SERVICES?
-            </h2>
+              >{ct("illustration-section/agency-intro:5", "WEBNEX DESIGNS")}</span>{" "}{ct("illustration-section/agency-intro:6", "INC. FOR ILLUSTRATION SERVICES?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs creates illustrations that support your brand
-              message and bring ideas into a clear visual form. Our approach
-              focuses on understanding your style, audience, and project
-              requirements to create artwork that fits your overall identity.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "illustration-section/agency-intro:7",
+              "Webnex Designs creates illustrations that support your brand message and bring ideas into a clear visual form. Our approach focuses on understanding your style, audience, and project requirements to create artwork that fits your overall identity."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="illustration-section/agency-intro:8"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Our illustration services include:
-            </h3>
+              }}>{ct(
+              "illustration-section/agency-intro:9",
+              "Our illustration services include:"
+            )}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
               {[
-                "Custom artwork based on your brand style",
+                ct(
+                  "illustration-section/agency-intro:10",
+                  "Custom artwork based on your brand style"
+                ),
                 "Vector, digital, character, and hand-drawn illustrations",
                 "Illustrations for websites, packaging, books, and marketing materials",
                 "Creative visual concepts for different industries",

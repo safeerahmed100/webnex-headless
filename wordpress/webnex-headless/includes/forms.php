@@ -19,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 const WEBNEX_PHONE = '(888) 832-0605';
 
-function webnex_form_definitions() {
+/** The forms as written; texts edited under Form entries → Email texts are applied on top. */
+function webnex_form_definitions_default() {
 	$questions = 'If you have any questions, feel free to reach out to us.';
 	$urgent    = 'If you have any urgent matters, please feel free to call us at ' . WEBNEX_PHONE . '.';
 
@@ -211,6 +212,13 @@ function webnex_form_definitions() {
 			'label'           => 'Newsletter signup',
 			'email_field'     => 'email',
 			'name_fields'     => array(),
+			'admin_subject'   => 'New Newsletter Subscriber: {email}',
+			'heading'         => 'New Newsletter Subscriber',
+			'client_subject'  => 'Welcome to Webnex Designs Newsletter!',
+			'client_heading'  => 'Welcome Aboard!',
+			'client_tagline'  => "You're now part of the Webnex Designs community.",
+			'client_intro'    => "Thank you for subscribing to our newsletter! You'll be the first to hear about our latest projects, design insights, industry trends, and exclusive offers.\n\nAt Webnex Designs, we're passionate about creating premium digital experiences that help brands stand out. Stay tuned for inspiration delivered straight to your inbox.",
+			'button_text'     => 'Explore Our Work',
 			'success_message' => 'Successfully subscribed!',
 		),
 	);
@@ -541,10 +549,10 @@ function webnex_handle_form( WP_REST_Request $request ) {
 		$client_name = $name;
 	}
 
-	$admin_to = webnex_setting( 'forms_to' );
+	$admin_to = ! empty( $def['send_to'] ) ? $def['send_to'] : webnex_setting( 'forms_to' );
 
 	if ( 'newsletter' === $form ) {
-		list( $admin_subject, $admin_html, $client_subject, $client_html ) = webnex_newsletter_emails( $email );
+		list( $admin_subject, $admin_html, $client_subject, $client_html ) = webnex_newsletter_emails( $email, $def );
 		$paths  = array();
 		$folder = '';
 		$names  = array();
@@ -578,7 +586,7 @@ function webnex_handle_form( WP_REST_Request $request ) {
 				$client_html .= '<p><strong>' . esc_html( $label ) . ':</strong> ' . webnex_html_value( isset( $data[ $field ] ) ? $data[ $field ] : '' ) . '</p>';
 			}
 		}
-		$client_html .= '<p>' . esc_html( $def['client_footer'] ) . '</p><p>Best regards,<br/>Webnex Designs Team</p>';
+		$client_html .= '<p>' . esc_html( $def['client_footer'] ) . '</p><p>' . nl2br( esc_html( $def['signoff'] ) ) . '</p>';
 	}
 
 	$admin_sent = webnex_send_html_mail( $admin_to, $admin_subject, $admin_html, $email, $paths );
@@ -610,12 +618,16 @@ function webnex_handle_form( WP_REST_Request $request ) {
 	return webnex_form_reply( true, $def['success_message'] );
 }
 
-function webnex_newsletter_emails( $email ) {
-	$safe = esc_html( $email );
+function webnex_newsletter_emails( $email, $def ) {
+	$safe       = esc_html( $email );
+	$paragraphs = '';
+	foreach ( preg_split( '/\R\s*\R/', trim( $def['client_intro'] ) ) as $paragraph ) {
+		$paragraphs .= '<p style="color: #e0e0e0; font-size: 16px; line-height: 1.7; margin: 0 0 20px;">' . nl2br( esc_html( trim( $paragraph ) ) ) . '</p>';
+	}
 
 	$admin_html = '<div style="font-family: \'Inter\', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; border-radius: 16px; overflow: hidden; border: 1px solid rgba(58, 130, 247, 0.2);">'
 		. '<div style="background: linear-gradient(135deg, #3444DA 0%, #3A82F7 100%); padding: 32px 24px; text-align: center;">'
-		. '<h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">New Newsletter Subscriber</h1></div>'
+		. '<h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">' . esc_html( $def['heading'] ) . '</h1></div>'
 		. '<div style="padding: 32px 24px;">'
 		. '<p style="color: #e0e0e0; font-size: 16px; line-height: 1.6; margin: 0 0 16px;">A new visitor has subscribed to the Webnex Designs newsletter.</p>'
 		. '<div style="background: rgba(58, 130, 247, 0.08); border: 1px solid rgba(58, 130, 247, 0.2); border-radius: 12px; padding: 20px;">'
@@ -627,20 +639,19 @@ function webnex_newsletter_emails( $email ) {
 	$client_html = '<div style="font-family: \'Inter\', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0a0a0a; border-radius: 16px; overflow: hidden; border: 1px solid rgba(58, 130, 247, 0.15);">'
 		. '<div style="background: linear-gradient(135deg, #3444DA 0%, #3A82F7 100%); padding: 40px 24px; text-align: center;">'
 		. '<img src="https://webnexdesigns.com/Images/logo.png" alt="Webnex Designs" style="height: 50px; margin-bottom: 16px;" />'
-		. '<h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">Welcome Aboard!</h1>'
-		. '<p style="color: rgba(255,255,255,0.85); font-size: 16px; margin: 12px 0 0;">You\'re now part of the Webnex Designs community.</p></div>'
+		. '<h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">' . esc_html( $def['client_heading'] ) . '</h1>'
+		. '<p style="color: rgba(255,255,255,0.85); font-size: 16px; margin: 12px 0 0;">' . esc_html( $def['client_tagline'] ) . '</p></div>'
 		. '<div style="padding: 32px 24px;">'
-		. '<p style="color: #e0e0e0; font-size: 16px; line-height: 1.7; margin: 0 0 20px;">Thank you for subscribing to our newsletter! You\'ll be the first to hear about our latest projects, design insights, industry trends, and exclusive offers.</p>'
-		. '<p style="color: #e0e0e0; font-size: 16px; line-height: 1.7; margin: 0 0 24px;">At Webnex Designs, we\'re passionate about creating premium digital experiences that help brands stand out. Stay tuned for inspiration delivered straight to your inbox.</p>'
-		. '<div style="text-align: center; margin: 32px 0;"><a href="https://webnexdesigns.com" style="display: inline-block; background: linear-gradient(135deg, #3444DA 0%, #3A82F7 100%); color: #ffffff; text-decoration: none; padding: 14px 36px; border-radius: 50px; font-size: 15px; font-weight: 600; letter-spacing: 0.3px;">Explore Our Work</a></div>'
+		. $paragraphs
+		. '<div style="text-align: center; margin: 32px 0;"><a href="https://webnexdesigns.com" style="display: inline-block; background: linear-gradient(135deg, #3444DA 0%, #3A82F7 100%); color: #ffffff; text-decoration: none; padding: 14px 36px; border-radius: 50px; font-size: 15px; font-weight: 600; letter-spacing: 0.3px;">' . esc_html( $def['button_text'] ) . '</a></div>'
 		. '<hr style="border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 24px 0;" />'
 		. '<p style="color: #6b7280; font-size: 13px; text-align: center; margin: 0; line-height: 1.6;">Webnex Designs — Premium Digital Branding &amp; Development<br/><a href="https://webnexdesigns.com" style="color: #3A82F7; text-decoration: none;">webnexdesigns.com</a></p>'
 		. '</div></div>';
 
 	return array(
-		'New Newsletter Subscriber: ' . $email,
+		webnex_fill_plain( $def['admin_subject'], array( 'email' => $email ) ),
 		$admin_html,
-		'Welcome to Webnex Designs Newsletter!',
+		webnex_fill_plain( $def['client_subject'], array( 'email' => $email ) ),
 		$client_html,
 	);
 }

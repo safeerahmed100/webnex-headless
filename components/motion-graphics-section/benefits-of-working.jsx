@@ -1,29 +1,49 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      label: "E-Commerce",
-      text: "Product videos and promotional animations that help showcase products and increase sales.",
+      label: ct("motion-graphics-section/benefits-of-working:12", "E-Commerce"),
+      text: ct(
+        "motion-graphics-section/benefits-of-working:13",
+        "Product videos and promotional animations that help showcase products and increase sales."
+      ),
     },
     {
-      label: "Healthcare",
-      text: "Clear and professional animations that explain services, treatments, and medical information.",
+      label: ct("motion-graphics-section/benefits-of-working:14", "Healthcare"),
+      text: ct(
+        "motion-graphics-section/benefits-of-working:15",
+        "Clear and professional animations that explain services, treatments, and medical information."
+      ),
     },
     {
-      label: "Technology",
-      text: "Motion graphics that simplify technical concepts, software, and digital solutions.",
+      label: ct("motion-graphics-section/benefits-of-working:16", "Technology"),
+      text: ct(
+        "motion-graphics-section/benefits-of-working:17",
+        "Motion graphics that simplify technical concepts, software, and digital solutions."
+      ),
     },
     {
-      label: "Education",
-      text: "Interactive animations for online learning, training programs, and educational content.",
+      label: ct("motion-graphics-section/benefits-of-working:18", "Education"),
+      text: ct(
+        "motion-graphics-section/benefits-of-working:19",
+        "Interactive animations for online learning, training programs, and educational content."
+      ),
     },
     {
-      label: "Real Estate",
-      text: "Property videos and promotional animations that highlight listings and attract buyers.",
+      label: ct("motion-graphics-section/benefits-of-working:20", "Real Estate"),
+      text: ct(
+        "motion-graphics-section/benefits-of-working:21",
+        "Property videos and promotional animations that highlight listings and attract buyers."
+      ),
     },
   ];
+
+  const points = useContentList("motion-graphics-section/benefits-of-working:1", points__d);
 
   return (
     <section
@@ -35,34 +55,33 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="motion-graphics-section/benefits-of-working:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              INDUSTRIES{" "}
+              }}>{ct("motion-graphics-section/benefits-of-working:3", "INDUSTRIES")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WE SERVE
-              </span>
-            </h2>
+              >{ct("motion-graphics-section/benefits-of-working:4", "WE SERVE")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              At Webnex Designs, we create motion graphics that match the needs
-              of different industries and business goals.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "motion-graphics-section/benefits-of-working:5",
+              "At Webnex Designs, we create motion graphics that match the needs of different industries and business goals."
+            )}</p>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">
-              We work with businesses in:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">{ct(
+              "motion-graphics-section/benefits-of-working:6",
+              "We work with businesses in:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -93,22 +112,25 @@ export function BenefitsOfWorking() {
             </div>
 
             {/* Bottom Note */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">
-              Our{" "}
-              <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                motion graphics services in the USA
-              </span>{" "}
-              are designed to help businesses communicate their message through
-              engaging and professional visual content.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">{ct("motion-graphics-section/benefits-of-working:7", "Our")}{" "}
+              <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct(
+                "motion-graphics-section/benefits-of-working:8",
+                "motion graphics services in the USA"
+              )}</span>{" "}{ct(
+              "motion-graphics-section/benefits-of-working:9",
+              "are designed to help businesses communicate their message through engaging and professional visual content."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMotionGraphicsServices/1891ab36-6d5b-4cda-8304-15fb48ea.png"
-                alt="Industries We Serve"
+                src={ct(
+                  "motion-graphics-section/benefits-of-working:10",
+                  "/Website/WebnexDesignsMotionGraphicsServices/1891ab36-6d5b-4cda-8304-15fb48ea.png"
+                )}
+                alt={ct("motion-graphics-section/benefits-of-working:11", "Industries We Serve")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

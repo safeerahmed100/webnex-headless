@@ -1,9 +1,10 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-const blogData = [
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
+const blogData__d = [
   {
     id: 1,
     image: "/Images/view-futuristic-bedroom-with-furniture.png",
@@ -43,6 +44,8 @@ const staggerContainer = {
 };
 
 export function Blog() {
+  const ct = useCt();
+  const blogData = useContentList("seo-section/blog:1", blogData__d);
   return (
     <section
       id="testimonials"
@@ -68,9 +71,7 @@ export function Blog() {
                     fontSize: "35px",
                     fontWeight: 800,
                   }}
-                >
-                  blog & article
-                </div>
+                >{ct("seo-section/blog:2", "blog & article")}</div>
               </div>
               <div className="flex flex-start items-center justify-center align-center flex-col">
                 <div className="text-left">
@@ -85,9 +86,7 @@ export function Blog() {
                       // lineHeight: "20px",
                       // alignItems: "flex-start",
                     }}
-                  >
-                    Check Latest
-                  </span>
+                  >{ct("seo-section/blog:3", "Check Latest")}</span>
                 </div>
 
                 <div className="flex items-center justify-center align-center ">
@@ -108,9 +107,7 @@ export function Blog() {
                         top: "-100px",
                         zIndex: 10,
                       }}
-                    >
-                      journal
-                    </span>
+                    >{ct("seo-section/blog:4", "journal")}</span>
                     <span
                       // className="uppercase"
                       style={
@@ -125,8 +122,11 @@ export function Blog() {
                       }
                     >
                       <Image
-                        src="/Images/8c513b84357f558462b4cb0564410fcc7008a96d.gif"
-                        alt="Blog Animation"
+                        src={ct(
+                          "seo-section/blog:5",
+                          "/Images/8c513b84357f558462b4cb0564410fcc7008a96d.gif"
+                        )}
+                        alt={ct("seo-section/blog:6", "Blog Animation")}
                         width={280}
                         height={280}
                         className="w-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mx-4"
@@ -199,16 +199,17 @@ export function Blog() {
               </div>
 
               {/* Blog Title */}
-              <h3
+              <HeadingTag
+                ck="seo-section/blog:7"
+                tag="h3"
                 className="text-xl md:text-2xl font-bold leading-tight group-hover:text-[#3444DA] transition-colors duration-300"
                 style={{
                   color: "#FFFFFF",
                   fontFamily: "Boldonse, sans-serif",
                   fontWeight: 800,
-                }}
-              >
+                }}>
                 {blog.title}
-              </h3>
+              </HeadingTag>
             </motion.div>
           ))}
         </motion.div>

@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 const heroMobileStyles = `
   @media (max-width: 768px) {
     .hero-lower-content { grid-template-columns: 1fr !important; gap: 32px !important; padding: 2rem 1rem 3rem !important; }
@@ -19,6 +21,7 @@ const heroMobileStyles = `
 `;
 
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const blue = "#2D7CFF";
 
@@ -67,7 +70,9 @@ export function Hero() {
             />
           </div>
 
-          <h1
+          <HeadingTag
+            ck="branding-services-section/hero:1"
+            tag="h1"
             style={{
               textTransform: "uppercase",
               fontWeight: 900,
@@ -81,10 +86,7 @@ export function Hero() {
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
-            }}
-          >
-            Branding Services
-          </h1>
+            }}>{ct("branding-services-section/hero:2", "Branding Services")}</HeadingTag>
 
           <p
             style={{
@@ -100,11 +102,10 @@ export function Hero() {
               position: "relative",
               zIndex: 2,
             }}
-          >
-            Branding services in the USA focus on creating a consistent brand
-            identity through visual design, messaging, and brand guidelines that
-            reflect each business's purpose and direction.
-          </p>
+          >{ct(
+            "branding-services-section/hero:3",
+            "Branding services in the USA focus on creating a consistent brand identity through visual design, messaging, and brand guidelines that reflect each business's purpose and direction."
+          )}</p>
 
           <div style={{ marginTop: "1.2rem", position: "relative", zIndex: 2 }}>
             <button
@@ -134,9 +135,7 @@ export function Hero() {
                   lineHeight: "22px",
                   color: "#000000",
                 }}
-              >
-                Get Started
-              </span>
+              >{ct("branding-services-section/hero:4", "Get Started")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                 style={{
@@ -184,7 +183,9 @@ export function Hero() {
           }}
         >
           <div className="hero-text-block">
-            <h2
+            <HeadingTag
+              ck="branding-services-section/hero:5"
+              tag="h2"
               style={{
                 fontSize: "44px",
                 fontWeight: 900,
@@ -192,10 +193,8 @@ export function Hero() {
                 lineHeight: 1.4,
                 margin: 0,
                 fontFamily: "Boldonse, system-ui, sans-serif",
-              }}
-            >
-              <span style={{ color: blue }}>Branding Services </span>in the USA
-            </h2>
+              }}>
+              <span style={{ color: blue }}>{ct("branding-services-section/hero:6", "Branding Services ")}</span>{ct("branding-services-section/hero:7", "in the USA")}</HeadingTag>
             <p
               style={{
                 color: "#fff",
@@ -204,13 +203,10 @@ export function Hero() {
                 marginTop: "1.5rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Webnex Designs provides branding services in the USA, focusing on
-              building clear and consistent brand identities. Every branding
-              project is developed around the business's values, vision, and
-              communication style while maintaining a structured creative
-              process from beginning to end.
-            </p>
+            >{ct(
+              "branding-services-section/hero:8",
+              "Webnex Designs provides branding services in the USA, focusing on building clear and consistent brand identities. Every branding project is developed around the business's values, vision, and communication style while maintaining a structured creative process from beginning to end."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -219,13 +215,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Branding at Webnex Designs brings together logo design, brand
-              identity, typography, color systems, brand guidelines, visual
-              assets, and communication materials in one place. From new
-              business branding to brand refresh projects, every identity is
-              created with attention to consistency, clarity, and long-term use.
-            </p>
+            >{ct(
+              "branding-services-section/hero:9",
+              "Branding at Webnex Designs brings together logo design, brand identity, typography, color systems, brand guidelines, visual assets, and communication materials in one place. From new business branding to brand refresh projects, every identity is created with attention to consistency, clarity, and long-term use."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -234,11 +227,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Each project follows a structured workflow with planning,
-              research, design, refinement, and delivery to ensure every element
-              works together as one complete brand identity.
-            </p>
+            >{ct(
+              "branding-services-section/hero:10",
+              "Each project follows a structured workflow with planning, research, design, refinement, and delivery to ensure every element works together as one complete brand identity."
+            )}</p>
           </div>
 
           <div
@@ -257,8 +249,11 @@ export function Hero() {
               }}
             >
               <Image
-                src="/Website/Branding services/branding-agency-services.png"
-                alt="Branding Services"
+                src={ct(
+                  "branding-services-section/hero:11",
+                  "/Website/Branding services/branding-agency-services.png"
+                )}
+                alt={ct("branding-services-section/hero:12", "Branding Services")}
                 fill
                 priority
                 style={{ objectFit: "contain" }}
@@ -270,7 +265,7 @@ export function Hero() {
         <InquiryModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          packageName="Branding Strategy Call"
+          packageName={ct("branding-services-section/hero:13", "Branding Strategy Call")}
         />
       </main>
     </>

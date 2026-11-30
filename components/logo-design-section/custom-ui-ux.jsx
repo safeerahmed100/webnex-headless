@@ -2,14 +2,19 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
-  const uses = [
+  const ct = useCt();
+  const uses__d = [
     "Social media content",
     "Website visuals",
     "Video introductions and endings",
     "Digital presentations",
     "Online advertisements",
   ];
+
+  const uses = useContentList("logo-design-section/custom-ui-ux:1", uses__d);
 
   return (
     <section
@@ -27,42 +32,36 @@ export function CustomUIUX() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:col-span-6 min-w-0 main-content"
           >
-            <h2
+            <HeadingTag
+              ck="logo-design-section/custom-ui-ux:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                ANIMATED LOGO
-              </span>{" "}
-              DESIGN SERVICES
-            </h2>
+              >{ct("logo-design-section/custom-ui-ux:3", "ANIMATED LOGO")}</span>{" "}{ct("logo-design-section/custom-ui-ux:4", "DESIGN SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs creates animated logo designs that add motion and
-              personality to your brand identity. We focus on smooth animations
-              that maintain the original logo style while adapting it for
-              digital platforms.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "logo-design-section/custom-ui-ux:5",
+              "Webnex Designs creates animated logo designs that add motion and personality to your brand identity. We focus on smooth animations that maintain the original logo style while adapting it for digital platforms."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="logo-design-section/custom-ui-ux:6"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Animated logos can be used for:
-            </h3>
+              }}>{ct("logo-design-section/custom-ui-ux:7", "Animated logos can be used for:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
@@ -103,8 +102,11 @@ export function CustomUIUX() {
           >
             <div className="group relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsLogoDesignService/Grou.gif"
-                alt="Animated Logo Design Services"
+                src={ct(
+                  "logo-design-section/custom-ui-ux:8",
+                  "/Website/WebnexDesignsLogoDesignService/Grou.gif"
+                )}
+                alt={ct("logo-design-section/custom-ui-ux:9", "Animated Logo Design Services")}
                 fill
                 priority
                 unoptimized

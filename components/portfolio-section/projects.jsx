@@ -1,9 +1,10 @@
 "use client";
-
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
-import { websitePortfolioData } from "@/lib/websitePortfolioData";
+import { useState, useMemo } from "react";
+import { websitePortfolioData as websitePortfolioData__d } from "@/lib/websitePortfolioData";
+
+import { HeadingTag, useContentList, useCt, useContentListGroup } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -19,7 +20,7 @@ const staggerContainer = {
   },
 };
 
-const services = [
+const services__d = [
   { id: "all", name: "All" },
   { id: "web", name: "Web" },
   { id: "app", name: "App" },
@@ -29,14 +30,17 @@ const services = [
   { id: "merchandise", name: "Merchandise" },
 ];
 
-const portfolioData = {
-  web: websitePortfolioData.map((website) => ({
-    src: website.image,
-    alt: website.name,
-    url: website.url,
-    name: website.name,
-    isWebsite: true,
-  })),
+// The "Web" projects come from the site-wide "Portfolio: websites" list.
+const toWebsiteProject = (website) => ({
+  src: website.image,
+  alt: website.name,
+  url: website.url,
+  name: website.name,
+  isWebsite: true,
+});
+
+const portfolioData__d = {
+  web: websitePortfolioData__d.map(toWebsiteProject),
   app: [
     { src: "/assets/portfolio/App/Maskgroup.png", alt: "App Project 1" },
     { src: "/assets/portfolio/App/Maskgroup-1.png", alt: "App Project 2" },
@@ -190,6 +194,14 @@ function ServiceButton({ service, isActive, onClick }) {
 }
 
 export function Projects() {
+  const websitePortfolioData = useContentList("lib/websitePortfolioData:1", websitePortfolioData__d);
+  const portfolioDefaults = useMemo(
+    () => ({ ...portfolioData__d, web: websitePortfolioData.map(toWebsiteProject) }),
+    [websitePortfolioData]
+  );
+  const portfolioData = useContentListGroup("portfolio-section/projects:10", portfolioDefaults);
+  const ct = useCt();
+  const services = useContentList("portfolio-section/projects:1", services__d);
   const [activeService, setActiveService] = useState("all");
   const [selectedImage, setSelectedImage] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(null);
@@ -269,12 +281,10 @@ export function Projects() {
                   justifyContent: "center",
                   textTransform: "uppercase",
                 }}
-              >
-                Portfolio
-              </div>
+              >{ct("portfolio-section/projects:2", "Portfolio")}</div>
 
               {/* Main Title */}
-              <h2 className="space-y-2">
+              <HeadingTag ck="portfolio-section/projects:3" tag="h2" className="space-y-2">
                 <div
                   className="portfolio-projects-title uppercase text-center"
                   style={{
@@ -285,9 +295,7 @@ export function Projects() {
                     lineHeight: "105px",
                     letterSpacing: "0%",
                   }}
-                >
-                  Our Recent
-                </div>
+                >{ct("portfolio-section/projects:4", "Our Recent")}</div>
                 <div
                   className="portfolio-projects-title-blue uppercase text-center"
                   style={{
@@ -298,10 +306,8 @@ export function Projects() {
                     lineHeight: "105px",
                     letterSpacing: "0%",
                   }}
-                >
-                  Projects
-                </div>
-              </h2>
+                >{ct("portfolio-section/projects:5", "Projects")}</div>
+              </HeadingTag>
             </motion.div>
           </div>
 
@@ -435,7 +441,7 @@ export function Projects() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                       >
-                        <span>Visit Website</span>
+                        <span>{ct("portfolio-section/projects:6", "Visit Website")}</span>
                         <svg
                           width="16"
                           height="16"
@@ -477,7 +483,7 @@ export function Projects() {
                           boxShadow: "0 8px 24px rgba(182, 12, 242, 0.35)",
                         }}
                       >
-                        <span>View</span>
+                        <span>{ct("portfolio-section/projects:7", "View")}</span>
                         <svg
                           width="16"
                           height="16"
@@ -592,8 +598,8 @@ export function Projects() {
                 }}
               >
                 <Image
-                  src={selectedImage?.src || "/assets/portfolio/Web/01.png"}
-                  alt={selectedImage?.alt || "Test image"}
+                  src={selectedImage?.src || ct("portfolio-section/projects:8", "/assets/portfolio/Web/01.png")}
+                  alt={selectedImage?.alt || ct("portfolio-section/projects:9", "Test image")}
                   width={1200}
                   height={1200}
                   style={{

@@ -1,6 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const steps = [
   {
@@ -360,6 +361,7 @@ const timelineCSS = `
 `;
 
 export function ProcessWorkflow() {
+  const ct = useCt();
   return (
     <>
       <style>{timelineCSS}</style>
@@ -374,20 +376,19 @@ export function ProcessWorkflow() {
             transition={{ duration: 0.5 }}
           >
             <div className="pw-badge-dot" />
-            <span>Step-By-Step Workflow</span>
+            <span>{ct("cloud-computing-section/process-workflow:1", "Step-By-Step Workflow")}</span>
           </motion.div>
 
-          <motion.h2
+          <HeadingTag
+            ck="cloud-computing-section/process-workflow:2"
+            tag="h2"
+            animated
             className="pw-title"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            Our <span className="pw-title-gradient">Cloud Computing</span>
-            <br />
-            Process
-          </motion.h2>
+            transition={{ duration: 0.7, delay: 0.1 }}>{ct("cloud-computing-section/process-workflow:3", "Our ")}<span className="pw-title-gradient">{ct("cloud-computing-section/process-workflow:4", "Cloud Computing")}</span>
+            <br />{ct("cloud-computing-section/process-workflow:5", "Process")}</HeadingTag>
 
           <motion.p
             className="pw-subtitle"
@@ -395,9 +396,10 @@ export function ProcessWorkflow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            A structured, results-driven process to build, deploy, and manage your cloud environment.
-          </motion.p>
+          >{ct(
+            "cloud-computing-section/process-workflow:6",
+            "A structured, results-driven process to build, deploy, and manage your cloud environment."
+          )}</motion.p>
         </div>
 
         {/* ── Timeline ── */}
@@ -460,11 +462,13 @@ export function ProcessWorkflow() {
                         <div
                           className="pw-card-tag-dot"
                           style={{ background: step.color }}
-                        />
-                        Step {step.number}
+                        />{ct("cloud-computing-section/process-workflow:7", "Step ")}{step.number}
                       </div>
 
-                      <h3 className="pw-card-title">{step.title}</h3>
+                      <HeadingTag
+                        ck="cloud-computing-section/process-workflow:8"
+                        tag="h3"
+                        className="pw-card-title">{step.title}</HeadingTag>
                       <p className="pw-card-desc">{step.description}</p>
                     </div>
                   </div>

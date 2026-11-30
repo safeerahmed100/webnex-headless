@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -7,7 +6,10 @@ import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { X } from "lucide-react";
 import { formEndpoint } from "@/lib/forms";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
+  const ct = useCt();
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [mounted, setMounted] = useState(false);
 
@@ -176,13 +178,15 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                 e.currentTarget.style.background = "rgba(255, 255, 255, 0.1)";
                 e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
               }}
-              aria-label="Close Modal"
+              aria-label={ct("shared/inquiry-modal:1", "Close Modal")}
             >
               <X size={18} color="#FFFFFF" />
             </button>
 
             {/* Modal heading */}
-            <h2
+            <HeadingTag
+              ck="shared/inquiry-modal:2"
+              tag="h2"
               style={{
                 color: "#3A82F7",
                 fontFamily: "Boldonse, sans-serif",
@@ -191,10 +195,9 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                 textTransform: "uppercase",
                 letterSpacing: "0.02em",
                 margin: "0 0 8px 0",
-              }}
-            >
-              {packageName || "General Inquiry"}
-            </h2>
+              }}>
+              {packageName || ct("shared/inquiry-modal:3", "General Inquiry")}
+            </HeadingTag>
 
             <p
               style={{
@@ -204,9 +207,10 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                 fontWeight: 400,
                 margin: "0 0 24px 0",
               }}
-            >
-              Fill out the form below to book a strategy call with us
-            </p>
+            >{ct(
+              "shared/inquiry-modal:4",
+              "Fill out the form below to book a strategy call with us"
+            )}</p>
 
             {/* Package details preview if applicable */}
             {packageName && packagePrice && (
@@ -228,8 +232,7 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                     fontFamily: "Inter, sans-serif",
                     fontWeight: 600,
                   }}
-                >
-                  Selected Package: {packageName}
+                >{ct("shared/inquiry-modal:5", "Selected Package: ")}{packageName}
                 </span>
                 <span
                   style={{
@@ -261,13 +264,11 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
                   }}
-                >
-                  Name
-                </label>
+                >{ct("shared/inquiry-modal:6", "Name")}</label>
                 <input
                   type="text"
                   required
-                  placeholder="Your Full Name"
+                  placeholder={ct("shared/inquiry-modal:7", "Your Full Name")}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   style={{
@@ -298,13 +299,11 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
                   }}
-                >
-                  Email
-                </label>
+                >{ct("shared/inquiry-modal:8", "Email")}</label>
                 <input
                   type="email"
                   required
-                  placeholder="your.email@example.com"
+                  placeholder={ct("shared/inquiry-modal:9", "your.email@example.com")}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   style={{
@@ -335,13 +334,11 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
                   }}
-                >
-                  Contact Number
-                </label>
+                >{ct("shared/inquiry-modal:10", "Contact Number")}</label>
                 <input
                   type="tel"
                   required
-                  placeholder="+1 (555) 000-0000"
+                  placeholder={ct("shared/inquiry-modal:11", "+1 (555) 000-0000")}
                   value={contactNumber}
                   onChange={(e) => setContactNumber(e.target.value)}
                   style={{
@@ -372,13 +369,11 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                     textTransform: "uppercase",
                     letterSpacing: "0.05em",
                   }}
-                >
-                  Project Description
-                </label>
+                >{ct("shared/inquiry-modal:12", "Project Description")}</label>
                 <textarea
                   required
                   rows={4}
-                  placeholder="Tell us about your project..."
+                  placeholder={ct("shared/inquiry-modal:13", "Tell us about your project...")}
                   value={projectDescription}
                   onChange={(e) => setProjectDescription(e.target.value)}
                   style={{
@@ -466,7 +461,7 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                   }
                 }}
               >
-                {loading ? "Sending..." : "Submit Inquiry"}
+                {loading ? ct("shared/inquiry-modal:14", "Sending...") : ct("shared/inquiry-modal:15", "Submit Inquiry")}
               </button>
             </form>
           </motion.div>

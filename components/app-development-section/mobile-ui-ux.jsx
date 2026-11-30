@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,21 +15,22 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="app-development-section/mobile-ui-ux:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               {" "}
               {/* Types of Digital{" "} */}
-              <span className="text-[#fff]"> The </span>
-              <span className="text-[#2D7CFF]">Advantages </span>{" "}
-              <span className="text-[#fff]"> of Our Custom </span>
-              <span className="text-[#2D7CFF]">Merchandise Design </span>{" "}
+              <span className="text-[#fff]">{ct("app-development-section/mobile-ui-ux:2", " The ")}</span>
+              <span className="text-[#2D7CFF]">{ct("app-development-section/mobile-ui-ux:3", "Advantages ")}</span>{" "}
+              <span className="text-[#fff]">{ct("app-development-section/mobile-ui-ux:4", " of Our Custom ")}</span>
+              <span className="text-[#2D7CFF]">{ct("app-development-section/mobile-ui-ux:5", "Merchandise Design ")}</span>{" "}
               {/* <span className="text-[#fff]"> </span> */}
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
             {/* <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
@@ -67,14 +71,13 @@ export function MobileUIUX() {
                   <span
                     className="text-white text-[18px] md:text-[20px]  font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 800 }}
-                  >
-                    Brand Recognition:
-                    <span
+                  >{ct("app-development-section/mobile-ui-ux:6", "Brand Recognition:")}<span
                       className="text-white text-[18px] md:text-[20px] font-semibold"
                       style={{ fontWeight: 400 }}
-                    >
-                      Develop lasting, memorable impressions.
-                    </span>
+                    >{ct(
+                      "app-development-section/mobile-ui-ux:7",
+                      "Develop lasting, memorable impressions."
+                    )}</span>
                   </span>
                 </div>
               </div>
@@ -98,14 +101,13 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Employee & Customer Pride:
-                  <span
+                >{ct("app-development-section/mobile-ui-ux:8", "Employee & Customer Pride:")}<span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
-                  >
-                    Branded apparel fosters connection and loyalty.
-                  </span>
+                  >{ct(
+                    "app-development-section/mobile-ui-ux:9",
+                    "Branded apparel fosters connection and loyalty."
+                  )}</span>
                 </span>
               </div>
               <div
@@ -128,14 +130,13 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Low-Cost Marketing:
-                  <span
+                >{ct("app-development-section/mobile-ui-ux:10", "Low-Cost Marketing:")}<span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
-                  >
-                    One-time investment, long-term visibility.
-                  </span>
+                  >{ct(
+                    "app-development-section/mobile-ui-ux:11",
+                    "One-time investment, long-term visibility."
+                  )}</span>
                 </span>
               </div>
               <div
@@ -158,14 +159,13 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Flexibility:
-                  <span
+                >{ct("app-development-section/mobile-ui-ux:12", "Flexibility:")}<span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
-                  >
-                    Perfect for giveaways, retail, or corporate uniforms.
-                  </span>
+                  >{ct(
+                    "app-development-section/mobile-ui-ux:13",
+                    "Perfect for giveaways, retail, or corporate uniforms."
+                  )}</span>
                 </span>
               </div>
             </div>
@@ -175,8 +175,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMerchandise/categories-banner.png"
-                alt="Mobile App UI/UX Design"
+                src={ct(
+                  "app-development-section/mobile-ui-ux:14",
+                  "/Website/WebnexDesignsMerchandise/categories-banner.png"
+                )}
+                alt={ct("app-development-section/mobile-ui-ux:15", "Mobile App UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -185,16 +188,17 @@ export function MobileUIUX() {
             </div>
           </div>
 
-          <h3
+          <HeadingTag
+            ck="app-development-section/mobile-ui-ux:16"
+            tag="h3"
             className=" leading-[1.5] tracking-[-0.9px] text-[15px] md:text-[18px] xl:text-[24px] mb-4"
             style={{
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
-            Our custom merchandise design service ensures your brand doesn’t
-            just exist—it thrives in the real world.
-          </h3>
+            }}>{ct(
+            "app-development-section/mobile-ui-ux:17",
+            "Our custom merchandise design service ensures your brand doesn’t just exist—it thrives in the real world."
+          )}</HeadingTag>
         </div>
       </div>
     </section>

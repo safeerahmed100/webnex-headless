@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,54 +15,69 @@ export function PrototypeDesign() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="illustration-section/prototype-design:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY WORK WITH{" "}
+              }}>{ct("illustration-section/prototype-design:2", "WHY WORK WITH")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS?
-              </span>
-            </h2>
+              >{ct("illustration-section/prototype-design:3", "WEBNEX DESIGNS?")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              When you choose Webnex Designs for your illustration project, you
-              receive creative artwork that supports your brand and communicates
-              your message clearly.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "illustration-section/prototype-design:4",
+              "When you choose Webnex Designs for your illustration project, you receive creative artwork that supports your brand and communicates your message clearly."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
               {[
                 {
-                  title: "Original Artwork:",
-                  desc: "Every illustration is created from scratch to give your business a unique and professional look.",
+                  title: ct("illustration-section/prototype-design:5", "Original Artwork:"),
+                  desc: ct(
+                    "illustration-section/prototype-design:6",
+                    "Every illustration is created from scratch to give your business a unique and professional look."
+                  ),
                 },
                 {
-                  title: "Multiple Illustration Styles:",
-                  desc: "We create digital, vector, character, editorial, and branding illustrations that match your project requirements.",
+                  title: ct("illustration-section/prototype-design:7", "Multiple Illustration Styles:"),
+                  desc: ct(
+                    "illustration-section/prototype-design:8",
+                    "We create digital, vector, character, editorial, and branding illustrations that match your project requirements."
+                  ),
                 },
                 {
-                  title: "High-Quality Deliverables:",
-                  desc: "You receive high-resolution files that are ready for websites, social media, marketing materials, packaging, and printing.",
+                  title: ct("illustration-section/prototype-design:9", "High-Quality Deliverables:"),
+                  desc: ct(
+                    "illustration-section/prototype-design:10",
+                    "You receive high-resolution files that are ready for websites, social media, marketing materials, packaging, and printing."
+                  ),
                 },
                 {
-                  title: "Business-Focused Designs:",
-                  desc: "Our illustrations are created to strengthen your brand identity, improve visual communication, and help your business stand out.",
+                  title: ct("illustration-section/prototype-design:11", "Business-Focused Designs:"),
+                  desc: ct(
+                    "illustration-section/prototype-design:12",
+                    "Our illustrations are created to strengthen your brand identity, improve visual communication, and help your business stand out."
+                  ),
                 },
                 {
-                  title: "Reliable Illustration Services in the USA:",
-                  desc: "We work with startups, small businesses, and established brands, delivering professional illustration services in the USA with quality, consistency, and on-time delivery.",
+                  title: ct(
+                    "illustration-section/prototype-design:13",
+                    "Reliable Illustration Services in the USA:"
+                  ),
+                  desc: ct(
+                    "illustration-section/prototype-design:14",
+                    "We work with startups, small businesses, and established brands, delivering professional illustration services in the USA with quality, consistency, and on-time delivery."
+                  ),
                 },
               ].map((item, idx) => (
                 <div
@@ -95,8 +113,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsillustration/48430c73-6521-4509.png"
-                alt="Why Work with Webnex Designs?"
+                src={ct(
+                  "illustration-section/prototype-design:15",
+                  "/Website/WebnexDesignsillustration/48430c73-6521-4509.png"
+                )}
+                alt={ct(
+                  "illustration-section/prototype-design:16",
+                  "Why Work with Webnex Designs?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

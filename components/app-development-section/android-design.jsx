@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function AndroidDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDevelopment/c523a1f7ee3d1b.gif"
-                alt="Areas We Serve"
+                src={ct(
+                  "app-development-section/android-design:1",
+                  "/Website/WebnexDesignsAppDevelopment/c523a1f7ee3d1b.gif"
+                )}
+                alt={ct("app-development-section/android-design:2", "Areas We Serve")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,34 +32,30 @@ export function AndroidDesign() {
 
           {/* LEFT/BOTTOM: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1 main-content">
-            <h2
+            <HeadingTag
+              ck="app-development-section/android-design:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              AREAS{" "}
+              }}>{ct("app-development-section/android-design:4", "AREAS")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WE SERVE
-              </span>
-            </h2>
+              >{ct("app-development-section/android-design:5", "WE SERVE")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-4">
-              Webnex Designs provides mobile app development services in the USA
-              for businesses across different cities and industries.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-4">{ct(
+              "app-development-section/android-design:6",
+              "Webnex Designs provides mobile app development services in the USA for businesses across different cities and industries."
+            )}</p>
 
-            <p className="text-[#2D7CFF] text-[18px] md:text-[20px] font-bold mb-4">
-              Locations Include:
-            </p>
+            <p className="text-[#2D7CFF] text-[18px] md:text-[20px] font-bold mb-4">{ct("app-development-section/android-design:7", "Locations Include:")}</p>
 
             {/* Feature List */}
             <div className="space-y-3 mb-6">
@@ -72,11 +74,8 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">
-                  Mobile app development in{" "}
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Dallas, TX
-                  </span>
+                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">{ct("app-development-section/android-design:8", "Mobile app development in")}{" "}
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/android-design:9", "Dallas, TX")}</span>
                 </p>
               </div>
 
@@ -95,11 +94,8 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">
-                  Mobile app development in{" "}
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Atlanta, GA
-                  </span>
+                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">{ct("app-development-section/android-design:10", "Mobile app development in")}{" "}
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/android-design:11", "Atlanta, GA")}</span>
                 </p>
               </div>
 
@@ -118,11 +114,8 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">
-                  Mobile app development in{" "}
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Austin, TX
-                  </span>
+                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">{ct("app-development-section/android-design:12", "Mobile app development in")}{" "}
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/android-design:13", "Austin, TX")}</span>
                 </p>
               </div>
 
@@ -141,11 +134,8 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">
-                  Mobile app development in{" "}
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    San Francisco, CA
-                  </span>
+                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">{ct("app-development-section/android-design:14", "Mobile app development in")}{" "}
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/android-design:15", "San Francisco, CA")}</span>
                 </p>
               </div>
 
@@ -164,11 +154,8 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">
-                  Mobile app development in{" "}
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Houston, TX
-                  </span>
+                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">{ct("app-development-section/android-design:16", "Mobile app development in")}{" "}
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/android-design:17", "Houston, TX")}</span>
                 </p>
               </div>
 
@@ -187,11 +174,8 @@ export function AndroidDesign() {
                     />
                   </svg>
                 </div>
-                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">
-                  Mobile app development in{" "}
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    New Jersey
-                  </span>
+                <p className="why-custom-list-item-text !text-base md:!text-lg lg:!text-[20px] !leading-relaxed">{ct("app-development-section/android-design:18", "Mobile app development in")}{" "}
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/android-design:19", "New Jersey")}</span>
                 </p>
               </div>
             </div>
@@ -202,9 +186,10 @@ export function AndroidDesign() {
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Services are available for businesses across the USA.
-            </p>
+            >{ct(
+              "app-development-section/android-design:20",
+              "Services are available for businesses across the USA."
+            )}</p>
           </div>
         </div>
       </div>

@@ -1,34 +1,57 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Secure Infrastructure",
+      title: ct("cloud-computing-section/prototype-design:9", "Secure Infrastructure"),
       description:
-        "Cloud environments are engineered with built-in security, stability, and protection.",
+        ct(
+          "cloud-computing-section/prototype-design:10",
+          "Cloud environments are engineered with built-in security, stability, and protection."
+        ),
     },
     {
-      title: "Custom Cloud Solutions",
+      title: ct("cloud-computing-section/prototype-design:11", "Custom Cloud Solutions"),
       description:
-        "Every cloud environment is architected around the project's goals, workflows, and technical requirements.",
+        ct(
+          "cloud-computing-section/prototype-design:12",
+          "Every cloud environment is architected around the project's goals, workflows, and technical requirements."
+        ),
     },
     {
-      title: "Scalable Resources",
+      title: ct("cloud-computing-section/prototype-design:13", "Scalable Resources"),
       description:
-        "Cloud solutions designed to support changing workloads and future growth without unnecessary complexity.",
+        ct(
+          "cloud-computing-section/prototype-design:14",
+          "Cloud solutions designed to support changing workloads and future growth without unnecessary complexity."
+        ),
     },
     {
-      title: "Organized Cloud Architecture",
+      title: ct(
+        "cloud-computing-section/prototype-design:15",
+        "Organized Cloud Architecture"
+      ),
       description:
-        "Well-structured cloud environments that improve management, performance, and resource organization.",
+        ct(
+          "cloud-computing-section/prototype-design:16",
+          "Well-structured cloud environments that improve management, performance, and resource organization."
+        ),
     },
     {
-      title: "Complete Cloud Process",
+      title: ct("cloud-computing-section/prototype-design:17", "Complete Cloud Process"),
       description:
-        "Planning, deployment, migration, monitoring, and maintenance remain connected throughout every stage of the project.",
+        ct(
+          "cloud-computing-section/prototype-design:18",
+          "Planning, deployment, migration, monitoring, and maintenance remain connected throughout every stage of the project."
+        ),
     },
   ];
+
+  const points = useContentList("cloud-computing-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -42,8 +65,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Cloud Computing/cloud-computing-marketing-solutions.webp"
-                alt="Why Choose Our Cloud Computing Services?"
+                src={ct(
+                  "cloud-computing-section/prototype-design:2",
+                  "/Website/Cloud Computing/cloud-computing-marketing-solutions.webp"
+                )}
+                alt={ct(
+                  "cloud-computing-section/prototype-design:3",
+                  "Why Choose Our Cloud Computing Services?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -54,33 +83,27 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="cloud-computing-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE OUR{" "}
+              }}>{ct("cloud-computing-section/prototype-design:5", "WHY CHOOSE OUR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                CLOUD COMPUTING
-              </span>{" "}
-              SERVICES?
-            </h2>
+              >{ct("cloud-computing-section/prototype-design:6", "CLOUD COMPUTING")}</span>{" "}{ct("cloud-computing-section/prototype-design:7", "SERVICES?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              US-based cloud computing services at Webnex Designs are built
-              around reliability, security, and long-term performance. Every
-              cloud environment is developed with a structured approach that
-              keeps systems organized, efficient, and easy to manage.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "cloud-computing-section/prototype-design:8",
+              "US-based cloud computing services at Webnex Designs are built around reliability, security, and long-term performance. Every cloud environment is developed with a structured approach that keeps systems organized, efficient, and easy to manage."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">

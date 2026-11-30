@@ -16,6 +16,9 @@ import { CTA } from "@/components/digital-marketing-section/cta";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Online Marketing Specialist, Best Online Marketing Company USA.",
   description:
@@ -32,27 +35,30 @@ export async function generateMetadata() {
 }
 
 export default async function DigitalMarketingPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <div className="min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <AgencyIntro />
-        <Features />
-        <Projects />
-        <Pricing />
-        <Experience />
-        {/* <StatsLogos /> */}
-        {/* <Testimonials /> */}
-        <FAQ items={faqs} />
-        {/* <BrandPotential /> */}
-        {/* <Blog /> */}
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <AgencyIntro />
+          <Features />
+          <Projects />
+          <Pricing />
+          <Experience />
+          {/* <StatsLogos /> */}
+          {/* <Testimonials /> */}
+          <FAQ items={faqs} />
+          {/* <BrandPotential /> */}
+          {/* <Blog /> */}
+          <CTA />
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

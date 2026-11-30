@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,48 +15,41 @@ export function CustomUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="ecommerce-section/custom-ui-ux:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                SHOPIFY DEVELOPMENT
-              </span>{" "}
-              SERVICES
-            </h2>
+              >{ct("ecommerce-section/custom-ui-ux:2", "SHOPIFY DEVELOPMENT")}</span>{" "}{ct("ecommerce-section/custom-ui-ux:3", "SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs provides Shopify development services in the USA
-              for businesses that need a reliable and easy-to-manage online
-              store. Our services include new Shopify store development, store
-              customization, theme development, app integration, and website
-              improvements based on your business requirements.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "ecommerce-section/custom-ui-ux:4",
+              "Webnex Designs provides Shopify development services in the USA for businesses that need a reliable and easy-to-manage online store. Our services include new Shopify store development, store customization, theme development, app integration, and website improvements based on your business requirements."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="ecommerce-section/custom-ui-ux:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Our Shopify services include:
-            </h3>
+              }}>{ct("ecommerce-section/custom-ui-ux:6", "Our Shopify services include:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "Shopify store setup",
+                ct("ecommerce-section/custom-ui-ux:7", "Shopify store setup"),
                 "Custom Shopify theme development",
                 "Store customization",
                 "Third-party app integration",
@@ -90,8 +86,11 @@ export function CustomUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsE-Commerce/Grou.png"
-                alt="Shopify Development Services"
+                src={ct(
+                  "ecommerce-section/custom-ui-ux:8",
+                  "/Website/WebnexDesignsE-Commerce/Grou.png"
+                )}
+                alt={ct("ecommerce-section/custom-ui-ux:9", "Shopify Development Services")}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

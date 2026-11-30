@@ -1,34 +1,66 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Secure Blockchain Solutions",
+      title: ct(
+        "blockchain-development-section/prototype-design:9",
+        "Secure Blockchain Solutions"
+      ),
       description:
-        "Blockchain systems developed with secure transaction management and protected data structures.",
+        ct(
+          "blockchain-development-section/prototype-design:10",
+          "Blockchain systems developed with secure transaction management and protected data structures."
+        ),
     },
     {
-      title: "Custom Development",
+      title: ct("blockchain-development-section/prototype-design:11", "Custom Development"),
       description:
-        "Every blockchain project is developed around the goals, functionality, and technical requirements of the business.",
+        ct(
+          "blockchain-development-section/prototype-design:12",
+          "Every blockchain project is developed around the goals, functionality, and technical requirements of the business."
+        ),
     },
     {
-      title: "Scalable Architecture",
+      title: ct(
+        "blockchain-development-section/prototype-design:13",
+        "Scalable Architecture"
+      ),
       description:
-        "Blockchain environments are designed to support future growth, users, and expanding business operations.",
+        ct(
+          "blockchain-development-section/prototype-design:14",
+          "Blockchain environments are designed to support future growth, users, and expanding business operations."
+        ),
     },
     {
-      title: "Structured Development",
+      title: ct(
+        "blockchain-development-section/prototype-design:15",
+        "Structured Development"
+      ),
       description:
-        "Applications, smart contracts, and blockchain features are developed through a clear and organized process.",
+        ct(
+          "blockchain-development-section/prototype-design:16",
+          "Applications, smart contracts, and blockchain features are developed through a clear and organized process."
+        ),
     },
     {
-      title: "Complete Project Workflow",
+      title: ct(
+        "blockchain-development-section/prototype-design:17",
+        "Complete Project Workflow"
+      ),
       description:
-        "Planning, development, testing, deployment, and ongoing support remain connected throughout every stage.",
+        ct(
+          "blockchain-development-section/prototype-design:18",
+          "Planning, development, testing, deployment, and ongoing support remain connected throughout every stage."
+        ),
     },
   ];
+
+  const points = useContentList("blockchain-development-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -42,8 +74,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Blockchain Development/blockchain-development.png"
-                alt="Why Choose Our Blockchain Development Services?"
+                src={ct(
+                  "blockchain-development-section/prototype-design:2",
+                  "/Website/Blockchain Development/blockchain-development.png"
+                )}
+                alt={ct(
+                  "blockchain-development-section/prototype-design:3",
+                  "Why Choose Our Blockchain Development Services?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -54,33 +92,30 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="blockchain-development-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE OUR{" "}
+              }}>{ct("blockchain-development-section/prototype-design:5", "WHY CHOOSE OUR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                BLOCKCHAIN DEVELOPMENT
-              </span>{" "}
-              SERVICES?
-            </h2>
+              >{ct(
+                "blockchain-development-section/prototype-design:6",
+                "BLOCKCHAIN DEVELOPMENT"
+              )}</span>{" "}{ct("blockchain-development-section/prototype-design:7", "SERVICES?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Blockchain development services in the USA at Webnex Designs are
-              built around secure technology, reliable development practices,
-              and organized digital systems. Every solution is designed to align
-              with the project's technical and business requirements.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "blockchain-development-section/prototype-design:8",
+              "Blockchain development services in the USA at Webnex Designs are built around secure technology, reliable development practices, and organized digital systems. Every solution is designed to align with the project's technical and business requirements."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">

@@ -1,34 +1,66 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Brand Identity Development",
+      title: ct(
+        "branding-services-section/prototype-design:8",
+        "Brand Identity Development"
+      ),
       description:
-        "Brand identities are created with visual consistency and a clear design direction.",
+        ct(
+          "branding-services-section/prototype-design:9",
+          "Brand identities are created with visual consistency and a clear design direction."
+        ),
     },
     {
-      title: "Custom Branding",
+      title: ct("branding-services-section/prototype-design:10", "Custom Branding"),
       description:
-        "Every branding project is developed around the business's personality, goals, and communication style.",
+        ct(
+          "branding-services-section/prototype-design:11",
+          "Every branding project is developed around the business's personality, goals, and communication style."
+        ),
     },
     {
-      title: "Consistent Visual System",
+      title: ct(
+        "branding-services-section/prototype-design:12",
+        "Consistent Visual System"
+      ),
       description:
-        "Logos, colors, typography, and supporting graphics are developed as a unified identity.",
+        ct(
+          "branding-services-section/prototype-design:13",
+          "Logos, colors, typography, and supporting graphics are developed as a unified identity."
+        ),
     },
     {
-      title: "Organized Creative Process",
+      title: ct(
+        "branding-services-section/prototype-design:14",
+        "Organized Creative Process"
+      ),
       description:
-        "Every branding project follows a structured design workflow from concept through final delivery.",
+        ct(
+          "branding-services-section/prototype-design:15",
+          "Every branding project follows a structured design workflow from concept through final delivery."
+        ),
     },
     {
-      title: "Complete Branding Support",
+      title: ct(
+        "branding-services-section/prototype-design:16",
+        "Complete Branding Support"
+      ),
       description:
-        "Planning, design, refinement, brand guidelines, and supporting assets remain connected throughout the project.",
+        ct(
+          "branding-services-section/prototype-design:17",
+          "Planning, design, refinement, brand guidelines, and supporting assets remain connected throughout the project."
+        ),
     },
   ];
+
+  const points = useContentList("branding-services-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -42,8 +74,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Branding services/Logo-Design.png"
-                alt="Why Choose Our Branding Services?"
+                src={ct(
+                  "branding-services-section/prototype-design:2",
+                  "/Website/Branding services/Logo-Design.png"
+                )}
+                alt={ct(
+                  "branding-services-section/prototype-design:3",
+                  "Why Choose Our Branding Services?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -54,32 +92,28 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="branding-services-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE OUR{" "}
+              }}>{ct("branding-services-section/prototype-design:5", "WHY CHOOSE OUR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                BRANDING SERVICES?
-              </span>
-            </h2>
+              >{ct("branding-services-section/prototype-design:6", "BRANDING SERVICES?")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              US-based branding services at Webnex Designs are built around
-              consistency, clarity, and thoughtful design. Every branding
-              project is created to provide a recognizable identity that
-              supports communication across different platforms.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "branding-services-section/prototype-design:7",
+              "US-based branding services at Webnex Designs are built around consistency, clarity, and thoughtful design. Every branding project is created to provide a recognizable identity that supports communication across different platforms."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileAppDesignTrends() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,33 +15,27 @@ export function MobileAppDesignTrends() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="app-design-section/mobile-app-design-trends:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              MOBILE APP{" "}
+              }}>{ct("app-design-section/mobile-app-design-trends:2", "MOBILE APP")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                DESIGN
-              </span>{" "}
-              STANDARDS
-            </h2>
+              >{ct("app-design-section/mobile-app-design-trends:3", "DESIGN")}</span>{" "}{ct("app-design-section/mobile-app-design-trends:4", "STANDARDS")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Every mobile app is designed with a clear structure, balanced
-              layouts, and a consistent visual style. The focus is on creating
-              interfaces that are simple to understand and comfortable to use
-              across different devices and screen sizes.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "app-design-section/mobile-app-design-trends:5",
+              "Every mobile app is designed with a clear structure, balanced layouts, and a consistent visual style. The focus is on creating interfaces that are simple to understand and comfortable to use across different devices and screen sizes."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -58,11 +55,10 @@ export function MobileAppDesignTrends() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Screen layouts
-                  </span>{" "}
-                  with a clear visual hierarchy.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-design-section/mobile-app-design-trends:6", "Screen layouts")}</span>{" "}{ct(
+                  "app-design-section/mobile-app-design-trends:7",
+                  "with a clear visual hierarchy."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -81,11 +77,10 @@ export function MobileAppDesignTrends() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    UI components
-                  </span>{" "}
-                  designed for consistency.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-design-section/mobile-app-design-trends:8", "UI components")}</span>{" "}{ct(
+                  "app-design-section/mobile-app-design-trends:9",
+                  "designed for consistency."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -104,11 +99,7 @@ export function MobileAppDesignTrends() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Wireframes
-                  </span>{" "}
-                  and app flow planning.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-design-section/mobile-app-design-trends:10", "Wireframes")}</span>{" "}{ct("app-design-section/mobile-app-design-trends:11", "and app flow planning.")}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -127,11 +118,10 @@ export function MobileAppDesignTrends() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Color systems
-                  </span>{" "}
-                  and typography guidelines.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-design-section/mobile-app-design-trends:12", "Color systems")}</span>{" "}{ct(
+                  "app-design-section/mobile-app-design-trends:13",
+                  "and typography guidelines."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -150,11 +140,7 @@ export function MobileAppDesignTrends() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Responsive layouts
-                  </span>{" "}
-                  for multiple devices.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-design-section/mobile-app-design-trends:14", "Responsive layouts")}</span>{" "}{ct("app-design-section/mobile-app-design-trends:15", "for multiple devices.")}</p>
               </div>
             </div>
           </div>
@@ -163,8 +149,14 @@ export function MobileAppDesignTrends() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/image.png"
-                alt="Mobile App Design Standards"
+                src={ct(
+                  "app-design-section/mobile-app-design-trends:16",
+                  "/Website/WebnexDesignsAppDesignServices/image.png"
+                )}
+                alt={ct(
+                  "app-design-section/mobile-app-design-trends:17",
+                  "Mobile App Design Standards"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

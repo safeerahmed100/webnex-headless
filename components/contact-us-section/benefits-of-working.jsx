@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,18 +15,19 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="contact-us-section/benefits-of-working:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]"> The reason </span>{" "}
-              <span className="text-[#fff]"> why businesses trust </span>{" "}
-              <span className="text-[#2D7CFF]"> Webnex Designs </span>{" "}
-              <span className="text-[#fff]"> is:</span>{" "}
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("contact-us-section/benefits-of-working:2", " The reason ")}</span>{" "}
+              <span className="text-[#fff]">{ct("contact-us-section/benefits-of-working:3", " why businesses trust ")}</span>{" "}
+              <span className="text-[#2D7CFF]">{ct("contact-us-section/benefits-of-working:4", " Webnex Designs ")}</span>{" "}
+              <span className="text-[#fff]">{ct("contact-us-section/benefits-of-working:5", " is:")}</span>{" "}
+            </HeadingTag>
 
             {/* Description */}
             {/* <p
@@ -68,15 +72,13 @@ export function BenefitsOfWorking() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Experienced:
-                  <span
+                >{ct("contact-us-section/benefits-of-working:6", "Experienced:")}<span
                     className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 400 }}
-                  >
-                    Has a history of providing best web development services in
-                    USA.
-                  </span>
+                  >{ct(
+                    "contact-us-section/benefits-of-working:7",
+                    "Has a history of providing best web development services in USA."
+                  )}</span>
                 </span>
               </div>
               <div className="flex items-top gap-3" style={{ padding: "8px" }}>
@@ -95,15 +97,13 @@ export function BenefitsOfWorking() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Budget-friendly Packages:
-                  <span
+                >{ct("contact-us-section/benefits-of-working:8", "Budget-friendly Packages:")}<span
                     className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 400 }}
-                  >
-                    We offer professional websites to all businesses at
-                    affordable prices.
-                  </span>
+                  >{ct(
+                    "contact-us-section/benefits-of-working:9",
+                    "We offer professional websites to all businesses at affordable prices."
+                  )}</span>
                 </span>
               </div>
               <div className="flex items-top gap-3" style={{ padding: "8px" }}>
@@ -122,15 +122,13 @@ export function BenefitsOfWorking() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Crafted-to-fit Solutions:
-                  <span
+                >{ct("contact-us-section/benefits-of-working:10", "Crafted-to-fit Solutions:")}<span
                     className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 400 }}
-                  >
-                    From the startup level all the way to enterprises, we offer
-                    custom-designed web development services USA.
-                  </span>
+                  >{ct(
+                    "contact-us-section/benefits-of-working:11",
+                    "From the startup level all the way to enterprises, we offer custom-designed web development services USA."
+                  )}</span>
                 </span>
               </div>
               <div className="flex items-top gap-3" style={{ padding: "8px" }}>
@@ -149,14 +147,13 @@ export function BenefitsOfWorking() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Expert Team:
-                  <span
+                >{ct("contact-us-section/benefits-of-working:12", "Expert Team:")}<span
                     className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 400 }}
-                  >
-                    We have some of the best web development experts for hire.
-                  </span>
+                  >{ct(
+                    "contact-us-section/benefits-of-working:13",
+                    "We have some of the best web development experts for hire."
+                  )}</span>
                 </span>
               </div>
               <div className="flex items-top gap-3" style={{ padding: "8px" }}>
@@ -175,14 +172,13 @@ export function BenefitsOfWorking() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  End-to-End Support:
-                  <span
+                >{ct("contact-us-section/benefits-of-working:14", "End-to-End Support:")}<span
                     className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 400 }}
-                  >
-                    Through consultation up to maintenance, we are with you.
-                  </span>
+                  >{ct(
+                    "contact-us-section/benefits-of-working:15",
+                    "Through consultation up to maintenance, we are with you."
+                  )}</span>
                 </span>
               </div>
             </div>
@@ -199,8 +195,11 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsWebsiteDevelopment/67568157-a8bb-44b3.png"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "contact-us-section/benefits-of-working:16",
+                  "/Website/WebnexDesignsWebsiteDevelopment/67568157-a8bb-44b3.png"
+                )}
+                alt={ct("contact-us-section/benefits-of-working:17", "Custom UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

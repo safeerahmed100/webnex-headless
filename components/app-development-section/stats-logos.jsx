@@ -1,9 +1,10 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-const testimonials = [
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
+const testimonials__d = [
   {
     id: 1,
     text: "I will let my mum know about this, she could really make use of software! Very easy to use, since I invested in software I made over 100,000 dollars profits. I just can't get enough of software. I want to get a t-shirt with software on it so I can show it off to everyone.",
@@ -42,6 +43,8 @@ const staggerContainer = {
 };
 
 export function StatsLogos() {
+  const ct = useCt();
+  const testimonials = useContentList("app-development-section/stats-logos:1", testimonials__d);
   return (
     <section
       id="testimonials"
@@ -67,9 +70,7 @@ export function StatsLogos() {
                     fontSize: "35px",
                     fontWeight: 800,
                   }}
-                >
-                  TESTIMONIALS
-                </div>
+                >{ct("app-development-section/stats-logos:2", "TESTIMONIALS")}</div>
               </div>
               <div className="flex flex-start   flex-col">
                 <div className="text-left">
@@ -83,12 +84,13 @@ export function StatsLogos() {
                       lineHeight: "120px",
                       alignItems: "flex-start",
                     }}
-                  >
-                    WHAT OUR
-                  </span>
+                  >{ct("app-development-section/stats-logos:3", "WHAT OUR")}</span>
                   <Image
-                    src="/Images/e35959d909724da0bff09bcff904cca216deb3db.gif"
-                    alt="Testimonials Animation"
+                    src={ct(
+                      "app-development-section/stats-logos:4",
+                      "/Images/e35959d909724da0bff09bcff904cca216deb3db.gif"
+                    )}
+                    alt={ct("app-development-section/stats-logos:5", "Testimonials Animation")}
                     width={180}
                     height={180}
                     className="w-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mx-4"
@@ -115,9 +117,7 @@ export function StatsLogos() {
                         lineHeight: "120px",
                         marginLeft: "120px",
                       }}
-                    >
-                      CLIENTS SAY?
-                    </span>
+                    >{ct("app-development-section/stats-logos:6", "CLIENTS SAY?")}</span>
 
                     {/* Decorative circles */}
                     <div
@@ -157,8 +157,11 @@ export function StatsLogos() {
           >
             <div className="relative">
               <Image
-                src="/Images/1292607_Person_Woman_1080x1920-2.gif"
-                alt="Client testimonial"
+                src={ct(
+                  "app-development-section/stats-logos:7",
+                  "/Images/1292607_Person_Woman_1080x1920-2.gif"
+                )}
+                alt={ct("app-development-section/stats-logos:8", "Client testimonial")}
                 width={480}
                 height={520}
                 className="object-cover rounded-lg"
@@ -178,8 +181,8 @@ export function StatsLogos() {
             {/* Quote Icon */}
             <div className="mb-8">
               <Image
-                src="/Images/Vector.svg"
-                alt="Quote Icon"
+                src={ct("app-development-section/stats-logos:9", "/Images/Vector.svg")}
+                alt={ct("app-development-section/stats-logos:10", "Quote Icon")}
                 width={80}
                 height={80}
                 className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24"
@@ -214,7 +217,9 @@ export function StatsLogos() {
               transition={{ duration: 0.8, delay: 1.3 }}
             >
               <div className="flex flex-row items-center justify-spacing-around gap-4">
-                <h4
+                <HeadingTag
+                  ck="app-development-section/stats-logos:11"
+                  tag="h4"
                   className="text-white mb-2"
                   style={{
                     fontFamily: "Boldonse",
@@ -224,10 +229,9 @@ export function StatsLogos() {
                     lineHeight: "32.96px",
                     letterSpacing: "0%",
                     verticalAlign: "middle",
-                  }}
-                >
+                  }}>
                   {testimonials[0].author}
-                </h4>
+                </HeadingTag>
                 <p className="text-gray-400 text-base md:text-lg pl-[5] items-center justify-center ">
                   {testimonials[0].position}
                 </p>
@@ -258,9 +262,7 @@ export function StatsLogos() {
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
                   }}
-                >
-                  2
-                </span>
+                >{ct("app-development-section/stats-logos:12", "2")}</span>
                 <span
                   style={{
                     color: "white",
@@ -273,17 +275,18 @@ export function StatsLogos() {
                     textAlign: "center",
                     verticalAlign: "middle",
                   }}
-                >
-                  / 3
-                </span>
+                >{ct("app-development-section/stats-logos:13", "/ 3")}</span>
               </div>
             </motion.div>
 
             {/* Decorative Elements */}
             <div className="mt-12 relative">
               <Image
-                src="/Images/3a9a566377c9d8b84c10c3a54e7aa65f4f4c5431.png"
-                alt="Decorative elements"
+                src={ct(
+                  "app-development-section/stats-logos:14",
+                  "/Images/3a9a566377c9d8b84c10c3a54e7aa65f4f4c5431.png"
+                )}
+                alt={ct("app-development-section/stats-logos:15", "Decorative elements")}
                 width={480}
                 height={220}
                 className="object-contain"

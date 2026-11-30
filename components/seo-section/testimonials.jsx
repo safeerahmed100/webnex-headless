@@ -1,11 +1,13 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Testimonials() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -56,8 +58,8 @@ export function Testimonials() {
           style={{ opacity: 0.3, zIndex: -1 }}
         >
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct("seo-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+            alt={ct("seo-section/testimonials:2", "Animated background")}
             className="w-full h-full"
             style={{
               width: "100%",
@@ -83,7 +85,10 @@ export function Testimonials() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="seo-section/testimonials:3"
+              tag="h2"
+              animated
               className="text-white mb-6 mx-auto flex max-w-[1200px] flex-wrap"
               style={{
                 fontFamily: "Boldonse, Arial, sans-serif",
@@ -99,10 +104,7 @@ export function Testimonials() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Start Your SEO Project
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct("seo-section/testimonials:4", "Start Your SEO Project")}</HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -115,12 +117,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Webnex Designs provides SEO services in the USA including
-              technical SEO, on-page SEO, off-page SEO, local SEO, keyword
-              research, and website optimization for different business
-              requirements.
-            </motion.p>
+            >{ct(
+              "seo-section/testimonials:5",
+              "Webnex Designs provides SEO services in the USA including technical SEO, on-page SEO, off-page SEO, local SEO, keyword research, and website optimization for different business requirements."
+            )}</motion.p>
             <motion.p
               className="text-white text-base md:text-lg lg:text-xl leading-relaxed mb-8 max-w-lg mx-auto text-center"
               style={{
@@ -131,9 +131,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Get in touch with Webnex Designs to discuss your SEO requirements.
-            </motion.p>
+            >{ct(
+              "seo-section/testimonials:6",
+              "Get in touch with Webnex Designs to discuss your SEO requirements."
+            )}</motion.p>
             {/* CTA Button */}
             <motion.div
               className="flex justify-center items-center w-full"
@@ -203,9 +204,7 @@ export function Testimonials() {
                     color: "#000000",
                     transition: "color 0.7s ease",
                   }}
-                >
-                  Book A Call
-                </span>
+                >{ct("seo-section/testimonials:7", "Book A Call")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                   style={{
@@ -259,7 +258,7 @@ export function Testimonials() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="SEO Strategy Call"
+        packageName={ct("seo-section/testimonials:8", "SEO Strategy Call")}
       />
     </div>
   );

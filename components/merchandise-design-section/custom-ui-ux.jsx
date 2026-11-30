@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,31 +15,28 @@ export function CustomUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="merchandise-design-section/custom-ui-ux:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">On-Page SEO </span> Services
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("merchandise-design-section/custom-ui-ux:2", "On-Page SEO ")}</span>{ct("merchandise-design-section/custom-ui-ux:3", " Services")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px]  max-w-[560px] ">
-              Your content on the website must not just be there, but work. Our
-              on-page SEO services optimise each page so that it becomes
-              relevant, user-friendly, and search-friendly.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px]  max-w-[560px] ">{ct(
+              "merchandise-design-section/custom-ui-ux:4",
+              "Your content on the website must not just be there, but work. Our on-page SEO services optimise each page so that it becomes relevant, user-friendly, and search-friendly."
+            )}</p>
             <p
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              We take care of:
-            </p>
+            >{ct("merchandise-design-section/custom-ui-ux:5", "We take care of:")}</p>
 
             {/* OUR DESIGNS ARE IDEAL FOR Label */}
 
@@ -61,9 +61,10 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Title tags and meta descriptions with keywords
-                </span>
+                >{ct(
+                  "merchandise-design-section/custom-ui-ux:6",
+                  "Title tags and meta descriptions with keywords"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -84,9 +85,10 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Structured heading tags (H1, H2, H3)
-                </span>
+                >{ct(
+                  "merchandise-design-section/custom-ui-ux:7",
+                  "Structured heading tags (H1, H2, H3)"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -107,9 +109,10 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Image optimization in the form of alt-text
-                </span>
+                >{ct(
+                  "merchandise-design-section/custom-ui-ux:8",
+                  "Image optimization in the form of alt-text"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -130,9 +133,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  In-topic navigation
-                </span>
+                >{ct("merchandise-design-section/custom-ui-ux:9", "In-topic navigation")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -153,26 +154,27 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Clear, engaging content
-                </span>
+                >{ct("merchandise-design-section/custom-ui-ux:10", "Clear, engaging content")}</span>
               </div>
             </div>
             <p
               className="text-[#fff] text-[15px] md:text-[18px]  max-w-[560px] mb-6"
               style={{ fontFamily: "boldonse , sans-serif", fontWeight: 400 }}
-            >
-              The result: improved rankings and an improved experience for your
-              audience.
-            </p>
+            >{ct(
+              "merchandise-design-section/custom-ui-ux:11",
+              "The result: improved rankings and an improved experience for your audience."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/magento_seo.png"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "merchandise-design-section/custom-ui-ux:12",
+                  "/Website/WebnexDesignsSEOServices/magento_seo.png"
+                )}
+                alt={ct("merchandise-design-section/custom-ui-ux:13", "Custom UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

@@ -1,9 +1,10 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { appPortfolioData } from "@/lib/appPortfolioData";
+import { appPortfolioData as appPortfolioData__d } from "@/lib/appPortfolioData";
+
+import { HeadingTag, useCt, useContentList } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -20,6 +21,8 @@ const staggerContainer = {
 };
 
 export function AppShowcase() {
+  const appPortfolioData = useContentList("lib/appPortfolioData:1", appPortfolioData__d);
+  const ct = useCt();
   const [isLargeScreen, setIsLargeScreen] = useState(false);
 
   useEffect(() => {
@@ -76,7 +79,9 @@ export function AppShowcase() {
           transition={{ duration: 0.6 }}
           className="text-center mb-20 md:mb-28"
         >
-          <h2
+          <HeadingTag
+            ck="portfolio-section/app-showcase:1"
+            tag="h2"
             className="uppercase font-bold mb-6"
             style={{
               fontFamily: "Boldonse, sans-serif",
@@ -84,10 +89,8 @@ export function AppShowcase() {
               color: "#FFFFFF",
               lineHeight: "1.2",
               letterSpacing: "-1px",
-            }}
-          >
-            Featured <span style={{ color: "#3A82F7" }}>App Projects</span>
-          </h2>
+            }}>{ct("portfolio-section/app-showcase:2", "Featured ")}<span style={{ color: "#3A82F7" }}>{ct("portfolio-section/app-showcase:3", "App Projects")}</span>
+          </HeadingTag>
           <p
             style={{
               fontSize: "17px",
@@ -97,10 +100,10 @@ export function AppShowcase() {
               lineHeight: "1.7",
               fontWeight: 400,
             }}
-          >
-            Explore our latest mobile app developments with seamless user
-            experiences and innovative features
-          </p>
+          >{ct(
+            "portfolio-section/app-showcase:4",
+            "Explore our latest mobile app developments with seamless user experiences and innovative features"
+          )}</p>
         </motion.div>
 
         <motion.div
@@ -245,7 +248,9 @@ export function AppShowcase() {
                   </div>
 
                   {/* Title */}
-                  <h3
+                  <HeadingTag
+                    ck="portfolio-section/app-showcase:5"
+                    tag="h3"
                     className="uppercase font-bold leading-tight flex flex-wrap my-[10px]"
                     style={{
                       fontFamily: "Boldonse, sans-serif",
@@ -259,10 +264,9 @@ export function AppShowcase() {
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
-                    }}
-                  >
+                    }}>
                     {app.name}
-                  </h3>
+                  </HeadingTag>
 
                   {/* Subtitle */}
                   <p
@@ -321,8 +325,11 @@ export function AppShowcase() {
                           whileTap={{ scale: 0.95 }}
                         >
                           <Image
-                            src="/assets/portfolio/AppDesign/AppStoreButton.png"
-                            alt="Apple App Store"
+                            src={ct(
+                              "portfolio-section/app-showcase:6",
+                              "/assets/portfolio/AppDesign/AppStoreButton.png"
+                            )}
+                            alt={ct("portfolio-section/app-showcase:7", "Apple App Store")}
                             width={160}
                             height={48}
                             style={{
@@ -351,8 +358,11 @@ export function AppShowcase() {
                           whileTap={{ scale: 0.95 }}
                         >
                           <Image
-                            src="/assets/portfolio/AppDesign/PlayStoreButton.png"
-                            alt="Google Play Store"
+                            src={ct(
+                              "portfolio-section/app-showcase:8",
+                              "/assets/portfolio/AppDesign/PlayStoreButton.png"
+                            )}
+                            alt={ct("portfolio-section/app-showcase:9", "Google Play Store")}
                             width={160}
                             height={48}
                             style={{

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -13,8 +16,11 @@ export function CustomUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsLogoDesignService/Grou.gif"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "marketing-collateral-section/custom-ui-ux:1",
+                  "/Website/WebnexDesignsLogoDesignService/Grou.gif"
+                )}
+                alt={ct("marketing-collateral-section/custom-ui-ux:2", "Custom UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -24,23 +30,21 @@ export function CustomUIUX() {
           </div>
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="marketing-collateral-section/custom-ui-ux:3"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">Animated Logo</span> Design
-              Services
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("marketing-collateral-section/custom-ui-ux:4", "Animated Logo")}</span>{ct("marketing-collateral-section/custom-ui-ux:5", " Design Services")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px]  max-w-[560px] ">
-              Motion makes an impact in the digital world. Our brand presence
-              with our animated logo design services makes your brand lively and
-              inspiring. Animated logos are ideal in:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px]  max-w-[560px] ">{ct(
+              "marketing-collateral-section/custom-ui-ux:6",
+              "Motion makes an impact in the digital world. Our brand presence with our animated logo design services makes your brand lively and inspiring. Animated logos are ideal in:"
+            )}</p>
             {/* <span
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
               style={{
@@ -74,9 +78,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Social media campaigns
-                </span>
+                >{ct("marketing-collateral-section/custom-ui-ux:7", "Social media campaigns")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -97,9 +99,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Video intros and outros
-                </span>
+                >{ct("marketing-collateral-section/custom-ui-ux:8", "Video intros and outros")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -120,9 +120,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Website headers
-                </span>
+                >{ct("marketing-collateral-section/custom-ui-ux:9", "Website headers")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -143,9 +141,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Digital advertising
-                </span>
+                >{ct("marketing-collateral-section/custom-ui-ux:10", "Digital advertising")}</span>
               </div>
               {/* <div
                 className="flex items-center gap-3"
@@ -174,10 +170,10 @@ export function CustomUIUX() {
             <p
               className="text-[#fff] text-[15px] md:text-[18px]  max-w-[560px] mb-6"
               style={{ fontFamily: "boldonse , sans-serif", fontWeight: 400 }}
-            >
-              With the introduction of motion, your logo is more dynamic,
-              catchy, and suitable for the dynamic digital world today.
-            </p>
+            >{ct(
+              "marketing-collateral-section/custom-ui-ux:11",
+              "With the introduction of motion, your logo is more dynamic, catchy, and suitable for the dynamic digital world today."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}

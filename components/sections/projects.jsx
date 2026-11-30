@@ -1,8 +1,9 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -64,6 +65,7 @@ const projects = [
 ];
 
 export function Projects() {
+  const ct = useCt();
   const router = useRouter();
 
   return (
@@ -133,12 +135,10 @@ export function Projects() {
                   justifyContent: "center",
                   textTransform: "uppercase",
                 }}
-              >
-                Portfolio
-              </div>
+              >{ct("sections/projects:1", "Portfolio")}</div>
 
               {/* Main Title */}
-              <h2 className="space-y-2">
+              <HeadingTag ck="sections/projects:2" tag="h2" className="space-y-2">
                 <div
                   className="uppercase text-center"
                   style={{
@@ -149,9 +149,7 @@ export function Projects() {
                     lineHeight: "105px",
                     letterSpacing: "0%",
                   }}
-                >
-                  The Our Recent
-                </div>
+                >{ct("sections/projects:3", "The Our Recent")}</div>
                 <div
                   className="uppercase text-center"
                   style={{
@@ -162,10 +160,8 @@ export function Projects() {
                     lineHeight: "105px",
                     letterSpacing: "0%",
                   }}
-                >
-                  Projects
-                </div>
-              </h2>
+                >{ct("sections/projects:4", "Projects")}</div>
+              </HeadingTag>
             </motion.div>
           </div>
 
@@ -402,9 +398,7 @@ export function Projects() {
                   color: "#000000",
                   transition: "color 0.7s ease",
                 }}
-              >
-                View All Portfolio
-              </span>
+              >{ct("sections/projects:5", "View All Portfolio")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                 style={{

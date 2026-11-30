@@ -1,14 +1,19 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "Cloud environments planned around your infrastructure and business requirements.",
     "AWS and Google Cloud solutions developed using organized cloud architecture.",
     "Structured deployment that keeps systems efficient and easy to manage.",
     "Secure cloud configurations with attention to storage, networking, and access management.",
     "A connected process from planning and migration to deployment, monitoring, and ongoing support.",
   ];
+
+  const points = useContentList("cloud-computing-section/mobile-ui-ux:1", points__d);
 
   return (
     <section
@@ -20,33 +25,29 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="cloud-computing-section/mobile-ui-ux:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY{" "}
+              }}>{ct("cloud-computing-section/mobile-ui-ux:3", "WHY")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
+              >{ct("cloud-computing-section/mobile-ui-ux:4", "WEBNEX DESIGNS")}</span>
               ?
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs approaches cloud computing with careful planning,
-              structured implementation, and consistent management. Every cloud
-              environment is developed to support daily operations while
-              maintaining security, stability, and long-term performance.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "cloud-computing-section/mobile-ui-ux:5",
+              "Webnex Designs approaches cloud computing with careful planning, structured implementation, and consistent management. Every cloud environment is developed to support daily operations while maintaining security, stability, and long-term performance."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -78,8 +79,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Cloud Computing/marquee-blade-image-cloud-computing-1440x1440-1.webp"
-                alt="Why Webnex Designs?"
+                src={ct(
+                  "cloud-computing-section/mobile-ui-ux:6",
+                  "/Website/Cloud Computing/marquee-blade-image-cloud-computing-1440x1440-1.webp"
+                )}
+                alt={ct("cloud-computing-section/mobile-ui-ux:7", "Why Webnex Designs?")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

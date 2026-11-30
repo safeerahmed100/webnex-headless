@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,42 +17,40 @@ export function AndroidDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="marketing-collateral-section/android-design:1"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">ANDROID APP</span>
-            </h2>
-            <h2
+              }}>
+              <span className="text-[#2D7CFF]">{ct("marketing-collateral-section/android-design:2", "ANDROID APP")}</span>
+            </HeadingTag>
+            <HeadingTag
+              ck="marketing-collateral-section/android-design:3"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              DESIGN SERVICES
-            </h2>
+              }}>{ct("marketing-collateral-section/android-design:4", "DESIGN SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              Android apps should run on a variety of devices and display sizes.
-              Our Android app design services use Google Material Design to
-              create scalable and flexible apps.
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "marketing-collateral-section/android-design:5",
+              "Android apps should run on a variety of devices and display sizes. Our Android app design services use Google Material Design to create scalable and flexible apps."
+            )}</p>
 
             {/* WE ENSURE Label */}
-            <h3
+            <HeadingTag
+              ck="marketing-collateral-section/android-design:6"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WE ENSURE:
-            </h3>
+              }}>{ct("marketing-collateral-section/android-design:7", "WE ENSURE:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-3 mb-8">
@@ -72,9 +73,10 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Interfaces that adapt to screen resolutions
-                </span>
+                >{ct(
+                  "marketing-collateral-section/android-design:8",
+                  "Interfaces that adapt to screen resolutions"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -95,9 +97,10 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Simple and clear navigation
-                </span>
+                >{ct(
+                  "marketing-collateral-section/android-design:9",
+                  "Simple and clear navigation"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -118,9 +121,10 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Consistent Material Design experience
-                </span>
+                >{ct(
+                  "marketing-collateral-section/android-design:10",
+                  "Consistent Material Design experience"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -141,17 +145,21 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Great performance and fast loading speed
-                </span>
+                >{ct(
+                  "marketing-collateral-section/android-design:11",
+                  "Great performance and fast loading speed"
+                )}</span>
               </div>
             </div>
           </div>
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/glowing-blue-neon-android-logo-black-background.png"
-                alt="Android App Design"
+                src={ct(
+                  "marketing-collateral-section/android-design:12",
+                  "/Website/WebnexDesignsAppDesignServices/glowing-blue-neon-android-logo-black-background.png"
+                )}
+                alt={ct("marketing-collateral-section/android-design:13", "Android App Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

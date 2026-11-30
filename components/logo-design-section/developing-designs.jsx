@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function DevelopingDesigns() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function DevelopingDesigns() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-2 lg:order-1">
             <div className="group relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/354979522c01244af92ca7b0f9a57b24.gif"
-                alt="Developing Designs That Work"
+                src={ct(
+                  "logo-design-section/developing-designs:1",
+                  "/Website/WebnexDesignsAppDesignServices/354979522c01244af92ca7b0f9a57b24.gif"
+                )}
+                alt={ct("logo-design-section/developing-designs:2", "Developing Designs That Work")}
                 fill
                 priority
                 unoptimized
@@ -27,33 +33,34 @@ export function DevelopingDesigns() {
 
           {/* RIGHT: Text Content */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="logo-design-section/developing-designs:3"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">DEVELOPING DESIGNS</span>
-            </h2>
-            <h2
+              }}>
+              <span className="text-[#2D7CFF]">{ct("logo-design-section/developing-designs:4", "DEVELOPING DESIGNS")}</span>
+            </HeadingTag>
+            <HeadingTag
+              ck="logo-design-section/developing-designs:5"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              THAT WORK
-            </h2>
+              }}>{ct("logo-design-section/developing-designs:6", "THAT WORK")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              We are not just app designers, we are experience designers.
-              Startups and global brands trust{" "}
-              <span className="text-white font-semibold">Webnex Designs</span>{" "}
-              to design apps that attract, retain, and convert users. We are
-              user-focused, research-based, and growth-oriented.
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "logo-design-section/developing-designs:7",
+              "We are not just app designers, we are experience designers. Startups and global brands trust"
+            )}{" "}
+              <span className="text-white font-semibold">{ct("logo-design-section/developing-designs:8", "Webnex Designs")}</span>{" "}{ct(
+              "logo-design-section/developing-designs:9",
+              "to design apps that attract, retain, and convert users. We are user-focused, research-based, and growth-oriented."
+            )}</p>
           </div>
         </div>
       </div>

@@ -1,9 +1,10 @@
 "use client";
-
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -19,7 +20,7 @@ const staggerContainer = {
   },
 };
 
-const services = [
+const services__d = [
   {
     number: "01",
     title: "Branding & Identity Design",
@@ -204,6 +205,8 @@ const services = [
 ];
 
 export function Features() {
+  const ct = useCt();
+  const services = useContentList("sections/features:1", services__d);
   const [expandedService, setExpandedService] = useState(0);
   const router = useRouter();
 
@@ -226,10 +229,11 @@ export function Features() {
           {/* Section Header */}
           <div className="space-y-8 w-full">
             <motion.div variants={fadeInUp}>
-              <h2
+              <HeadingTag
+                ck="sections/features:2"
+                tag="h2"
                 className="features-header flex flex-row justify-space-between align-center items-center w-full"
-                style={{ justifyContent: "space-between", margin: 0 }}
-              >
+                style={{ justifyContent: "space-between", margin: 0 }}>
                 <div className="features-what-we-do flex flex-start items-center">
                   <span
                     className="features-label uppercase tracking-wider"
@@ -239,8 +243,7 @@ export function Features() {
                       fontSize: "clamp(18px, 4vw, 35px)",
                       fontWeight: 800,
                     }}
-                  >
-                    WHAT WE DO?{" "}
+                  >{ct("sections/features:3", "WHAT WE DO?")}{" "}
                   </span>
                 </div>
                 <div className="features-titles flex justify-center items-center flex-col">
@@ -253,7 +256,7 @@ export function Features() {
                         fontWeight: 800,
                       }}
                     >
-                      {" "}DISCOVER OUR{" "}
+                      {" "}{ct("sections/features:4", "DISCOVER OUR")}{" "}
                     </span>
                   </div>
 
@@ -266,13 +269,11 @@ export function Features() {
                           fontFamily: "Boldonse, sans-serif",
                           fontWeight: 800,
                         }}
-                      >
-                        SERVICES
-                      </span>
+                      >{ct("sections/features:5", "SERVICES")}</span>
                     </div>
                   </div>
                 </div>
-              </h2>
+              </HeadingTag>
             </motion.div>
           </div>
 
@@ -328,7 +329,9 @@ export function Features() {
                       {service.number}
                     </span>
 
-                    <h3
+                    <HeadingTag
+                      ck="sections/features:6"
+                      tag="h3"
                       className="features-service-title uppercase"
                       style={{
                         color: "#FFFFFF",
@@ -337,10 +340,9 @@ export function Features() {
                         fontWeight: 400,
                         lineHeight: "1.2",
                         letterSpacing: "-0.02em",
-                      }}
-                    >
+                      }}>
                       {service.title}
-                    </h3>
+                    </HeadingTag>
                   </div>
 
                   {/* Right Section - Expand/Collapse Chevron Arrow */}
@@ -530,9 +532,7 @@ export function Features() {
                             color: "#000000",
                             fontFamily: "Boldonse, Inter, sans-serif",
                           }}
-                        >
-                          Explore
-                        </span>
+                        >{ct("sections/features:7", "Explore")}</span>
                         <div
                           className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                           style={{

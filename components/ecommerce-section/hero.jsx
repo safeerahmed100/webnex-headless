@@ -3,7 +3,10 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -66,7 +69,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="ecommerce-section/hero:1"
+          tag="h1"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -76,10 +81,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             marginBottom: "0.3rem",
-          }}
-        >
-          E-Commerce Services
-        </h1>
+          }}>{ct("ecommerce-section/hero:2", "E-Commerce Services")}</HeadingTag>
         <p
           style={{
             color: "#fff",
@@ -88,11 +90,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          E-commerce services in the USA for online stores, shopping websites,
-          product management, payment integration, and order management.
-          Solutions are designed to create a simple shopping experience with
-          secure features and easy website management.{" "}
+        >{ct(
+          "ecommerce-section/hero:3",
+          "E-commerce services in the USA for online stores, shopping websites, product management, payment integration, and order management. Solutions are designed to create a simple shopping experience with secure features and easy website management."
+        )}{" "}
         </p>
 
         {/* Gradient Button */}
@@ -144,9 +145,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("ecommerce-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -209,7 +208,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h1
+          <HeadingTag
+            ck="ecommerce-section/hero:5"
+            tag="h1"
             style={{
               fontSize: "clamp(28px, 4.5vw, 54px)",
               fontWeight: 900,
@@ -218,19 +219,15 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              E-Commerce{" "}
-            </span>
-            Services
-          </h1>
+            >{ct("ecommerce-section/hero:6", "E-Commerce")}{" "}
+            </span>{ct("ecommerce-section/hero:7", "Services")}</HeadingTag>
           <p
             style={{
               color: "#fff",
@@ -241,14 +238,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs provides e-commerce services in the USA for
-            businesses that need professional online stores with organized
-            product management and secure shopping features. Our e-commerce
-            services include custom online store development, shopping cart
-            integration, payment gateway setup, product catalog management,
-            order management, and responsive store design.
-          </p>
+          >{ct(
+            "ecommerce-section/hero:8",
+            "Webnex Designs provides e-commerce services in the USA for businesses that need professional online stores with organized product management and secure shopping features. Our e-commerce services include custom online store development, shopping cart integration, payment gateway setup, product catalog management, order management, and responsive store design."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -259,12 +252,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Every online store is designed with simple navigation, organized
-            product pages, secure checkout functionality, and a consistent brand
-            identity to create a smooth shopping experience across desktop and
-            mobile devices.
-          </p>
+          >{ct(
+            "ecommerce-section/hero:9",
+            "Every online store is designed with simple navigation, organized product pages, secure checkout functionality, and a consistent brand identity to create a smooth shopping experience across desktop and mobile devices."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -294,8 +285,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsE-Commerce/E-Commerce-Mrktng.png"
-              alt="Neon animation"
+              src={ct(
+                "ecommerce-section/hero:10",
+                "/Website/WebnexDesignsE-Commerce/E-Commerce-Mrktng.png"
+              )}
+              alt={ct("ecommerce-section/hero:11", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
@@ -306,7 +300,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="E-Commerce Strategy Call"
+        packageName={ct("ecommerce-section/hero:12", "E-Commerce Strategy Call")}
       />
       <style jsx>{`
         @media (max-width: 768px) {

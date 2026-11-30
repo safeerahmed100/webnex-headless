@@ -1,6 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const steps = [
   {
@@ -322,6 +323,7 @@ const timelineCSS = `
 `;
 
 export function ProcessWorkflow() {
+  const ct = useCt();
   return (
     <>
       <style>{timelineCSS}</style>
@@ -336,20 +338,19 @@ export function ProcessWorkflow() {
             transition={{ duration: 0.5 }}
           >
             <div className="ecom-pw-badge-dot" />
-            <span>Step-By-Step Workflow</span>
+            <span>{ct("ecommerce-section/process-workflow:1", "Step-By-Step Workflow")}</span>
           </motion.div>
 
-          <motion.h2
+          <HeadingTag
+            ck="ecommerce-section/process-workflow:2"
+            tag="h2"
+            animated
             className="ecom-pw-title"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            Our <span className="ecom-pw-title-gradient">E-Commerce</span>
-            <br />
-            Development Strategy
-          </motion.h2>
+            transition={{ duration: 0.7, delay: 0.1 }}>{ct("ecommerce-section/process-workflow:3", "Our ")}<span className="ecom-pw-title-gradient">{ct("ecommerce-section/process-workflow:4", "E-Commerce")}</span>
+            <br />{ct("ecommerce-section/process-workflow:5", "Development Strategy")}</HeadingTag>
 
           <motion.p
             className="ecom-pw-subtitle"
@@ -357,11 +358,10 @@ export function ProcessWorkflow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            At Webnex Designs, we follow a structured approach to create
-            e-commerce platforms that are reliable, user friendly, and designed
-            for growth.
-          </motion.p>
+          >{ct(
+            "ecommerce-section/process-workflow:6",
+            "At Webnex Designs, we follow a structured approach to create e-commerce platforms that are reliable, user friendly, and designed for growth."
+          )}</motion.p>
         </div>
 
         {/* ── Timeline ── */}
@@ -410,11 +410,13 @@ export function ProcessWorkflow() {
                         <div
                           className="ecom-pw-card-tag-dot"
                           style={{ background: step.color }}
-                        />
-                        Step {step.number}
+                        />{ct("ecommerce-section/process-workflow:7", "Step ")}{step.number}
                       </div>
 
-                      <h3 className="ecom-pw-card-title">{step.title}</h3>
+                      <HeadingTag
+                        ck="ecommerce-section/process-workflow:8"
+                        tag="h3"
+                        className="ecom-pw-card-title">{step.title}</HeadingTag>
                       <p className="ecom-pw-card-desc">{step.description}</p>
                     </div>
                   </div>

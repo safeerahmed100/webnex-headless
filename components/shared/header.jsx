@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
@@ -31,7 +30,9 @@ import Image from "next/image";
 import useActiveSection from "@/hooks/useActiveSection";
 import { usePathname } from "next/navigation";
 
-const navigation = [
+import { useContentList, useCt } from "@/components/content/content-provider";
+
+const navigation__d = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about-us" },
 
@@ -151,6 +152,8 @@ const navigation = [
 ];
 
 export function Header() {
+  const ct = useCt();
+  const navigation = useContentList("shared/header:1", navigation__d);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
@@ -328,8 +331,8 @@ export function Header() {
                     }}
                   >
                     <Image
-                      src="/Images/logo.png"
-                      alt="WEBNEX DESIGNS"
+                      src={ct("shared/header:2", "/Images/logo.png")}
+                      alt={ct("shared/header:3", "WEBNEX DESIGNS")}
                       width={150}
                       height={40}
                       className="w-auto object-contain transition-all duration-500"
@@ -554,11 +557,9 @@ export function Header() {
                                         margin: 0,
                                         marginTop: "10px",
                                       }}
-                                    >
-                                      Need something custom?
-                                    </p>
+                                    >{ct("shared/header:4", "Need something custom?")}</p>
                                     <Link
-                                      href="/contact-us"
+                                      href={ct("shared/header:5", "/contact-us")}
                                       className="group flex items-center gap-2 transition-all duration-300"
                                       style={{
                                         fontFamily: "Boldonse, sans-serif",
@@ -586,7 +587,7 @@ export function Header() {
                                           "rgba(59, 130, 246, 0.2)";
                                       }}
                                     >
-                                      <span>Contact Us</span>
+                                      <span>{ct("shared/header:6", "Contact Us")}</span>
                                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                                     </Link>
                                   </div>
@@ -704,9 +705,7 @@ export function Header() {
                         color: "#000000",
                         fontFamily: "Boldonse,Inter, sans-serif",
                       }}
-                    >
-                      Get Started
-                    </span>
+                    >{ct("shared/header:7", "Get Started")}</span>
                     <div
                       className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                       style={{
@@ -757,7 +756,7 @@ export function Header() {
 
                 {/* Mobile Menu Button */}
                 <button
-                  aria-label="Toggle menu"
+                  aria-label={ct("shared/header:8", "Toggle menu")}
                   onClick={() => setOpen(!open)}
                   className="mobile-menu-btn"
                   style={{
@@ -1093,9 +1092,7 @@ export function Header() {
                         color: "#000000",
                         fontFamily: "Boldonse, sans-serif",
                       }}
-                    >
-                      Get Started
-                    </span>
+                    >{ct("shared/header:9", "Get Started")}</span>
                     <div
                       className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                       style={{
@@ -1152,7 +1149,7 @@ export function Header() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="General Inquiry"
+        packageName={ct("shared/header:10", "General Inquiry")}
       />
     </>
   );

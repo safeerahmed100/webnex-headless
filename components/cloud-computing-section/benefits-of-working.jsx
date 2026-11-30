@@ -1,29 +1,58 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      label: "Experienced Cloud Team:",
-      text: "Our team works with AWS and Google Cloud to build, manage, and maintain cloud environments for diverse business requirements.",
+      label: ct("cloud-computing-section/benefits-of-working:8", "Experienced Cloud Team:"),
+      text: ct(
+        "cloud-computing-section/benefits-of-working:9",
+        "Our team works with AWS and Google Cloud to build, manage, and maintain cloud environments for diverse business requirements."
+      ),
     },
     {
-      label: "Flexible Cloud Solutions:",
-      text: "Cloud services are planned around different infrastructure sizes, workloads, and operational needs.",
+      label: ct(
+        "cloud-computing-section/benefits-of-working:10",
+        "Flexible Cloud Solutions:"
+      ),
+      text: ct(
+        "cloud-computing-section/benefits-of-working:11",
+        "Cloud services are planned around different infrastructure sizes, workloads, and operational needs."
+      ),
     },
     {
-      label: "Organized Cloud Architecture:",
-      text: "Applications, storage, networking, and cloud resources are structured to improve performance and simplify management.",
+      label: ct(
+        "cloud-computing-section/benefits-of-working:12",
+        "Organized Cloud Architecture:"
+      ),
+      text: ct(
+        "cloud-computing-section/benefits-of-working:13",
+        "Applications, storage, networking, and cloud resources are structured to improve performance and simplify management."
+      ),
     },
     {
-      label: "Security-Focused Approach:",
-      text: "Cloud environments are configured with secure access, monitoring, backup strategies, and resource management.",
+      label: ct(
+        "cloud-computing-section/benefits-of-working:14",
+        "Security-Focused Approach:"
+      ),
+      text: ct(
+        "cloud-computing-section/benefits-of-working:15",
+        "Cloud environments are configured with secure access, monitoring, backup strategies, and resource management."
+      ),
     },
     {
-      label: "Ongoing Cloud Support:",
-      text: "After deployment, we continue supporting cloud environments through monitoring, maintenance, updates, and future improvements.",
+      label: ct("cloud-computing-section/benefits-of-working:16", "Ongoing Cloud Support:"),
+      text: ct(
+        "cloud-computing-section/benefits-of-working:17",
+        "After deployment, we continue supporting cloud environments through monitoring, maintenance, updates, and future improvements."
+      ),
     },
   ];
+
+  const points = useContentList("cloud-computing-section/benefits-of-working:1", points__d);
 
   return (
     <section
@@ -35,31 +64,28 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="cloud-computing-section/benefits-of-working:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY BUSINESSES CHOOSE{" "}
+              }}>{ct("cloud-computing-section/benefits-of-working:3", "WHY BUSINESSES CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
-            </h2>
+              >{ct("cloud-computing-section/benefits-of-working:4", "WEBNEX DESIGNS")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Businesses choose Webnex Designs because we focus on creating
-              cloud environments that remain organized, secure, and easy to
-              manage throughout every stage of the project.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "cloud-computing-section/benefits-of-working:5",
+              "Businesses choose Webnex Designs because we focus on creating cloud environments that remain organized, secure, and easy to manage throughout every stage of the project."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -94,8 +120,14 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Cloud Computing/form-image-agentforce-marketing-category-768x432-1.png"
-                alt="Why Businesses Choose Webnex Designs"
+                src={ct(
+                  "cloud-computing-section/benefits-of-working:6",
+                  "/Website/Cloud Computing/form-image-agentforce-marketing-category-768x432-1.png"
+                )}
+                alt={ct(
+                  "cloud-computing-section/benefits-of-working:7",
+                  "Why Businesses Choose Webnex Designs"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

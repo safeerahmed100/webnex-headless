@@ -8,8 +8,10 @@ import {
 } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 /* ─── Data ─────────────────────────────────────────────── */
-const services = [
+const services__d = [
   {
     number: "01",
     title: "Print Marketing Collateral",
@@ -280,7 +282,10 @@ function TiltCard({ item, index }) {
           <div className="dm-step-num">{item.number}</div>
 
           {/* Title */}
-          <h3 className="dm-title">{item.title}</h3>
+          <HeadingTag
+            ck="marketing-collateral-section/features:3"
+            tag="h3"
+            className="dm-title">{item.title}</HeadingTag>
 
           {/* Animated accent line */}
           <motion.div
@@ -322,23 +327,27 @@ function TiltCard({ item, index }) {
 
 /* ─── Headline word-by-word reveal ──────────────────────── */
 function AnimatedHeadline({ inView }) {
-  const words = [
-    { text: "OUR", blue: false },
-    { text: "MARKETING", blue: true },
-    { text: "COLLATERAL", blue: true },
-    { text: "DESIGN", blue: false },
-    { text: "SERVICES", blue: false },
+  const ct = useCt();
+  const words__d = [
+    { text: ct("marketing-collateral-section/features:6", "OUR"), blue: false },
+    { text: ct("marketing-collateral-section/features:7", "MARKETING"), blue: true },
+    { text: ct("marketing-collateral-section/features:8", "COLLATERAL"), blue: true },
+    { text: ct("marketing-collateral-section/features:9", "DESIGN"), blue: false },
+    { text: ct("marketing-collateral-section/features:10", "SERVICES"), blue: false },
   ];
 
+  const words = useContentList("marketing-collateral-section/features:2", words__d);
+
   return (
-    <h2
+    <HeadingTag
+      ck="marketing-collateral-section/features:4"
+      tag="h2"
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily:
           "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(32px, 5vw, 64px)",
-      }}
-    >
+      }}>
       {words.map((w, i) => (
         <motion.span
           key={i}
@@ -358,7 +367,7 @@ function AnimatedHeadline({ inView }) {
           {w.text}
         </motion.span>
       ))}
-    </h2>
+    </HeadingTag>
   );
 }
 
@@ -374,6 +383,8 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
 
 /* ─── Main Section ───────────────────────────────────────── */
 export function Features() {
+  const ct = useCt();
+  const services = useContentList("marketing-collateral-section/features:1", services__d);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -443,12 +454,10 @@ export function Features() {
               delay: 0.5,
               ease: [0.22, 1, 0.36, 1],
             }}
-          >
-            Webnex Designs creates marketing collateral that supports your brand
-            communication across print and digital platforms. Our design
-            approach focuses on maintaining visual consistency, clear
-            presentation, and alignment with your brand identity.
-          </motion.p>
+          >{ct(
+            "marketing-collateral-section/features:5",
+            "Webnex Designs creates marketing collateral that supports your brand communication across print and digital platforms. Our design approach focuses on maintaining visual consistency, clear presentation, and alignment with your brand identity."
+          )}</motion.p>
 
           {/* Decorative horizontal rule */}
           <motion.div

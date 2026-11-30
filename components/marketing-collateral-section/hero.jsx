@@ -4,7 +4,10 @@ import React, { useState } from "react";
 
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -65,7 +68,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="marketing-collateral-section/hero:1"
+          tag="h1"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -77,10 +82,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Marketing Collateral services
-        </h1>
+          }}>{ct("marketing-collateral-section/hero:2", "Marketing Collateral services")}</HeadingTag>
         <p
           style={{
             color: "#fff",
@@ -89,11 +91,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          Webnex Designs creates branded marketing materials including
-          brochures, flyers, business cards, presentations, and digital assets.
-          We focus on clear layouts, consistent visuals, and designs that
-          reflect your brand identity.{" "}
+        >{ct(
+          "marketing-collateral-section/hero:3",
+          "Webnex Designs creates branded marketing materials including brochures, flyers, business cards, presentations, and digital assets. We focus on clear layouts, consistent visuals, and designs that reflect your brand identity."
+        )}{" "}
         </p>
 
         {/* Gradient Button */}
@@ -145,9 +146,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("marketing-collateral-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -209,7 +208,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h1
+          <HeadingTag
+            ck="marketing-collateral-section/hero:5"
+            tag="h1"
             style={{
               fontSize: "clamp(28px, 4.5vw, 50px)",
               fontWeight: 900,
@@ -220,19 +221,15 @@ export function Hero() {
               textAlign: "left",
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
-            Marketing Collateral{" "}
+            }}>{ct("marketing-collateral-section/hero:6", "Marketing Collateral")}{" "}
             <span
               style={{
                 color: blue,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Services
-            </span>
-          </h1>
+            >{ct("marketing-collateral-section/hero:7", "Services")}</span>
+          </HeadingTag>
           <p
             style={{
               color: "#fff",
@@ -244,12 +241,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs creates marketing collateral as part of a complete
-            brand communication system. We focus on developing visual materials
-            that maintain consistency, clarity, and alignment with your brand
-            identity.
-          </p>
+          >{ct(
+            "marketing-collateral-section/hero:8",
+            "Webnex Designs creates marketing collateral as part of a complete brand communication system. We focus on developing visual materials that maintain consistency, clarity, and alignment with your brand identity."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -261,13 +256,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Our design approach considers your brand guidelines, visual style,
-            and communication goals to create materials that feel connected
-            across different formats. We work on layouts, typography, imagery,
-            and design elements to create a consistent look for business and
-            marketing materials.
-          </p>
+          >{ct(
+            "marketing-collateral-section/hero:9",
+            "Our design approach considers your brand guidelines, visual style, and communication goals to create materials that feel connected across different formats. We work on layouts, typography, imagery, and design elements to create a consistent look for business and marketing materials."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -279,11 +271,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            From print assets to digital resources, each design is created to
-            support a cohesive brand presence and communicate information in a
-            clear and organized way.
-          </p>
+          >{ct(
+            "marketing-collateral-section/hero:10",
+            "From print assets to digital resources, each design is created to support a cohesive brand presence and communicate information in a clear and organized way."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -313,8 +304,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsMarketingCollateral/print-image-1.png"
-              alt="Neon animation"
+              src={ct(
+                "marketing-collateral-section/hero:11",
+                "/Website/WebnexDesignsMarketingCollateral/print-image-1.png"
+              )}
+              alt={ct("marketing-collateral-section/hero:12", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
@@ -325,7 +319,10 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Marketing Collateral Strategy Call"
+        packageName={ct(
+          "marketing-collateral-section/hero:13",
+          "Marketing Collateral Strategy Call"
+        )}
       />
 
       {/* Mobile responsiveness */}

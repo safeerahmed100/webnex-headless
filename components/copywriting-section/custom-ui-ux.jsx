@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,64 +15,74 @@ export function CustomUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="copywriting-section/custom-ui-ux:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                INDUSTRIES WE
-              </span>{" "}
-              SERVE
-            </h2>
+              >{ct("copywriting-section/custom-ui-ux:2", "INDUSTRIES WE")}</span>{" "}{ct("copywriting-section/custom-ui-ux:3", "SERVE")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Every industry has a different audience and communication style.
-              Our copywriting services in the USA are written to match your
-              business, industry, and customers.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "copywriting-section/custom-ui-ux:4",
+              "Every industry has a different audience and communication style. Our copywriting services in the USA are written to match your business, industry, and customers."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="copywriting-section/custom-ui-ux:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              We create content for:
-            </h3>
+              }}>{ct("copywriting-section/custom-ui-ux:6", "We create content for:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
               {[
                 {
-                  title: "E-Commerce:",
-                  desc: "Product descriptions, category pages, and sales copy that encourage purchases.",
+                  title: ct("copywriting-section/custom-ui-ux:7", "E-Commerce:"),
+                  desc: ct(
+                    "copywriting-section/custom-ui-ux:8",
+                    "Product descriptions, category pages, and sales copy that encourage purchases."
+                  ),
                 },
                 {
-                  title: "Healthcare:",
-                  desc: "Clear, informative, and trustworthy content for patients and healthcare providers.",
+                  title: ct("copywriting-section/custom-ui-ux:9", "Healthcare:"),
+                  desc: ct(
+                    "copywriting-section/custom-ui-ux:10",
+                    "Clear, informative, and trustworthy content for patients and healthcare providers."
+                  ),
                 },
                 {
-                  title: "Technology:",
-                  desc: "Simple and engaging content that explains technical products and services.",
+                  title: ct("copywriting-section/custom-ui-ux:11", "Technology:"),
+                  desc: ct(
+                    "copywriting-section/custom-ui-ux:12",
+                    "Simple and engaging content that explains technical products and services."
+                  ),
                 },
                 {
-                  title: "Real Estate:",
-                  desc: "Property listings, service pages, and marketing content that attracts buyers and sellers.",
+                  title: ct("copywriting-section/custom-ui-ux:13", "Real Estate:"),
+                  desc: ct(
+                    "copywriting-section/custom-ui-ux:14",
+                    "Property listings, service pages, and marketing content that attracts buyers and sellers."
+                  ),
                 },
                 {
-                  title: "Professional Services:",
-                  desc: "Website and marketing copy for agencies, consultants, and service-based businesses.",
+                  title: ct("copywriting-section/custom-ui-ux:15", "Professional Services:"),
+                  desc: ct(
+                    "copywriting-section/custom-ui-ux:16",
+                    "Website and marketing copy for agencies, consultants, and service-based businesses."
+                  ),
                 },
               ].map((item, idx) => (
                 <div
@@ -100,18 +113,21 @@ export function CustomUIUX() {
               ))}
             </div>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">
-              No matter your industry, we create content that reflects your
-              brand and helps you connect with your audience.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">{ct(
+              "copywriting-section/custom-ui-ux:17",
+              "No matter your industry, we create content that reflects your brand and helps you connect with your audience."
+            )}</p>
           </div>
 
           {/* RIGHT: Visual Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsCopywritingServices/1891ab36-6d5b-4cda-8304-15fb48ea0879.png"
-                alt="Industries We Serve"
+                src={ct(
+                  "copywriting-section/custom-ui-ux:18",
+                  "/Website/WebnexDesignsCopywritingServices/1891ab36-6d5b-4cda-8304-15fb48ea0879.png"
+                )}
+                alt={ct("copywriting-section/custom-ui-ux:19", "Industries We Serve")}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

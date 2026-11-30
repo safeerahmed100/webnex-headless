@@ -1,6 +1,8 @@
 "use client";
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 export function ProcessWorkflow() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white"
@@ -9,20 +11,22 @@ export function ProcessWorkflow() {
       <div className="mx-auto max-w-[1240px] px-6 md:px-10 lg:px-12 py-16 lg:py-20">
         {/* Heading */}
         <div className="text-center mb-16">
-          <h2
+          <HeadingTag
+            ck="merchandise-design-section/process-workflow:1"
+            tag="h2"
             className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
             style={{
               fontFamily:
                 "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
-            <span className="text-white">Our </span>{" "}
-            <span className="text-[#2D7CFF]"> Web Development </span>
-            <span className="text-white"> Process</span>
-          </h2>
-          <p className="text-[#fff] text-[15px] md:text-[16px]  max-w-[900px] mx-auto text-center">
-            We take a step-by-step process to ensure that your site is
-            constructed to high standards. <br />
+            }}>
+            <span className="text-white">{ct("merchandise-design-section/process-workflow:2", "Our ")}</span>{" "}
+            <span className="text-[#2D7CFF]">{ct("merchandise-design-section/process-workflow:3", " Web Development ")}</span>
+            <span className="text-white">{ct("merchandise-design-section/process-workflow:4", " Process")}</span>
+          </HeadingTag>
+          <p className="text-[#fff] text-[15px] md:text-[16px]  max-w-[900px] mx-auto text-center">{ct(
+            "merchandise-design-section/process-workflow:5",
+            "We take a step-by-step process to ensure that your site is constructed to high standards. "
+          )}<br />
             {/* <span className="text-[#fff] text-[15px] md:text-[16px]  max-w-[900px] mx-auto text-center">
               every logo is just what you expect:
             </span> */}
@@ -101,21 +105,18 @@ export function ProcessWorkflow() {
                 className="bg-[#1a1a1a] rounded-[20px] p-6 border border-[#333] hover:border-[#2D7CFF] transition-all duration-300 flex flex-col justify-center shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
                 style={{ height: "252px" }}
               >
-                <h3
+                <HeadingTag
+                  ck="merchandise-design-section/process-workflow:6"
+                  tag="h3"
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
                       "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                  }}
-                >
-                  Discovery & Planning
-                </h3>
-                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">
-                  We start by getting to know about your business objectives,
-                  target audience, and the industry. This will assist us in
-                  developing a web development strategy that will be in tandem
-                  with your objectives.
-                </p>
+                  }}>{ct("merchandise-design-section/process-workflow:7", "Discovery & Planning")}</HeadingTag>
+                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
+                  "merchandise-design-section/process-workflow:8",
+                  "We start by getting to know about your business objectives, target audience, and the industry. This will assist us in developing a web development strategy that will be in tandem with your objectives."
+                )}</p>
               </div>
             </div>
 
@@ -125,21 +126,21 @@ export function ProcessWorkflow() {
                 className="bg-[#1a1a1a] rounded-[20px] p-6 border border-[#333] hover:border-[#2D7CFF] transition-all duration-300 flex flex-col justify-center shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
                 style={{ height: "252px" }}
               >
-                <h3
+                <HeadingTag
+                  ck="merchandise-design-section/process-workflow:9"
+                  tag="h3"
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
                       "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                  }}
-                >
-                  Design & User Experience
-                </h3>
-                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">
-                  Our design team is concerned with the appearance and
-                  functionality. As a mobile friendly web development provider,
-                  we ensure the uniformity of the web experience on smartphones,
-                  tablets, and desktops.
-                </p>
+                  }}>{ct(
+                  "merchandise-design-section/process-workflow:10",
+                  "Design & User Experience"
+                )}</HeadingTag>
+                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
+                  "merchandise-design-section/process-workflow:11",
+                  "Our design team is concerned with the appearance and functionality. As a mobile friendly web development provider, we ensure the uniformity of the web experience on smartphones, tablets, and desktops."
+                )}</p>
               </div>
             </div>
 
@@ -149,21 +150,21 @@ export function ProcessWorkflow() {
                 className="bg-[#1a1a1a] rounded-[20px] p-6 border border-[#333] hover:border-[#2D7CFF] transition-all duration-300 flex flex-col justify-center shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
                 style={{ height: "252px" }}
               >
-                <h3
+                <HeadingTag
+                  ck="merchandise-design-section/process-workflow:12"
+                  tag="h3"
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
                       "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                  }}
-                >
-                  Development & Functionality
-                </h3>
-                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px]  leading-[20px] text-center">
-                  Our developers turn designs into life using secure, scalable,
-                  and high-performing solutions. We provide platforms that can
-                  help grow businesses, whether it is on corporate websites or
-                  online stores.
-                </p>
+                  }}>{ct(
+                  "merchandise-design-section/process-workflow:13",
+                  "Development & Functionality"
+                )}</HeadingTag>
+                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px]  leading-[20px] text-center">{ct(
+                  "merchandise-design-section/process-workflow:14",
+                  "Our developers turn designs into life using secure, scalable, and high-performing solutions. We provide platforms that can help grow businesses, whether it is on corporate websites or online stores."
+                )}</p>
               </div>
             </div>
           </div>
@@ -184,20 +185,21 @@ export function ProcessWorkflow() {
                 className="bg-[#1a1a1a] rounded-[20px] p-6 border border-[#333] hover:border-[#2D7CFF] transition-all duration-300 flex flex-col justify-center shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
                 style={{ height: "252px" }}
               >
-                <h3
+                <HeadingTag
+                  ck="merchandise-design-section/process-workflow:15"
+                  tag="h3"
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
                       "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                  }}
-                >
-                  Performance Optimisation
-                </h3>
-                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">
-                  All our websites have cost-effective SEO practices in web
-                  development so that they can get loaded faster, rank higher,
-                  and become more visible.
-                </p>
+                  }}>{ct(
+                  "merchandise-design-section/process-workflow:16",
+                  "Performance Optimisation"
+                )}</HeadingTag>
+                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
+                  "merchandise-design-section/process-workflow:17",
+                  "All our websites have cost-effective SEO practices in web development so that they can get loaded faster, rank higher, and become more visible."
+                )}</p>
               </div>
             </div>
             <div style={{ flex: 1 }}>
@@ -205,20 +207,18 @@ export function ProcessWorkflow() {
                 className="bg-[#1a1a1a] rounded-[20px] p-6 border border-[#333] hover:border-[#2D7CFF] transition-all duration-300 flex flex-col justify-center shadow-[0_0_0_1px_rgba(255,255,255,0.02)]"
                 style={{ height: "252px" }}
               >
-                <h3
+                <HeadingTag
+                  ck="merchandise-design-section/process-workflow:18"
+                  tag="h3"
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
                       "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                  }}
-                >
-                  Testing & Launch
-                </h3>
-                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">
-                  There is extensive pre-testing that we undertake before the
-                  launch to make sure that everything works out well. After
-                  approval, we get your site up and running and impressing.
-                </p>
+                  }}>{ct("merchandise-design-section/process-workflow:19", "Testing & Launch")}</HeadingTag>
+                <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
+                  "merchandise-design-section/process-workflow:20",
+                  "There is extensive pre-testing that we undertake before the launch to make sure that everything works out well. After approval, we get your site up and running and impressing."
+                )}</p>
               </div>
             </div>
           </div>
@@ -227,16 +227,17 @@ export function ProcessWorkflow() {
           <div style={{ height: 40 }} />
         </div>
         <div className="flex justify-center items-center text-center">
-          <h6
+          <HeadingTag
+            ck="merchandise-design-section/process-workflow:21"
+            tag="h6"
             className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[960px] font-semibold"
             style={{
               fontFamily:
                 "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
-            This open-ended process makes you engaged throughout all phases and
-            has an efficient and easy design process.
-          </h6>
+            }}>{ct(
+            "merchandise-design-section/process-workflow:22",
+            "This open-ended process makes you engaged throughout all phases and has an efficient and easy design process."
+          )}</HeadingTag>
         </div>
       </div>
     </section>

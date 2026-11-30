@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 const heroMobileStyles = `
   @media (max-width: 768px) {
     .hero-lower-content { grid-template-columns: 1fr !important; gap: 32px !important; padding: 2rem 1rem 3rem !important; }
@@ -19,6 +21,7 @@ const heroMobileStyles = `
 `;
 
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const blue = "#2D7CFF";
 
@@ -67,7 +70,9 @@ export function Hero() {
             />
           </div>
 
-          <h1
+          <HeadingTag
+            ck="ai-development-section/hero:1"
+            tag="h1"
             style={{
               textTransform: "uppercase",
               fontWeight: 900,
@@ -81,10 +86,7 @@ export function Hero() {
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
-            }}
-          >
-            AI Development Services
-          </h1>
+            }}>{ct("ai-development-section/hero:2", "AI Development Services")}</HeadingTag>
 
           <p
             style={{
@@ -100,12 +102,10 @@ export function Hero() {
               position: "relative",
               zIndex: 2,
             }}
-          >
-            AI development services in the USA focus on creating practical AI
-            solutions that support business operations, automate processes, and
-            enhance digital experiences through structured development and
-            advanced machine learning tools.
-          </p>
+          >{ct(
+            "ai-development-section/hero:3",
+            "AI development services in the USA focus on creating practical AI solutions that support business operations, automate processes, and enhance digital experiences through structured development and advanced machine learning tools."
+          )}</p>
 
           <div style={{ marginTop: "1.2rem", position: "relative", zIndex: 2 }}>
             <button
@@ -135,9 +135,7 @@ export function Hero() {
                   lineHeight: "22px",
                   color: "#000000",
                 }}
-              >
-                Get Started
-              </span>
+              >{ct("ai-development-section/hero:4", "Get Started")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                 style={{
@@ -185,7 +183,9 @@ export function Hero() {
           }}
         >
           <div className="hero-text-block">
-            <h2
+            <HeadingTag
+              ck="ai-development-section/hero:5"
+              tag="h2"
               style={{
                 fontSize: "44px",
                 fontWeight: 900,
@@ -193,11 +193,8 @@ export function Hero() {
                 lineHeight: 1.4,
                 margin: 0,
                 fontFamily: "Boldonse, system-ui, sans-serif",
-              }}
-            >
-              <span style={{ color: blue }}>AI Development Services </span>in
-              the USA
-            </h2>
+              }}>
+              <span style={{ color: blue }}>{ct("ai-development-section/hero:6", "AI Development Services ")}</span>{ct("ai-development-section/hero:7", "in the USA")}</HeadingTag>
             <p
               style={{
                 color: "#fff",
@@ -206,13 +203,10 @@ export function Hero() {
                 marginTop: "1.5rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Webnex Designs provides AI development services in the USA,
-              focusing on building intelligent systems that align with diverse
-              business requirements. Every project is planned around
-              functionality, performance, and long-term usability while
-              maintaining a clear development process from beginning to end.
-            </p>
+            >{ct(
+              "ai-development-section/hero:8",
+              "Webnex Designs provides AI development services in the USA, focusing on building intelligent systems that align with diverse business requirements. Every project is planned around functionality, performance, and long-term usability while maintaining a clear development process from beginning to end."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -221,14 +215,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              AI development at Webnex Designs brings together machine learning,
-              automation, natural language processing, predictive models,
-              intelligent applications, and custom AI solutions within a single
-              ecosystem. From AI-powered business tools to intelligent software
-              applications, every solution is developed with attention to
-              structure, performance, and reliability.
-            </p>
+            >{ct(
+              "ai-development-section/hero:9",
+              "AI development at Webnex Designs brings together machine learning, automation, natural language processing, predictive models, intelligent applications, and custom AI solutions within a single ecosystem. From AI-powered business tools to intelligent software applications, every solution is developed with attention to structure, performance, and reliability."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -237,11 +227,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Each project follows a clear workflow with careful planning,
-              organized development, testing, and deployment to support every
-              stage of implementation.
-            </p>
+            >{ct(
+              "ai-development-section/hero:10",
+              "Each project follows a clear workflow with careful planning, organized development, testing, and deployment to support every stage of implementation."
+            )}</p>
           </div>
 
           <div
@@ -260,8 +249,8 @@ export function Hero() {
               }}
             >
               <Image
-                src="/Website/Ai Development/ai-main.webp"
-                alt="AI Development Services"
+                src={ct("ai-development-section/hero:11", "/Website/Ai Development/ai-main.webp")}
+                alt={ct("ai-development-section/hero:12", "AI Development Services")}
                 fill
                 priority
                 style={{ objectFit: "contain" }}
@@ -273,7 +262,7 @@ export function Hero() {
         <InquiryModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          packageName="AI Strategy Call"
+          packageName={ct("ai-development-section/hero:13", "AI Strategy Call")}
         />
       </main>
     </>

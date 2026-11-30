@@ -1,10 +1,12 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CTA() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -22,8 +24,8 @@ export function CTA() {
         {/* Animated Background GIF - Smooth Radial Mask Blend */}
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct("marketing-collateral-section/cta:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+            alt={ct("marketing-collateral-section/cta:2", "Animated background")}
             className="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-screen"
             style={{
               width: "100%",
@@ -50,7 +52,10 @@ export function CTA() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="marketing-collateral-section/cta:3"
+              tag="h2"
+              animated
               className="text-white uppercase font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight mb-2 sm:mb-4 max-w-4xl mx-auto text-center"
               style={{
                 fontFamily:
@@ -62,11 +67,9 @@ export function CTA() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              CREATE MARKETING MATERIALS THAT{" "}
-              <span className="text-[#2D7CFF]">REPRESENT YOUR BRAND</span>
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct("marketing-collateral-section/cta:4", "CREATE MARKETING MATERIALS THAT")}{" "}
+              <span className="text-[#2D7CFF]">{ct("marketing-collateral-section/cta:5", "REPRESENT YOUR BRAND")}</span>
+            </HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -81,13 +84,10 @@ export function CTA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Webnex Designs creates custom marketing collateral designed around
-              your brand identity and communication style. From brochures and
-              business cards to presentations, catalogs, and digital assets, we
-              focus on creating materials that keep your brand message clear and
-              consistent.
-            </motion.p>
+            >{ct(
+              "marketing-collateral-section/cta:6",
+              "Webnex Designs creates custom marketing collateral designed around your brand identity and communication style. From brochures and business cards to presentations, catalogs, and digital assets, we focus on creating materials that keep your brand message clear and consistent."
+            )}</motion.p>
 
             <motion.p
               className="sec-desc-2 text-white text-xs sm:text-base md:text-lg lg:text-xl leading-normal sm:leading-relaxed mt-0 mb-3 sm:mb-5 md:mb-6 max-w-3xl mx-auto text-center font-normal w-full block"
@@ -101,10 +101,10 @@ export function CTA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Connect with Webnex Designs to discuss your marketing collateral
-              design needs.
-            </motion.p>
+            >{ct(
+              "marketing-collateral-section/cta:7",
+              "Connect with Webnex Designs to discuss your marketing collateral design needs."
+            )}</motion.p>
 
             {/* CTA Button */}
             <motion.div
@@ -172,9 +172,7 @@ export function CTA() {
                     transition: "color 0.7s ease",
                     fontFamily: "Boldonse, Inter, system-ui, sans-serif",
                   }}
-                >
-                  Schedule a Consultation
-                </span>
+                >{ct("marketing-collateral-section/cta:8", "Schedule a Consultation")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                   style={{
@@ -227,7 +225,7 @@ export function CTA() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Marketing Collateral Consultation"
+        packageName={ct("marketing-collateral-section/cta:9", "Marketing Collateral Consultation")}
       />
     </div>
   );

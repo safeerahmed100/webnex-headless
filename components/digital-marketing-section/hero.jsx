@@ -3,7 +3,10 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -65,7 +68,9 @@ export function Hero() {
           />
         </div>
 
-        <h2
+        <HeadingTag
+          ck="digital-marketing-section/hero:1"
+          tag="h2"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -75,10 +80,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             marginBottom: "0.3rem",
-          }}
-        >
-          Digital Marketing Services
-        </h2>
+          }}>{ct("digital-marketing-section/hero:2", "Digital Marketing Services")}</HeadingTag>
         {/* Upper section description */}
         <p
           style={{
@@ -90,11 +92,10 @@ export function Hero() {
             paddingInline: "1rem",
             textAlign: "center",
           }}
-        >
-          Digital marketing services in the USA including SEO, social media,
-          content marketing, PPC, and digital campaigns planned to support
-          different business requirements and marketing objectives.
-        </p>
+        >{ct(
+          "digital-marketing-section/hero:3",
+          "Digital marketing services in the USA including SEO, social media, content marketing, PPC, and digital campaigns planned to support different business requirements and marketing objectives."
+        )}</p>
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
           <button
@@ -144,9 +145,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Start Your Project
-            </span>
+            >{ct("digital-marketing-section/hero:4", "Start Your Project")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -208,7 +207,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h2
+          <HeadingTag
+            ck="digital-marketing-section/hero:5"
+            tag="h2"
             style={{
               fontSize: "clamp(28px, 4.5vw, 44px)",
               fontWeight: 900,
@@ -218,10 +219,7 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
-            Digital Marketing Services
-          </h2>
+            }}>{ct("digital-marketing-section/hero:6", "Digital Marketing Services")}</HeadingTag>
 
           <p
             style={{
@@ -231,12 +229,10 @@ export function Hero() {
               maxWidth: 760,
               marginTop: "1rem",
             }}
-          >
-            Webnex Designs provides digital marketing services in the USA for
-            businesses across different industries. Digital marketing includes
-            SEO, social media marketing, content marketing, paid advertising,
-            email marketing, and digital campaign management.
-          </p>
+          >{ct(
+            "digital-marketing-section/hero:7",
+            "Webnex Designs provides digital marketing services in the USA for businesses across different industries. Digital marketing includes SEO, social media marketing, content marketing, paid advertising, email marketing, and digital campaign management."
+          )}</p>
 
           <p
             style={{
@@ -246,12 +242,10 @@ export function Hero() {
               maxWidth: 760,
               marginTop: "1rem",
             }}
-          >
-            Every project follows a planned approach with attention to content,
-            design, audience, and marketing objectives. The focus is on creating
-            clear, consistent, and organized digital marketing solutions that
-            match the requirements of each business.
-          </p>
+          >{ct(
+            "digital-marketing-section/hero:8",
+            "Every project follows a planned approach with attention to content, design, audience, and marketing objectives. The focus is on creating clear, consistent, and organized digital marketing solutions that match the requirements of each business."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -284,8 +278,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Images/df9cd2f0bd768bcf38b928de679dafb514ecd48a.gif"
-              alt="Neon animation"
+              src={ct(
+                "digital-marketing-section/hero:9",
+                "/Images/df9cd2f0bd768bcf38b928de679dafb514ecd48a.gif"
+              )}
+              alt={ct("digital-marketing-section/hero:10", "Neon animation")}
               fill
               priority
               unoptimized
@@ -297,7 +294,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Digital Marketing Strategy Call"
+        packageName={ct("digital-marketing-section/hero:11", "Digital Marketing Strategy Call")}
       />
       <style jsx>{`
         /* ===========================================

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,34 +15,31 @@ export function CustomUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="app-design-section/custom-ui-ux:1"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">CUSTOM UI/UX</span> DESIGN
-              SOLUTIONS
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("app-design-section/custom-ui-ux:2", "CUSTOM UI/UX")}</span>{ct("app-design-section/custom-ui-ux:3", " DESIGN SOLUTIONS")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              All brands are different, so we provide custom UI/UX design
-              solutions tailored to your objectives. We develop scalable and
-              flexible applications, whether feature-rich or clean and simple.
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "app-design-section/custom-ui-ux:4",
+              "All brands are different, so we provide custom UI/UX design solutions tailored to your objectives. We develop scalable and flexible applications, whether feature-rich or clean and simple."
+            )}</p>
 
             {/* OUR DESIGNS ARE IDEAL FOR Label */}
-            <h3
+            <HeadingTag
+              ck="app-design-section/custom-ui-ux:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              OUR DESIGNS ARE IDEAL FOR:
-            </h3>
+              }}>{ct("app-design-section/custom-ui-ux:6", "OUR DESIGNS ARE IDEAL FOR:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-3 mb-8">
@@ -62,9 +62,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Startups launching new apps
-                </span>
+                >{ct("app-design-section/custom-ui-ux:7", "Startups launching new apps")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -85,9 +83,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Companies needing scalability
-                </span>
+                >{ct("app-design-section/custom-ui-ux:8", "Companies needing scalability")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -108,9 +104,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Global businesses
-                </span>
+                >{ct("app-design-section/custom-ui-ux:9", "Global businesses")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -131,9 +125,7 @@ export function CustomUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Brands with unique identities
-                </span>
+                >{ct("app-design-section/custom-ui-ux:10", "Brands with unique identities")}</span>
               </div>
             </div>
           </div>
@@ -142,8 +134,11 @@ export function CustomUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/PinDown.gif"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "app-design-section/custom-ui-ux:11",
+                  "/Website/WebnexDesignsAppDesignServices/PinDown.gif"
+                )}
+                alt={ct("app-design-section/custom-ui-ux:12", "Custom UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

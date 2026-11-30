@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,21 +15,22 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="contact-us-section/mobile-ui-ux:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               {" "}
               {/* Types of Digital{" "} */}
-              <span className="text-[#fff]"> Why </span>
-              <span className="text-[#2D7CFF]">Webnex Designs </span>{" "}
+              <span className="text-[#fff]">{ct("contact-us-section/mobile-ui-ux:2", " Why ")}</span>
+              <span className="text-[#2D7CFF]">{ct("contact-us-section/mobile-ui-ux:3", "Webnex Designs ")}</span>{" "}
               <span className="text-[#fff]"> ? </span>
               {/* <span className="text-[#2D7CFF]">Merchandise Design </span>{" "} */}
               {/* <span className="text-[#fff]"> </span> */}
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
             {/* <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
@@ -67,10 +71,10 @@ export function MobileUIUX() {
                   <span
                     className="text-white text-[18px] md:text-[20px]  font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 800 }}
-                  >
-                    Knowledge as a reliable brand design company and advisory
-                    group.
-                    {/* <span
+                  >{ct(
+                    "contact-us-section/mobile-ui-ux:4",
+                    "Knowledge as a reliable brand design company and advisory group."
+                  )}{/* <span
                       className="text-white text-[18px] md:text-[20px] font-semibold"
                       style={{ fontWeight: 400 }}
                     >
@@ -99,10 +103,10 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  An established history of building powerful brands in
-                  industries.
-                  {/* <span
+                >{ct(
+                  "contact-us-section/mobile-ui-ux:5",
+                  "An established history of building powerful brands in industries."
+                )}{/* <span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
                   >
@@ -130,10 +134,10 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  An ardent team of creative designers that cherishes
-                  originality and innovation.
-                  {/* <span
+                >{ct(
+                  "contact-us-section/mobile-ui-ux:6",
+                  "An ardent team of creative designers that cherishes originality and innovation."
+                )}{/* <span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
                   >
@@ -161,9 +165,10 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Personalized plans to meet your objectives.
-                  {/* <span
+                >{ct(
+                  "contact-us-section/mobile-ui-ux:7",
+                  "Personalized plans to meet your objectives."
+                )}{/* <span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
                   >
@@ -178,8 +183,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAboutUs/question-mark-3d.png"
-                alt="Mobile App UI/UX Design"
+                src={ct(
+                  "contact-us-section/mobile-ui-ux:8",
+                  "/Website/WebnexDesignsAboutUs/question-mark-3d.png"
+                )}
+                alt={ct("contact-us-section/mobile-ui-ux:9", "Mobile App UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

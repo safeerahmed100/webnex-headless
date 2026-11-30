@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AgencyIntro() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -13,23 +16,22 @@ export function AgencyIntro() {
           {/* LEFT: Headings + Copy */}
 
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="merchandise-design-section/agency-intro:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              {" "}
-              The reason why our{" "}
+              }}>
+              {" "}{ct("merchandise-design-section/agency-intro:2", "The reason why our")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                logo design{" "}
+              >{ct("merchandise-design-section/agency-intro:3", "logo design")}{" "}
               </span>
               <span
                 className="text-[#fff]"
@@ -37,8 +39,7 @@ export function AgencyIntro() {
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                services are{" "}
+              >{ct("merchandise-design-section/agency-intro:4", "services are")}{" "}
               </span>
               <span
                 className="text-[#2D7CFF]"
@@ -46,8 +47,7 @@ export function AgencyIntro() {
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                unique{" "}
+              >{ct("merchandise-design-section/agency-intro:5", "unique")}{" "}
               </span>
               {/* <span
                 className="text-[#fff]"
@@ -58,16 +58,17 @@ export function AgencyIntro() {
               >
                 Development?
               </span> */}
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
             <div className="flex justify-center items-center">
-              <p className="text-[#fff] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-8 text-center">
-                The selection of the appropriate partner in logo design is very
-                important.
-                <br />
-                That is why companies in all industries rely on Webnex Design:
-              </p>
+              <p className="text-[#fff] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-8 text-center">{ct(
+                "merchandise-design-section/agency-intro:6",
+                "The selection of the appropriate partner in logo design is very important."
+              )}<br />{ct(
+                "merchandise-design-section/agency-intro:7",
+                "That is why companies in all industries rely on Webnex Design:"
+              )}</p>
             </div>
             {/* <span
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
@@ -96,13 +97,13 @@ export function AgencyIntro() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>
-                  Logo Design Services in the USA:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    Each business has its own story, and your logo must tell
-                    that. Our designers produce original ideas based on your
-                    values, audience, and objectives.
-                  </span>
+                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>{ct(
+                  "merchandise-design-section/agency-intro:8",
+                  "Logo Design Services in the USA:"
+                )}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/agency-intro:9",
+                    "Each business has its own story, and your logo must tell that. Our designers produce original ideas based on your values, audience, and objectives."
+                  )}</span>
                 </span>
               </div>
               <div className="seo-bullet-item">
@@ -120,13 +121,13 @@ export function AgencyIntro() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>
-                  Low-cost Logo Design Services:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    Professional branding does not necessarily have to be
-                    costly. We offer innovative answers to the cost and quality
-                    equation.
-                  </span>
+                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>{ct(
+                  "merchandise-design-section/agency-intro:10",
+                  "Low-cost Logo Design Services:"
+                )}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/agency-intro:11",
+                    "Professional branding does not necessarily have to be costly. We offer innovative answers to the cost and quality equation."
+                  )}</span>
                 </span>
               </div>
               <div className="seo-bullet-item">
@@ -144,13 +145,13 @@ export function AgencyIntro() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>
-                  Best Professional Logo Design Services:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    We integrate strategy, design, and market research to
-                    provide logos that will initiate recognition and
-                    credibility.
-                  </span>
+                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>{ct(
+                  "merchandise-design-section/agency-intro:12",
+                  "Best Professional Logo Design Services:"
+                )}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/agency-intro:13",
+                    "We integrate strategy, design, and market research to provide logos that will initiate recognition and credibility."
+                  )}</span>
                 </span>
               </div>
               <div className="seo-bullet-item">
@@ -168,30 +169,31 @@ export function AgencyIntro() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>
-                  Online Logo Design Services:
-                  <span style={{ fontWeight: 400, marginLeft: "5px" }}>
-                    To those brands that have adopted a digital-first approach,
-                    motion-based logos add vitality and creativity to your
-                    brand.
-                  </span>
+                <span className="seo-bullet-text" style={{ fontSize: "15px" }}>{ct(
+                  "merchandise-design-section/agency-intro:14",
+                  "Online Logo Design Services:"
+                )}<span style={{ fontWeight: 400, marginLeft: "5px" }}>{ct(
+                    "merchandise-design-section/agency-intro:15",
+                    "To those brands that have adopted a digital-first approach, motion-based logos add vitality and creativity to your brand."
+                  )}</span>
                 </span>
               </div>
             </div>
 
             {/* Example Text */}
             <div className="flex justify-center items-center w-full flex-wrap">
-              <h6
+              <HeadingTag
+                ck="merchandise-design-section/agency-intro:16"
+                tag="h6"
                 className="text-[#fff] text-[15px] md:text-[18px] leading-[24px] max-w-[560px] font-semibold text-center"
                 style={{
                   fontWeight: 400,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                }}
-              >
-                Your logo design by Webnex Design isn’t merely a design; it’s an
-                investment in brand equity.
-              </h6>
+                }}>{ct(
+                "merchandise-design-section/agency-intro:17",
+                "Your logo design by Webnex Design isn’t merely a design; it’s an investment in brand equity."
+              )}</HeadingTag>
             </div>
           </div>
 

@@ -3,7 +3,10 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -90,7 +93,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="illustration-section/hero:1"
+          tag="h1"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -100,10 +105,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             marginBottom: "0.3rem",
-          }}
-        >
-          Illustration Services
-        </h1>
+          }}>{ct("illustration-section/hero:2", "Illustration Services")}</HeadingTag>
         <p
           style={{
             color: "#fff",
@@ -112,11 +114,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          Webnex Designs creates custom illustrations that add a unique visual
-          style to brands, websites, packaging, and digital content. Our
-          illustration work focuses on clear storytelling, creative expression,
-          and designs that match your brand identity.{" "}
+        >{ct(
+          "illustration-section/hero:3",
+          "Webnex Designs creates custom illustrations that add a unique visual style to brands, websites, packaging, and digital content. Our illustration work focuses on clear storytelling, creative expression, and designs that match your brand identity."
+        )}{" "}
         </p>
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -167,9 +168,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("illustration-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -232,7 +231,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h2
+          <HeadingTag
+            ck="illustration-section/hero:5"
+            tag="h2"
             style={{
               fontSize: "clamp(28px, 4.5vw, 64px)",
               fontWeight: 900,
@@ -242,20 +243,15 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Illustration
-              <br />
-            </span>
-            Services
-          </h2>
+            >{ct("illustration-section/hero:6", "Illustration")}<br />
+            </span>{ct("illustration-section/hero:7", "Services")}</HeadingTag>
           <p
             style={{
               color: "#fff",
@@ -266,12 +262,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs creates custom illustrations for websites, packaging,
-            books, social media, branding, and digital projects. Our
-            illustration approach focuses on visual storytelling, creative
-            concepts, and artwork that reflects your brand style.
-          </p>
+          >{ct(
+            "illustration-section/hero:8",
+            "Webnex Designs creates custom illustrations for websites, packaging, books, social media, branding, and digital projects. Our illustration approach focuses on visual storytelling, creative concepts, and artwork that reflects your brand style."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -282,11 +276,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            We create digital illustrations, character designs, business
-            graphics, and custom artwork with attention to detail, consistency,
-            and clear communication.
-          </p>
+          >{ct(
+            "illustration-section/hero:9",
+            "We create digital illustrations, character designs, business graphics, and custom artwork with attention to detail, consistency, and clear communication."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -317,8 +310,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsillustration/designer-3d-flat-icon-with-sketchpad-colors-concept-creative-design-business-aesthetics.png"
-              alt="Neon animation"
+              src={ct(
+                "illustration-section/hero:10",
+                "/Website/WebnexDesignsillustration/designer-3d-flat-icon-with-sketchpad-colors-concept-creative-design-business-aesthetics.png"
+              )}
+              alt={ct("illustration-section/hero:11", "Neon animation")}
               fill
               priority
               className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
@@ -329,7 +325,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Illustration Strategy Call"
+        packageName={ct("illustration-section/hero:12", "Illustration Strategy Call")}
       />
       <style jsx>{`
         @media (max-width: 768px) {

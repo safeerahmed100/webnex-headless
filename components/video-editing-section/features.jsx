@@ -8,8 +8,10 @@ import {
 } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 /* ─── Data ─────────────────────────────────────────────── */
-const services = [
+const services__d = [
   {
     number: "01",
     title: "Promotional Video Editing",
@@ -245,7 +247,7 @@ function TiltCard({ item, index }) {
           <div className="dm-step-num">{item.number}</div>
 
           {/* Title */}
-          <h3 className="dm-title">{item.title}</h3>
+          <HeadingTag ck="video-editing-section/features:3" tag="h3" className="dm-title">{item.title}</HeadingTag>
 
           {/* Animated accent line */}
           <motion.div
@@ -287,23 +289,27 @@ function TiltCard({ item, index }) {
 
 /* ─── Headline word-by-word reveal ──────────────────────── */
 function AnimatedHeadline({ inView }) {
-  const words = [
-    { text: "VIDEO", blue: false },
-    { text: "EDITING", blue: false },
-    { text: "SOLUTIONS", blue: true },
-    { text: "WE", blue: true },
-    { text: "OFFER", blue: true },
+  const ct = useCt();
+  const words__d = [
+    { text: ct("video-editing-section/features:6", "VIDEO"), blue: false },
+    { text: ct("video-editing-section/features:7", "EDITING"), blue: false },
+    { text: ct("video-editing-section/features:8", "SOLUTIONS"), blue: true },
+    { text: ct("video-editing-section/features:9", "WE"), blue: true },
+    { text: ct("video-editing-section/features:10", "OFFER"), blue: true },
   ];
 
+  const words = useContentList("video-editing-section/features:2", words__d);
+
   return (
-    <h2
+    <HeadingTag
+      ck="video-editing-section/features:4"
+      tag="h2"
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily:
           "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(32px, 5vw, 64px)",
-      }}
-    >
+      }}>
       {words.map((w, i) => (
         <motion.span
           key={i}
@@ -323,7 +329,7 @@ function AnimatedHeadline({ inView }) {
           {w.text}
         </motion.span>
       ))}
-    </h2>
+    </HeadingTag>
   );
 }
 
@@ -339,6 +345,8 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
 
 /* ─── Main Section ───────────────────────────────────────── */
 export function Features() {
+  const ct = useCt();
+  const services = useContentList("video-editing-section/features:1", services__d);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -408,10 +416,10 @@ export function Features() {
               delay: 0.5,
               ease: [0.22, 1, 0.36, 1],
             }}
-          >
-            Webnex Designs provides video editing services in the USA for
-            businesses, creators, and brands.
-          </motion.p>
+          >{ct(
+            "video-editing-section/features:5",
+            "Webnex Designs provides video editing services in the USA for businesses, creators, and brands."
+          )}</motion.p>
 
           {/* Decorative horizontal rule */}
           <motion.div

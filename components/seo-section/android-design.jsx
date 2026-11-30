@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden seo-content-section"
@@ -12,53 +15,47 @@ export function AndroidDesign() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="seo-section/android-design:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                SEO AUDIT
-              </span>{" "}
-              SERVICES
-            </h2>
+              >{ct("seo-section/android-design:2", "SEO AUDIT")}</span>{" "}{ct("seo-section/android-design:3", "SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              SEO audit services in the USA provide a detailed review of a
-              website to identify technical issues, content gaps, and SEO
-              improvements. The audit creates a clear overview of the website
-              before SEO work begins.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "seo-section/android-design:4",
+              "SEO audit services in the USA provide a detailed review of a website to identify technical issues, content gaps, and SEO improvements. The audit creates a clear overview of the website before SEO work begins."
+            )}</p>
 
             {/* SUBHEADING / LIST INTRO */}
-            <h3
+            <HeadingTag
+              ck="seo-section/android-design:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[22px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              SEO Audit Includes:
-            </h3>
+              }}>{ct("seo-section/android-design:6", "SEO Audit Includes:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                { highlight: "Website SEO analysis" },
-                { highlight: "Keyword research" },
-                { highlight: "Technical SEO review" },
-                { highlight: "Content evaluation" },
-                { highlight: "Backlink analysis" },
-                { highlight: "Competitor review" },
+                { highlight: ct("seo-section/android-design:7", "Website SEO analysis") },
+                { highlight: ct("seo-section/android-design:8", "Keyword research") },
+                { highlight: ct("seo-section/android-design:9", "Technical SEO review") },
+                { highlight: ct("seo-section/android-design:10", "Content evaluation") },
+                { highlight: ct("seo-section/android-design:11", "Backlink analysis") },
+                { highlight: ct("seo-section/android-design:12", "Competitor review") },
               ].map((item, idx) => (
                 <div
                   key={idx}
@@ -92,8 +89,11 @@ export function AndroidDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/seo-agenc.png"
-                alt="SEO Audit Services"
+                src={ct(
+                  "seo-section/android-design:13",
+                  "/Website/WebnexDesignsSEOServices/seo-agenc.png"
+                )}
+                alt={ct("seo-section/android-design:14", "SEO Audit Services")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

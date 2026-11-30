@@ -1,29 +1,46 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
       bold: "Blockchain solutions",
-      text: "planned around project requirements.",
+      text: ct(
+        "blockchain-development-section/mobile-ui-ux:8",
+        "planned around project requirements."
+      ),
     },
     {
       bold: "Secure smart contracts",
-      text: "and decentralized applications.",
+      text: ct(
+        "blockchain-development-section/mobile-ui-ux:9",
+        "and decentralized applications."
+      ),
     },
     {
       bold: "Organized blockchain architecture",
-      text: "and development.",
+      text: ct("blockchain-development-section/mobile-ui-ux:10", "and development."),
     },
     {
       bold: "Reliable implementation",
-      text: "with structured testing.",
+      text: ct(
+        "blockchain-development-section/mobile-ui-ux:11",
+        "with structured testing."
+      ),
     },
     {
       bold: "Continuous support",
-      text: "from planning through deployment.",
+      text: ct(
+        "blockchain-development-section/mobile-ui-ux:12",
+        "from planning through deployment."
+      ),
     },
   ];
+
+  const points = useContentList("blockchain-development-section/mobile-ui-ux:1", points__d);
 
   return (
     <section
@@ -35,33 +52,29 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="blockchain-development-section/mobile-ui-ux:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY{" "}
+              }}>{ct("blockchain-development-section/mobile-ui-ux:3", "WHY")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
+              >{ct("blockchain-development-section/mobile-ui-ux:4", "WEBNEX DESIGNS")}</span>
               ?
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs approaches blockchain development with careful
-              planning, technical knowledge, and a structured workflow. Every
-              solution is developed to support secure digital operations while
-              maintaining performance and reliability.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "blockchain-development-section/mobile-ui-ux:5",
+              "Webnex Designs approaches blockchain development with careful planning, technical knowledge, and a structured workflow. Every solution is developed to support secure digital operations while maintaining performance and reliability."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -96,8 +109,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Blockchain Development/Blockchain-Development-Company-_-Mobappsol.webp"
-                alt="Why Webnex Designs?"
+                src={ct(
+                  "blockchain-development-section/mobile-ui-ux:6",
+                  "/Website/Blockchain Development/Blockchain-Development-Company-_-Mobappsol.webp"
+                )}
+                alt={ct("blockchain-development-section/mobile-ui-ux:7", "Why Webnex Designs?")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

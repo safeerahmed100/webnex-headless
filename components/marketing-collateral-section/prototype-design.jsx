@@ -1,20 +1,31 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
-    { highlight: "Capture attention", rest: " with professional designs." },
-    { highlight: "Build trust", rest: " and strengthen your brand identity." },
-    { highlight: "Support sales", rest: " and business growth." },
+  const ct = useCt();
+  const points__d = [
+    { highlight: ct("marketing-collateral-section/prototype-design:13", "Capture attention"), rest: " with professional designs." },
+    { highlight: ct("marketing-collateral-section/prototype-design:14", "Build trust"), rest: " and strengthen your brand identity." },
+    { highlight: ct("marketing-collateral-section/prototype-design:15", "Support sales"), rest: " and business growth." },
     {
-      highlight: "Maintain a consistent look",
+      highlight: ct(
+        "marketing-collateral-section/prototype-design:16",
+        "Maintain a consistent look"
+      ),
       rest: " across all marketing materials.",
     },
     {
-      highlight: "Present your products",
+      highlight: ct(
+        "marketing-collateral-section/prototype-design:17",
+        "Present your products"
+      ),
       rest: " and services with confidence.",
     },
   ];
+
+  const points = useContentList("marketing-collateral-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -28,8 +39,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMarketingCollateral/Branding-Materials-1920w.png"
-                alt="Why Marketing Collateral Matters"
+                src={ct(
+                  "marketing-collateral-section/prototype-design:2",
+                  "/Website/WebnexDesignsMarketingCollateral/Branding-Materials-1920w.png"
+                )}
+                alt={ct(
+                  "marketing-collateral-section/prototype-design:3",
+                  "Why Marketing Collateral Matters"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -40,37 +57,32 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="marketing-collateral-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY{" "}
+              }}>{ct("marketing-collateral-section/prototype-design:5", "WHY")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                MARKETING COLLATERAL
-              </span>{" "}
-              MATTERS
-            </h2>
+              >{ct("marketing-collateral-section/prototype-design:6", "MARKETING COLLATERAL")}</span>{" "}{ct("marketing-collateral-section/prototype-design:7", "MATTERS")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Professional marketing materials help your business create a
-              strong and consistent brand image. Well-designed collateral makes
-              it easier to communicate your message, build customer confidence,
-              and support your marketing efforts.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "marketing-collateral-section/prototype-design:8",
+              "Professional marketing materials help your business create a strong and consistent brand image. Well-designed collateral makes it easier to communicate your message, build customer confidence, and support your marketing efforts."
+            )}</p>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">
-              Our marketing collateral helps you:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">{ct(
+              "marketing-collateral-section/prototype-design:9",
+              "Our marketing collateral helps you:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -100,13 +112,17 @@ export function PrototypeDesign() {
               ))}
             </div>
 
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">
-              Whether you are a startup or an established business, our{" "}
-              <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                marketing collateral services in the USA
-              </span>{" "}
-              help your brand make a lasting impression.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">{ct(
+              "marketing-collateral-section/prototype-design:10",
+              "Whether you are a startup or an established business, our"
+            )}{" "}
+              <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct(
+                "marketing-collateral-section/prototype-design:11",
+                "marketing collateral services in the USA"
+              )}</span>{" "}{ct(
+              "marketing-collateral-section/prototype-design:12",
+              "help your brand make a lasting impression."
+            )}</p>
           </div>
         </div>
       </div>

@@ -1,11 +1,12 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -22,6 +23,7 @@ const staggerContainer = {
 };
 
 export function BrandPotential() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -36,8 +38,8 @@ export function BrandPotential() {
         {/* Animated blob overlay */}
         <div className="absolute inset-0">
           <Image
-            src="/assets/Gif/GIF-ezgif.gif"
-            alt="blob"
+            src={ct("sections/brand-potential:1", "/assets/Gif/GIF-ezgif.gif")}
+            alt={ct("sections/brand-potential:2", "blob")}
             width={909}
             height={1668}
             className="absolute left-[-47px] top-[-202px] rotate-90 blur-sm object-cover"
@@ -59,29 +61,28 @@ export function BrandPotential() {
             className="space-y-8"
           >
             {/* Main Heading */}
-            <motion.h5 variants={fadeInUp} className="space-y-2">
-              <div className="text-4xl md:text-5xl lg:text-[58px] font-display font-normal text-white leading-[88px] tracking-tight uppercase">
-                UNLOCK YOUR
-              </div>
-              <div className="text-4xl md:text-5xl lg:text-[58px] font-display font-normal text-white leading-[88px] tracking-tight uppercase">
-                BRAND'S POTENTIAL
-              </div>
-            </motion.h5>
+            <HeadingTag
+              ck="sections/brand-potential:3"
+              tag="h5"
+              animated
+              variants={fadeInUp}
+              className="space-y-2">
+              <div className="text-4xl md:text-5xl lg:text-[58px] font-display font-normal text-white leading-[88px] tracking-tight uppercase">{ct("sections/brand-potential:4", "UNLOCK YOUR")}</div>
+              <div className="text-4xl md:text-5xl lg:text-[58px] font-display font-normal text-white leading-[88px] tracking-tight uppercase">{ct("sections/brand-potential:5", "BRAND'S POTENTIAL")}</div>
+            </HeadingTag>
 
             {/* Description */}
             <motion.p
               variants={fadeInUp}
               className="text-white text-lg font-medium leading-[29px] tracking-wide lowercase max-w-[619px]"
-            >
-              We craft stunning visuals and immersive motion graphics that
-              captivate your audience and elevate your brand's digital presence.
-            </motion.p>
+            >{ct(
+              "sections/brand-potential:6",
+              "We craft stunning visuals and immersive motion graphics that captivate your audience and elevate your brand's digital presence."
+            )}</motion.p>
 
             {/* CTA Button */}
             <motion.div variants={fadeInUp} className="pt-4">
-              <Button onClick={openModal} className="bg-white hover:bg-gray-100 text-black font-heading font-semibold text-[20px] px-6 py-3 h-[55px] rounded-full group transition-all duration-300 min-w-[209px]">
-                Book A Call
-                <div className="ml-3 w-[50px] h-[50px] bg-figma-blue rounded-full flex items-center justify-center  transition-transform">
+              <Button onClick={openModal} className="bg-white hover:bg-gray-100 text-black font-heading font-semibold text-[20px] px-6 py-3 h-[55px] rounded-full group transition-all duration-300 min-w-[209px]">{ct("sections/brand-potential:7", "Book A Call")}<div className="ml-3 w-[50px] h-[50px] bg-figma-blue rounded-full flex items-center justify-center  transition-transform">
                   <ArrowRight className="h-5 w-5 text-white" />
                 </div>
               </Button>
@@ -98,8 +99,11 @@ export function BrandPotential() {
           >
             <div className="relative">
               <Image
-                src="/assets/Gif/83e6f4689c1025201ce25e0a3225f72e 1.gif"
-                alt="Brand Potential"
+                src={ct(
+                  "sections/brand-potential:8",
+                  "/assets/Gif/83e6f4689c1025201ce25e0a3225f72e 1.gif"
+                )}
+                alt={ct("sections/brand-potential:9", "Brand Potential")}
                 width={711}
                 height={563}
                 className="rounded-br-[60px] object-cover"
@@ -111,7 +115,7 @@ export function BrandPotential() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Strategy Call"
+        packageName={ct("sections/brand-potential:10", "Strategy Call")}
       />
     </section>
   );

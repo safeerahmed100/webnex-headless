@@ -1,9 +1,10 @@
 "use client";
-
 import { motion } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
+
+import { HeadingTag, useContentList, useCt, useContentListGroup } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -20,7 +21,7 @@ const staggerContainer = {
 };
 
 // Service categories for the tablet selection
-const serviceCategories = [
+const serviceCategories__d = [
   { id: "logo", name: "Logo Design", active: true },
   { id: "web", name: "Web Design", active: false },
   { id: "ecommerce", name: "E-Commerce", active: false },
@@ -32,7 +33,7 @@ const serviceCategories = [
 ];
 
 // Pricing plans for each service
-const pricingPlans = {
+const pricingPlans__d = {
   logo: [
     {
       name: "Basic",
@@ -166,6 +167,7 @@ function ServiceButton({ service, isActive, onClick }) {
 
 // Pricing Card Component
 function PricingCard({ plan, onGetStarted }) {
+  const ct = useCt();
   return (
     <motion.div
       variants={fadeInUp}
@@ -204,17 +206,18 @@ function PricingCard({ plan, onGetStarted }) {
     >
       {/* Plan Name and Price */}
       <div className="text-center mb-8">
-        <h3
+        <HeadingTag
+          ck="app-design-section/pricing:2"
+          tag="h3"
           className="text-white mb-4"
           style={{
             fontFamily: "Boldonse, sans-serif",
             fontSize: "48px",
             fontWeight: 400,
             lineHeight: "1.2",
-          }}
-        >
+          }}>
           {plan.name} {plan.price}
-        </h3>
+        </HeadingTag>
       </div>
 
       {/* Features - Side by Side Grid */}
@@ -320,9 +323,7 @@ function PricingCard({ plan, onGetStarted }) {
                 color: "#000000",
                 transition: "color 0.7s ease",
               }}
-            >
-              Get Started
-            </span>
+            >{ct("app-design-section/pricing:3", "Get Started")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -376,6 +377,9 @@ function PricingCard({ plan, onGetStarted }) {
 }
 
 export function Pricing() {
+  const pricingPlans = useContentListGroup("app-design-section/pricing:7", pricingPlans__d);
+  const ct = useCt();
+  const serviceCategories = useContentList("app-design-section/pricing:1", serviceCategories__d);
   const [activeService, setActiveService] = useState("logo");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState(null);
@@ -426,9 +430,7 @@ export function Pricing() {
                       fontSize: "35px",
                       fontWeight: 800,
                     }}
-                  >
-                    OUR PRICING
-                  </div>
+                  >{ct("app-design-section/pricing:4", "OUR PRICING")}</div>
                 </div>
                 <div className="flex   flex-col">
                   <div className="">
@@ -441,9 +443,7 @@ export function Pricing() {
                         fontWeight: 800,
                         lineHeight: "120px",
                       }}
-                    >
-                      START WITH
-                    </span>
+                    >{ct("app-design-section/pricing:5", "START WITH")}</span>
                      
                   </div>
                   <div className="flex items-center justify-center">
@@ -457,9 +457,7 @@ export function Pricing() {
                           fontWeight: 800,
                           lineHeight: "120px",
                         }}
-                      >
-                        AFFORDABLE PRICE
-                      </span>
+                      >{ct("app-design-section/pricing:6", "AFFORDABLE PRICE")}</span>
                       {/* Blue Sphere */}
                     </div>
                   </div>

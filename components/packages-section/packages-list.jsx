@@ -1,11 +1,12 @@
 "use client";
-
 import { motion } from "framer-motion";
 import React from "react";
-import { packagesData } from "@/lib/packagesData";
+import { packagesData as packagesData__d } from "@/lib/packagesData";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
-const categories = [
+import { HeadingTag, useContentList, useCt, useContentListGroup } from "@/components/content/content-provider";
+
+const categories__d = [
   { id: "website", label: "Website Design" },
   { id: "ecommerce", label: "E-Commerce" },
   { id: "logo", label: "Logo Design" },
@@ -14,6 +15,9 @@ const categories = [
 ];
 
 export function PackagesList({ activeCategory, setActiveCategory }) {
+  const packagesData = useContentListGroup("lib/packagesData:1", packagesData__d);
+  const ct = useCt();
+  const categories = useContentList("packages-section/packages-list:1", categories__d);
   const packages = packagesData[activeCategory] || [];
 
   const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -174,10 +178,10 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
             }}
           >
             {[
-              { id: "monthly", label: "Monthly" },
-              { id: "Quarterly", label: "Quarterly (15% off)" },
-              { id: "Bi-Annual", label: "Bi-Annual (25% off)" },
-              { id: "Annual", label: "Annual (33% off)" },
+              { id: "monthly", label: ct("packages-section/packages-list:2", "Monthly") },
+              { id: "Quarterly", label: ct("packages-section/packages-list:3", "Quarterly (15% off)") },
+              { id: "Bi-Annual", label: ct("packages-section/packages-list:4", "Bi-Annual (25% off)") },
+              { id: "Annual", label: ct("packages-section/packages-list:5", "Annual (33% off)") },
             ].map((cycle) => (
               <button
                 key={cycle.id}
@@ -210,7 +214,7 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
           <button
             className="carousel-nav-btn carousel-nav-prev"
             onClick={() => scrollCarousel("left")}
-            aria-label="Previous packages"
+            aria-label={ct("packages-section/packages-list:6", "Previous packages")}
           >
             <svg
               width="24"
@@ -231,7 +235,7 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
           <button
             className="carousel-nav-btn carousel-nav-next"
             onClick={() => scrollCarousel("right")}
-            aria-label="Next packages"
+            aria-label={ct("packages-section/packages-list:7", "Next packages")}
           >
             <svg
               width="24"
@@ -332,22 +336,21 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
                       fontWeight: "bold",
                       letterSpacing: "0.5px",
                     }}
-                  >
-                    POPULAR
-                  </div>
+                  >{ct("packages-section/packages-list:8", "POPULAR")}</div>
                 )}
 
-                <h3
+                <HeadingTag
+                  ck="packages-section/packages-list:9"
+                  tag="h3"
                   style={{
                     color: "#FFFFFF",
                     fontFamily: "Boldonse, sans-serif",
                     fontSize: "28px",
                     fontWeight: 400,
                     marginBottom: "0.5rem",
-                  }}
-                >
+                  }}>
                   {pkg.name}
-                </h3>
+                </HeadingTag>
 
                 <p
                   style={{
@@ -577,9 +580,7 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
                         textDecorationLine: "none",
                         textUnderlineOffset: "unset",
                       }}
-                    >
-                      Get Started
-                    </span>
+                    >{ct("packages-section/packages-list:10", "Get Started")}</span>
                     <div
                       className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                       style={{

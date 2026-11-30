@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Projects() {
+  const ct = useCt();
   return (
     // Added mt-32 for visible top gap
     <section className="bg-black text-white overflow-hidden mt-[100px] md:mt-[44px]">
@@ -10,29 +13,30 @@ export function Projects() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* LEFT: Text Section */}
           <div className="lg:col-span-7">
-            <h2
+            <HeadingTag
+              ck="contact-us-section/projects:1"
+              tag="h2"
               className="uppercase leading-[0.5] text-[40px] md:text-[64px] tracking-tight"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              ADVANTAGES OF HIRING
-            </h2>
-            <h3
+              }}>{ct("contact-us-section/projects:2", "ADVANTAGES OF HIRING")}</HeadingTag>
+            <HeadingTag
+              ck="contact-us-section/projects:3"
+              tag="h3"
               className="uppercase leading-[0.9] text-[40px] md:text-[64px] tracking-tight text-[#2D7CFF] mb-6 md:mb-8"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WEBNEX DESIGNS
-            </h3>
+              }}>{ct("contact-us-section/projects:4", "WEBNEX DESIGNS")}</HeadingTag>
 
             {/* Bullet List */}
             <ul className="space-y-1.5 md:space-y-2 text-[16px] md:text-[18px] leading-[1.5]">
               {[
-                "Hire a trusted online marketing professional who knows your business.",
+                ct(
+                  "contact-us-section/projects:5",
+                  "Hire a trusted online marketing professional who knows your business."
+                ),
                 "Get access to the most optimal digital marketing services to suit your objectives.",
                 "Save money on affordable online marketing solutions.",
                 "Increase your reach through niche digital marketing solutions in the USA.",
@@ -69,8 +73,11 @@ export function Projects() {
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[520px] aspect-[16/12] md:aspect-[16/11] rounded-xl overflow-hidden bg-[#070b14]">
               <Image
-                src="/Website/DigitalMarketingServices/1c05cc6bbebc3507f9969cf7abe4557a1.gif"
-                alt="Digital glass sphere"
+                src={ct(
+                  "contact-us-section/projects:6",
+                  "/Website/DigitalMarketingServices/1c05cc6bbebc3507f9969cf7abe4557a1.gif"
+                )}
+                alt={ct("contact-us-section/projects:7", "Digital glass sphere")}
                 fill
                 unoptimized
                 priority

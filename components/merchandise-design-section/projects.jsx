@@ -1,6 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const steps = [
   {
@@ -322,6 +323,7 @@ const timelineCSS = `
 `;
 
 export function Projects() {
+  const ct = useCt();
   return (
     <>
       <style>{timelineCSS}</style>
@@ -336,20 +338,19 @@ export function Projects() {
             transition={{ duration: 0.5 }}
           >
             <div className="merch-pw-badge-dot" />
-            <span>Step-By-Step Workflow</span>
+            <span>{ct("merchandise-design-section/projects:1", "Step-By-Step Workflow")}</span>
           </motion.div>
 
-          <motion.h2
+          <HeadingTag
+            ck="merchandise-design-section/projects:2"
+            tag="h2"
+            animated
             className="merch-pw-title"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            Our <span className="merch-pw-title-gradient">Merchandise Design</span>
-            <br />
-            Process
-          </motion.h2>
+            transition={{ duration: 0.7, delay: 0.1 }}>{ct("merchandise-design-section/projects:3", "Our ")}<span className="merch-pw-title-gradient">{ct("merchandise-design-section/projects:4", "Merchandise Design")}</span>
+            <br />{ct("merchandise-design-section/projects:5", "Process")}</HeadingTag>
 
           <motion.p
             className="merch-pw-subtitle"
@@ -357,9 +358,10 @@ export function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            A structured process to create custom merchandise artwork, product designs, and production-ready files.
-          </motion.p>
+          >{ct(
+            "merchandise-design-section/projects:6",
+            "A structured process to create custom merchandise artwork, product designs, and production-ready files."
+          )}</motion.p>
         </div>
 
         {/* ── Timeline ── */}
@@ -408,11 +410,13 @@ export function Projects() {
                         <div
                           className="merch-pw-card-tag-dot"
                           style={{ background: step.color }}
-                        />
-                        Step {step.number}
+                        />{ct("merchandise-design-section/projects:7", "Step ")}{step.number}
                       </div>
 
-                      <h3 className="merch-pw-card-title">{step.title}</h3>
+                      <HeadingTag
+                        ck="merchandise-design-section/projects:8"
+                        tag="h3"
+                        className="merch-pw-card-title">{step.title}</HeadingTag>
                       <p className="merch-pw-card-desc">{step.description}</p>
                     </div>
                   </div>

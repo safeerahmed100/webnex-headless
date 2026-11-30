@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 // Mobile responsive CSS for Benefits section
 const benefitsMobileStyles = `
   /* ===========================================
@@ -83,6 +85,7 @@ const benefitsMobileStyles = `
 `;
 
 export function BenefitsOfWorking() {
+  const ct = useCt();
   return (
     <section
       className="benefits-section bg-black text-white overflow-hidden"
@@ -94,46 +97,73 @@ export function BenefitsOfWorking() {
         <div className="benefits-grid grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="benefits-text-wrapper lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="website-development-section/benefits-of-working:1"
+              tag="h2"
               className="benefits-heading uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#fff]">Why Businesses Choose </span>{" "}
-              <span className="text-[#2D7CFF]">Webnex Designs</span>
-            </h2>
+              }}>
+              <span className="text-[#fff]">{ct(
+                "website-development-section/benefits-of-working:2",
+                "Why Businesses Choose "
+              )}</span>{" "}
+              <span className="text-[#2D7CFF]">{ct("website-development-section/benefits-of-working:3", "Webnex Designs")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="benefits-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-8">
-              Businesses trust Webnex Designs for reliable website development
-              services in the USA because we focus on quality, performance, and
-              customer satisfaction.
-            </p>
+            <p className="benefits-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-8">{ct(
+              "website-development-section/benefits-of-working:4",
+              "Businesses trust Webnex Designs for reliable website development services in the USA because we focus on quality, performance, and customer satisfaction."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8 mb-8">
               {[
                 {
-                  title: "Experienced Team:",
-                  text: "Skilled web developers with experience creating websites for businesses across different industries.",
+                  title: ct("website-development-section/benefits-of-working:5", "Experienced Team:"),
+                  text: ct(
+                    "website-development-section/benefits-of-working:6",
+                    "Skilled web developers with experience creating websites for businesses across different industries."
+                  ),
                 },
                 {
-                  title: "Affordable Solutions:",
-                  text: "Website development services designed to fit businesses of all sizes and budgets.",
+                  title: ct(
+                    "website-development-section/benefits-of-working:7",
+                    "Affordable Solutions:"
+                  ),
+                  text: ct(
+                    "website-development-section/benefits-of-working:8",
+                    "Website development services designed to fit businesses of all sizes and budgets."
+                  ),
                 },
                 {
-                  title: "Custom Website Development:",
-                  text: "Every website is built to match your brand, goals, and business requirements.",
+                  title: ct(
+                    "website-development-section/benefits-of-working:9",
+                    "Custom Website Development:"
+                  ),
+                  text: ct(
+                    "website-development-section/benefits-of-working:10",
+                    "Every website is built to match your brand, goals, and business requirements."
+                  ),
                 },
                 {
-                  title: "Modern & Responsive Design:",
-                  text: "Fast, secure, and mobile friendly websites that deliver a great user experience.",
+                  title: ct(
+                    "website-development-section/benefits-of-working:11",
+                    "Modern & Responsive Design:"
+                  ),
+                  text: ct(
+                    "website-development-section/benefits-of-working:12",
+                    "Fast, secure, and mobile friendly websites that deliver a great user experience."
+                  ),
                 },
                 {
-                  title: "Ongoing Support:",
-                  text: "From planning and development to updates and maintenance, we are here to support your business every step of the way.",
+                  title: ct("website-development-section/benefits-of-working:13", "Ongoing Support:"),
+                  text: ct(
+                    "website-development-section/benefits-of-working:14",
+                    "From planning and development to updates and maintenance, we are here to support your business every step of the way."
+                  ),
                 },
               ].map((benefit, idx) => (
                 <div key={idx} className="why-custom-list-item">
@@ -166,8 +196,14 @@ export function BenefitsOfWorking() {
           <div className="benefits-image-wrapper lg:col-span-6 flex justify-center lg:justify-end">
             <div className="benefits-image-container relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsWebsiteDevelopment/67568157-a8bb-44b3.png"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "website-development-section/benefits-of-working:15",
+                  "/Website/WebnexDesignsWebsiteDevelopment/67568157-a8bb-44b3.png"
+                )}
+                alt={ct(
+                  "website-development-section/benefits-of-working:16",
+                  "Custom UI/UX Design"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

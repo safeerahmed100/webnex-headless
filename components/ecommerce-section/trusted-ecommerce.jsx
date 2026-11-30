@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function TrustedEcommerce() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function TrustedEcommerce() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsE-Commerce/ce0c8910-6054-42fd-a629-8c1896f6d98d.png"
-                alt="E-Commerce Development"
+                src={ct(
+                  "ecommerce-section/trusted-ecommerce:1",
+                  "/Website/WebnexDesignsE-Commerce/ce0c8910-6054-42fd-a629-8c1896f6d98d.png"
+                )}
+                alt={ct("ecommerce-section/trusted-ecommerce:2", "E-Commerce Development")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,48 +32,41 @@ export function TrustedEcommerce() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="ecommerce-section/trusted-ecommerce:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                E-COMMERCE
-              </span>{" "}
-              DEVELOPMENT
-            </h2>
+              >{ct("ecommerce-section/trusted-ecommerce:4", "E-COMMERCE")}</span>{" "}{ct("ecommerce-section/trusted-ecommerce:5", "DEVELOPMENT")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs provides e-commerce development services in the USA
-              for Shopify, WooCommerce, Magento, and custom e-commerce
-              platforms. Every project is developed with attention to store
-              functionality, product management, system integration, and
-              long-term website performance.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "ecommerce-section/trusted-ecommerce:6",
+              "Webnex Designs provides e-commerce development services in the USA for Shopify, WooCommerce, Magento, and custom e-commerce platforms. Every project is developed with attention to store functionality, product management, system integration, and long-term website performance."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="ecommerce-section/trusted-ecommerce:7"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Development services include:
-            </h3>
+              }}>{ct("ecommerce-section/trusted-ecommerce:8", "Development services include:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "Shopify development",
+                ct("ecommerce-section/trusted-ecommerce:9", "Shopify development"),
                 "WooCommerce development",
                 "Magento development",
                 "Custom e-commerce solutions",

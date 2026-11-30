@@ -1,34 +1,57 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Intelligent Solutions",
+      title: ct("ai-development-section/prototype-design:9", "Intelligent Solutions"),
       description:
-        "AI systems developed to automate tasks, organize information, and support daily business operations.",
+        ct(
+          "ai-development-section/prototype-design:10",
+          "AI systems developed to automate tasks, organize information, and support daily business operations."
+        ),
     },
     {
-      title: "Custom Development",
+      title: ct("ai-development-section/prototype-design:11", "Custom Development"),
       description:
-        "Every AI solution is developed around the project's goals, workflows, and technical requirements.",
+        ct(
+          "ai-development-section/prototype-design:12",
+          "Every AI solution is developed around the project's goals, workflows, and technical requirements."
+        ),
     },
     {
-      title: "Scalable Systems",
+      title: ct("ai-development-section/prototype-design:13", "Scalable Systems"),
       description:
-        "AI applications designed to support future growth and changing business requirements.",
+        ct(
+          "ai-development-section/prototype-design:14",
+          "AI applications designed to support future growth and changing business requirements."
+        ),
     },
     {
-      title: "Organized Development",
+      title: ct("ai-development-section/prototype-design:15", "Organized Development"),
       description:
-        "Machine learning models, automation systems, and AI applications developed through a structured process.",
+        ct(
+          "ai-development-section/prototype-design:16",
+          "Machine learning models, automation systems, and AI applications developed through a structured process."
+        ),
     },
     {
-      title: "Complete Development Process",
+      title: ct(
+        "ai-development-section/prototype-design:17",
+        "Complete Development Process"
+      ),
       description:
-        "Planning, development, testing, deployment, and ongoing improvements remain connected throughout the project.",
+        ct(
+          "ai-development-section/prototype-design:18",
+          "Planning, development, testing, deployment, and ongoing improvements remain connected throughout the project."
+        ),
     },
   ];
+
+  const points = useContentList("ai-development-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -42,8 +65,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Ai Development/banner-side.webp"
-                alt="Why Choose Our AI Development Services?"
+                src={ct(
+                  "ai-development-section/prototype-design:2",
+                  "/Website/Ai Development/banner-side.webp"
+                )}
+                alt={ct(
+                  "ai-development-section/prototype-design:3",
+                  "Why Choose Our AI Development Services?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -54,33 +83,27 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="ai-development-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE OUR{" "}
+              }}>{ct("ai-development-section/prototype-design:5", "WHY CHOOSE OUR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                AI DEVELOPMENT
-              </span>{" "}
-              SERVICES?
-            </h2>
+              >{ct("ai-development-section/prototype-design:6", "AI DEVELOPMENT")}</span>{" "}{ct("ai-development-section/prototype-design:7", "SERVICES?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              AI development services in the USA at Webnex Designs are built
-              around structured development, reliable technology, and practical
-              business applications. Every solution is developed to align with
-              the project's technical and operational requirements.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "ai-development-section/prototype-design:8",
+              "AI development services in the USA at Webnex Designs are built around structured development, reliable technology, and practical business applications. Every solution is developed to align with the project's technical and operational requirements."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">

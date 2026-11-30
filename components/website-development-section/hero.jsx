@@ -5,6 +5,8 @@ import React from "react";
 import { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 // Mobile responsive CSS for hero section
 const heroMobileStyles = `
   /* ===========================================
@@ -129,6 +131,7 @@ const heroMobileStyles = `
 `;
 
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -193,7 +196,9 @@ export function Hero() {
             />
           </div>
 
-          <h1
+          <HeadingTag
+            ck="website-development-section/hero:1"
+            tag="h1"
             style={{
               textTransform: "uppercase",
               fontWeight: 900,
@@ -205,10 +210,7 @@ export function Hero() {
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               marginBottom: "0.3rem",
-            }}
-          >
-            Website Development Services
-          </h1>
+            }}>{ct("website-development-section/hero:2", "Website Development Services")}</HeadingTag>
 
           <p
             style={{
@@ -222,11 +224,10 @@ export function Hero() {
               textAlign: "center",
               paddingInline: "1.5rem",
             }}
-          >
-            Website development services in the USA focused on creating websites
-            with clear layouts, responsive design, simple navigation, and
-            features that match the purpose of each business.
-          </p>
+          >{ct(
+            "website-development-section/hero:3",
+            "Website development services in the USA focused on creating websites with clear layouts, responsive design, simple navigation, and features that match the purpose of each business."
+          )}</p>
 
           {/* Gradient Button */}
           <div style={{ marginTop: "1.2rem" }}>
@@ -279,9 +280,7 @@ export function Hero() {
                   lineHeight: "22px",
                   color: "#000000",
                 }}
-              >
-                Get Started
-              </span>
+              >{ct("website-development-section/hero:4", "Get Started")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                 style={{
@@ -344,7 +343,9 @@ export function Hero() {
         >
           {/* LEFT TEXT BLOCK */}
           <div className="hero-text-block">
-            <h2
+            <HeadingTag
+              ck="website-development-section/hero:5"
+              tag="h2"
               className="title-heading"
               style={{
                 fontSize: "44px",
@@ -355,19 +356,15 @@ export function Hero() {
                 margin: 0,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 style={{
                   color: blue,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                Website Development Services{" "}
-              </span>
-              in the USA
-            </h2>
+              >{ct("website-development-section/hero:6", "Website Development Services")}{" "}
+              </span>{ct("website-development-section/hero:7", "in the USA")}</HeadingTag>
             <p
               style={{
                 color: "#fff",
@@ -378,12 +375,10 @@ export function Hero() {
                 fontFamily:
                   "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Webnex Designs provides website development services in the USA
-              with a focus on clean design, clear structure, and websites
-              created for different business needs. Every website is planned to
-              match the identity, style, and purpose of the brand.
-            </p>
+            >{ct(
+              "website-development-section/hero:8",
+              "Webnex Designs provides website development services in the USA with a focus on clean design, clear structure, and websites created for different business needs. Every website is planned to match the identity, style, and purpose of the brand."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -394,13 +389,10 @@ export function Hero() {
                 fontFamily:
                   "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Website development at Webnex Designs combines design,
-              functionality, and user experience in one place. From business
-              websites and company websites to custom web projects, each website
-              is created with simple navigation, responsive layouts, and an
-              organized structure that makes every page clear and easy to use.
-            </p>
+            >{ct(
+              "website-development-section/hero:9",
+              "Website development at Webnex Designs combines design, functionality, and user experience in one place. From business websites and company websites to custom web projects, each website is created with simple navigation, responsive layouts, and an organized structure that makes every page clear and easy to use."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -411,11 +403,10 @@ export function Hero() {
                 fontFamily:
                   "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Every project follows a straightforward process with careful
-              planning, consistent design, and attention to every detail from
-              the first page to the final website.
-            </p>
+            >{ct(
+              "website-development-section/hero:10",
+              "Every project follows a straightforward process with careful planning, consistent design, and attention to every detail from the first page to the final website."
+            )}</p>
           </div>
 
           {/* RIGHT VISUAL */}
@@ -447,8 +438,11 @@ export function Hero() {
               }}
             >
               <Image
-                src="/Website/WebnexDesignsWebsiteDevelopment/Untitled.png"
-                alt="Neon animation"
+                src={ct(
+                  "website-development-section/hero:11",
+                  "/Website/WebnexDesignsWebsiteDevelopment/Untitled.png"
+                )}
+                alt={ct("website-development-section/hero:12", "Neon animation")}
                 fill
                 priority
                 className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
@@ -459,7 +453,7 @@ export function Hero() {
         <InquiryModal
           isOpen={isModalOpen}
           onClose={closeModal}
-          packageName="Website Development Strategy Call"
+          packageName={ct("website-development-section/hero:13", "Website Development Strategy Call")}
         />
       </main>
     </>

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AgencyIntro() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,8 @@ export function AgencyIntro() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start">
             <div className="group relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Images/astraunat.png"
-                alt="Why Webnex Designs?"
+                src={ct("digital-marketing-section/agency-intro:1", "/Images/astraunat.png")}
+                alt={ct("digital-marketing-section/agency-intro:2", "Why Webnex Designs?")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,32 +29,29 @@ export function AgencyIntro() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="digital-marketing-section/agency-intro:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY{" "}
+              }}>{ct("digital-marketing-section/agency-intro:4", "WHY")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
+              >{ct("digital-marketing-section/agency-intro:5", "WEBNEX DESIGNS")}</span>
               ?
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Digital marketing services in the USA at Webnex Designs follow a
-              clear process with attention to planning, content, design, and
-              campaign management.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "digital-marketing-section/agency-intro:6",
+              "Digital marketing services in the USA at Webnex Designs follow a clear process with attention to planning, content, design, and campaign management."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -71,11 +71,7 @@ export function AgencyIntro() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    SEO, PPC, content marketing
-                  </span>
-                  , and social media services.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("digital-marketing-section/agency-intro:7", "SEO, PPC, content marketing")}</span>{ct("digital-marketing-section/agency-intro:8", ", and social media services.")}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -94,11 +90,10 @@ export function AgencyIntro() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Marketing plans
-                  </span>{" "}
-                  based on business requirements.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("digital-marketing-section/agency-intro:9", "Marketing plans")}</span>{" "}{ct(
+                  "digital-marketing-section/agency-intro:10",
+                  "based on business requirements."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -117,11 +112,7 @@ export function AgencyIntro() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Consistent branding
-                  </span>{" "}
-                  across digital channels.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("digital-marketing-section/agency-intro:11", "Consistent branding")}</span>{" "}{ct("digital-marketing-section/agency-intro:12", "across digital channels.")}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -140,11 +131,7 @@ export function AgencyIntro() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Campaign management
-                  </span>{" "}
-                  with organized reporting.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("digital-marketing-section/agency-intro:13", "Campaign management")}</span>{" "}{ct("digital-marketing-section/agency-intro:14", "with organized reporting.")}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -163,11 +150,7 @@ export function AgencyIntro() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Digital marketing solutions
-                  </span>{" "}
-                  for different industries.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("digital-marketing-section/agency-intro:15", "Digital marketing solutions")}</span>{" "}{ct("digital-marketing-section/agency-intro:16", "for different industries.")}</p>
               </div>
             </div>
           </div>

@@ -4,6 +4,8 @@ import React from "react";
 import { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 const heroMobileStyles = `
   @media (max-width: 768px) {
     .hero-lower-content {
@@ -94,6 +96,7 @@ const heroMobileStyles = `
 `;
 
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => setIsModalOpen(true);
@@ -148,7 +151,9 @@ export function Hero() {
             />
           </div>
 
-          <h1
+          <HeadingTag
+            ck="game-development-section/hero:1"
+            tag="h1"
             style={{
               textTransform: "uppercase",
               fontWeight: 900,
@@ -162,10 +167,7 @@ export function Hero() {
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
-            }}
-          >
-            Game Development Services
-          </h1>
+            }}>{ct("game-development-section/hero:2", "Game Development Services")}</HeadingTag>
 
           <p
             style={{
@@ -181,11 +183,10 @@ export function Hero() {
               position: "relative",
               zIndex: 2,
             }}
-          >
-            Game development services in the USA focus on creating engaging
-            games that align with each project's goals through thoughtful
-            gameplay, responsive performance, and creative visuals.
-          </p>
+          >{ct(
+            "game-development-section/hero:3",
+            "Game development services in the USA focus on creating engaging games that align with each project's goals through thoughtful gameplay, responsive performance, and creative visuals."
+          )}</p>
 
           {/* Gradient Button */}
           <div style={{ marginTop: "1.2rem", position: "relative", zIndex: 2 }}>
@@ -238,9 +239,7 @@ export function Hero() {
                   lineHeight: "22px",
                   color: "#000000",
                 }}
-              >
-                Get Started
-              </span>
+              >{ct("game-development-section/hero:4", "Get Started")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                 style={{
@@ -297,7 +296,9 @@ export function Hero() {
         >
           {/* LEFT TEXT BLOCK */}
           <div className="hero-text-block">
-            <h2
+            <HeadingTag
+              ck="game-development-section/hero:5"
+              tag="h2"
               className="title-heading"
               style={{
                 fontSize: "44px",
@@ -308,11 +309,8 @@ export function Hero() {
                 margin: 0,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span style={{ color: blue }}>Game Development Services </span>
-              in the USA
-            </h2>
+              }}>
+              <span style={{ color: blue }}>{ct("game-development-section/hero:6", "Game Development Services ")}</span>{ct("game-development-section/hero:7", "in the USA")}</HeadingTag>
             <p
               style={{
                 color: "#fff",
@@ -321,11 +319,22 @@ export function Hero() {
                 marginTop: "1.5rem",
                 fontFamily: "system-ui, -apple-system, sans-serif",
               }}
-            >
-              Webnex Designs provides game development services in the USA,
-              focusing on engaging gameplay, creative design, and interactive
-              digital experiences that support each project's vision, style, and
-              purpose.
+            >{ct(
+              "game-development-section/hero:8",
+              "Webnex Designs provides game development services in the USA, focusing on engaging gameplay, creative design, and interactive digital experiences that support each project's vision, style, and purpose."
+            )}</p>
+            <p
+              style={{
+                color: "#fff",
+                fontSize: "clamp(18px, 1.25vw, 17px)",
+                maxWidth: 760,
+                marginTop: "1.2rem",
+                fontFamily: "system-ui, -apple-system, sans-serif",
+              }}
+            >{ct(
+              "game-development-section/hero:9",
+              "Game development at Webnex Designs brings together game design, development, visual assets, and user experience in one place. From mobile games and PC games to custom game projects, every experience is created with smooth gameplay, responsive performance, and an organized development process."
+            )}{" "}
             </p>
             <p
               style={{
@@ -335,25 +344,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, -apple-system, sans-serif",
               }}
-            >
-              Game development at Webnex Designs brings together game design,
-              development, visual assets, and user experience in one place. From
-              mobile games and PC games to custom game projects, every
-              experience is created with smooth gameplay, responsive
-              performance, and an organized development process.{" "}
-            </p>
-            <p
-              style={{
-                color: "#fff",
-                fontSize: "clamp(18px, 1.25vw, 17px)",
-                maxWidth: 760,
-                marginTop: "1.2rem",
-                fontFamily: "system-ui, -apple-system, sans-serif",
-              }}
-            >
-              Each project follows a clear workflow with careful planning,
-              consistent design, and attention to every stage of development,
-              from the initial concept to the final game.{" "}
+            >{ct(
+              "game-development-section/hero:10",
+              "Each project follows a clear workflow with careful planning, consistent design, and attention to every stage of development, from the initial concept to the final game."
+            )}{" "}
             </p>
           </div>
 
@@ -374,8 +368,11 @@ export function Hero() {
               }}
             >
               <Image
-                src="/Website/Game Development/game-development-.webp"
-                alt="Game Development"
+                src={ct(
+                  "game-development-section/hero:11",
+                  "/Website/Game Development/game-development-.webp"
+                )}
+                alt={ct("game-development-section/hero:12", "Game Development")}
                 fill
                 priority
                 style={{ objectFit: "contain" }}
@@ -387,7 +384,7 @@ export function Hero() {
         <InquiryModal
           isOpen={isModalOpen}
           onClose={closeModal}
-          packageName="Game Development Strategy Call"
+          packageName={ct("game-development-section/hero:13", "Game Development Strategy Call")}
         />
       </main>
     </>

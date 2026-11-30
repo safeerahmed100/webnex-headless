@@ -26,6 +26,9 @@ import { CTA } from "@/components/illustration-section/cta";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Professional Illustration Design | Custom Digital Art Services",
   description:
@@ -42,37 +45,40 @@ export async function generateMetadata() {
 }
 
 export default async function IllustrationPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <div className="min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <AgencyIntro />
-        <ProcessWorkflow />
-        {/* <Features /> */}
-        {/* <AndroidDesign /> */}
-        <MobileUIUX />
-        <PrototypeDesign />
-        {/* <CustomUIUX /> */}
-        {/* <TrustedEcommerce /> */}
-        {/* <BenefitsOfWorking /> */}
-        {/* <ResponsiveUIUX /> */}
-        {/* <MobileAppDesignTrends /> */}
-        {/* <DevelopingDesigns /> */}
-        {/* <Projects /> */}
-        {/* <Pricing /> */}
-        <Experience />
-        {/* <StatsLogos /> */}
-        <FAQ items={faqs} />
-        <CTA />
-        {/* <Testimonials /> */}
-        {/* <BrandPotential /> */}
-        {/* <Blog /> */}
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <AgencyIntro />
+          <ProcessWorkflow />
+          {/* <Features /> */}
+          {/* <AndroidDesign /> */}
+          <MobileUIUX />
+          <PrototypeDesign />
+          {/* <CustomUIUX /> */}
+          {/* <TrustedEcommerce /> */}
+          {/* <BenefitsOfWorking /> */}
+          {/* <ResponsiveUIUX /> */}
+          {/* <MobileAppDesignTrends /> */}
+          {/* <DevelopingDesigns /> */}
+          {/* <Projects /> */}
+          {/* <Pricing /> */}
+          <Experience />
+          {/* <StatsLogos /> */}
+          <FAQ items={faqs} />
+          <CTA />
+          {/* <Testimonials /> */}
+          {/* <BrandPotential /> */}
+          {/* <Blog /> */}
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

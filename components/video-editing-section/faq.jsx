@@ -1,8 +1,10 @@
 "use client";
-
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
+
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 
 // Built-in FAQs, shown when WordPress has none for this page.
@@ -60,6 +62,7 @@ const staggerContainer = {
 };
 
 export function FAQ({ items } = {}) {
+  const ct = useCt();
   // FAQs from WordPress (see lib/wordpress.js getFaqs), else the built-in ones.
   const faqData = items && items.length ? items : defaultFaqData;
   const [openFAQ, setOpenFAQ] = useState(1); // First FAQ is open by default
@@ -192,10 +195,10 @@ export function FAQ({ items } = {}) {
               letterSpacing: "-0.5px",
               lineHeight: 1.3,
             }}
-          >
-            FAQS
-          </p>
-          <h2
+          >{ct("video-editing-section/faq:1", "FAQS")}</p>
+          <HeadingTag
+            ck="video-editing-section/faq:2"
+            tag="h2"
             style={{
               fontFamily: "Boldonse, sans-serif",
               fontSize: "clamp(26px, 4vw, 52px)",
@@ -204,10 +207,7 @@ export function FAQ({ items } = {}) {
               margin: 0,
               letterSpacing: "-0.5px",
               lineHeight: 1.2,
-            }}
-          >
-            Frequently Asked Questions
-          </h2>
+            }}>{ct("video-editing-section/faq:3", "Frequently Asked Questions")}</HeadingTag>
         </div>
 
         {/* Content Layout — Image LEFT (42%), Questions RIGHT (58%) */}
@@ -227,8 +227,11 @@ export function FAQ({ items } = {}) {
             transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
           >
             <Image
-              src="/Images/astronaut-against-black-background-generative-ai.png"
-              alt="FAQ astronaut"
+              src={ct(
+                "video-editing-section/faq:4",
+                "/Images/astronaut-against-black-background-generative-ai.png"
+              )}
+              alt={ct("video-editing-section/faq:5", "FAQ astronaut")}
               width={650}
               height={600}
               className="faq-astronaut w-full h-auto object-contain"
@@ -297,8 +300,8 @@ export function FAQ({ items } = {}) {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                     >
                       <img
-                        src="/Images/arrowVector.svg"
-                        alt="Dropdown arrow"
+                        src={ct("video-editing-section/faq:6", "/Images/arrowVector.svg")}
+                        alt={ct("video-editing-section/faq:7", "Dropdown arrow")}
                         className="faq-arrow-icon"
                         style={{
                           width: "12px",

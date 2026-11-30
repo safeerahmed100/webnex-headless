@@ -4,7 +4,10 @@ import React, { useState } from "react";
 
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -66,7 +69,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="logo-design-section/hero:1"
+          tag="h1"
           className="logo-hero-title"
           style={{
             textTransform: "uppercase",
@@ -79,10 +84,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Logo Design Service
-        </h1>
+          }}>{ct("logo-design-section/hero:2", "Logo Design Service")}</HeadingTag>
         <p
           style={{
             color: "#fff",
@@ -91,11 +93,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          Webnex Designs creates custom illustrations that add a unique visual
-          style to brands, websites, packaging, and digital content. Our
-          illustration work focuses on clear storytelling, creative expression,
-          and designs that match your brand identity.{" "}
+        >{ct(
+          "logo-design-section/hero:3",
+          "Webnex Designs creates custom illustrations that add a unique visual style to brands, websites, packaging, and digital content. Our illustration work focuses on clear storytelling, creative expression, and designs that match your brand identity."
+        )}{" "}
         </p>
 
         {/* Gradient Button */}
@@ -147,9 +148,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("logo-design-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -212,7 +211,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h2
+          <HeadingTag
+            ck="logo-design-section/hero:5"
+            tag="h2"
             style={{
               fontSize: "clamp(28px, 4.5vw, 64px)",
               fontWeight: 900,
@@ -222,20 +223,15 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Logo Design
-              <br />
-            </span>
-            Services
-          </h2>
+            >{ct("logo-design-section/hero:6", "Logo Design")}<br />
+            </span>{ct("logo-design-section/hero:7", "Services")}</HeadingTag>
           <p
             style={{
               color: "#fff",
@@ -246,12 +242,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs develops logo designs that represent the foundation
-            and personality of a brand. We focus on creating visual identities
-            that reflect your business values, style, and message through
-            thoughtful design choices.
-          </p>
+          >{ct(
+            "logo-design-section/hero:8",
+            "Webnex Designs develops logo designs that represent the foundation and personality of a brand. We focus on creating visual identities that reflect your business values, style, and message through thoughtful design choices."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -262,13 +256,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Our logo design approach includes understanding your brand
-            direction, exploring creative concepts, and developing a design that
-            feels consistent across different platforms. From digital use to
-            printed materials, each logo is created with attention to balance,
-            clarity, typography, and visual connection.
-          </p>
+          >{ct(
+            "logo-design-section/hero:9",
+            "Our logo design approach includes understanding your brand direction, exploring creative concepts, and developing a design that feels consistent across different platforms. From digital use to printed materials, each logo is created with attention to balance, clarity, typography, and visual connection."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -279,11 +270,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            We create logo designs for websites, social media, packaging,
-            business materials, and other brand applications while maintaining a
-            consistent visual language that supports your overall identity.
-          </p>
+          >{ct(
+            "logo-design-section/hero:10",
+            "We create logo designs for websites, social media, packaging, business materials, and other brand applications while maintaining a consistent visual language that supports your overall identity."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -315,8 +305,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsLogoDesignService/Mask.gif"
-              alt="Neon animation"
+              src={ct(
+                "logo-design-section/hero:11",
+                "/Website/WebnexDesignsLogoDesignService/Mask.gif"
+              )}
+              alt={ct("logo-design-section/hero:12", "Neon animation")}
               fill
               priority
               unoptimized
@@ -329,7 +322,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Logo Design Strategy Call"
+        packageName={ct("logo-design-section/hero:13", "Logo Design Strategy Call")}
       />
 
       {/* Mobile-only overrides (desktop/MacBook unchanged) */}

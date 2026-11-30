@@ -1,9 +1,10 @@
 "use client";
-
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 
-const testimonialData = [
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
+const testimonialData__d = [
   {
     id: 1,
     text: "Webnex Designs completely transformed our online presence. Their branding and design services gave our business a professional identity.",
@@ -37,6 +38,8 @@ const testimonialData = [
 ];
 
 export function StatsLogos() {
+  const ct = useCt();
+  const testimonialData = useContentList("logo-design-section/stats-logos:1", testimonialData__d);
   const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef(null);
   const [offset, setOffset] = useState(0);
@@ -81,7 +84,9 @@ export function StatsLogos() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <h2
+          <HeadingTag
+            ck="logo-design-section/stats-logos:2"
+            tag="h2"
             style={{
               fontFamily: "Boldonse, sans-serif",
               fontSize: "52px",
@@ -89,10 +94,7 @@ export function StatsLogos() {
               color: "#FFFFFF",
               marginBottom: "16px",
               letterSpacing: "-0.5px",
-            }}
-          >
-            What Our Clients Say
-          </h2>
+            }}>{ct("logo-design-section/stats-logos:3", "What Our Clients Say")}</HeadingTag>
           <p
             style={{
               fontFamily: "Inter, sans-serif",
@@ -100,9 +102,7 @@ export function StatsLogos() {
               color: "rgba(255, 255, 255, 0.65)",
               letterSpacing: "0.2px",
             }}
-          >
-            Trusted by businesses worldwide
-          </p>
+          >{ct("logo-design-section/stats-logos:4", "Trusted by businesses worldwide")}</p>
         </motion.div>
 
         {/* Testimonials Carousel */}
@@ -286,9 +286,10 @@ export function StatsLogos() {
               fontSize: "14px",
               color: "rgba(255, 255, 255, 0.5)",
             }}
-          >
-            Hover over testimonials to pause • Scroll to explore more
-          </p>
+          >{ct(
+            "logo-design-section/stats-logos:5",
+            "Hover over testimonials to pause • Scroll to explore more"
+          )}</p>
         </motion.div>
       </div>
     </section>

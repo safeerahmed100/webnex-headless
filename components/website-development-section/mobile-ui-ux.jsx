@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 // Mobile responsive CSS for Advantages section
 const advantagesMobileStyles = `
   /* ===========================================
@@ -89,6 +91,7 @@ const advantagesMobileStyles = `
 `;
 
 export function MobileUIUX() {
+  const ct = useCt();
   return (
     <section
       className="advantages-section bg-black text-white overflow-hidden"
@@ -100,26 +103,25 @@ export function MobileUIUX() {
         <div className="advantages-grid grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="advantages-text-wrapper lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="website-development-section/mobile-ui-ux:1"
+              tag="h2"
               className="advantages-heading uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               {" "}
-              <span className="text-[#fff]">Why </span>
-              <span className="text-[#2D7CFF]">Webnex Designs </span>{" "}
+              <span className="text-[#fff]">{ct("website-development-section/mobile-ui-ux:2", "Why ")}</span>
+              <span className="text-[#2D7CFF]">{ct("website-development-section/mobile-ui-ux:3", "Webnex Designs ")}</span>{" "}
               <span className="text-[#fff]">? </span>
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs approaches website development with a clear process
-              and a focus on design, structure, and functionality. Every website
-              is created to match the identity of the brand while keeping the
-              experience simple and consistent.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "website-development-section/mobile-ui-ux:4",
+              "Webnex Designs approaches website development with a clear process and a focus on design, structure, and functionality. Every website is created to match the identity of the brand while keeping the experience simple and consistent."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8 mb-8">
@@ -139,11 +141,7 @@ export function MobileUIUX() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Clear layouts
-                  </span>{" "}
-                  with easy navigation.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("website-development-section/mobile-ui-ux:5", "Clear layouts")}</span>{" "}{ct("website-development-section/mobile-ui-ux:6", "with easy navigation.")}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -162,11 +160,10 @@ export function MobileUIUX() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Responsive websites
-                  </span>{" "}
-                  for desktop, tablet, and mobile devices.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("website-development-section/mobile-ui-ux:7", "Responsive websites")}</span>{" "}{ct(
+                  "website-development-section/mobile-ui-ux:8",
+                  "for desktop, tablet, and mobile devices."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -185,11 +182,10 @@ export function MobileUIUX() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Custom website designs
-                  </span>{" "}
-                  for different business types.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("website-development-section/mobile-ui-ux:9", "Custom website designs")}</span>{" "}{ct(
+                  "website-development-section/mobile-ui-ux:10",
+                  "for different business types."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -208,11 +204,7 @@ export function MobileUIUX() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Organized page structure
-                  </span>{" "}
-                  with clean development.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("website-development-section/mobile-ui-ux:11", "Organized page structure")}</span>{" "}{ct("website-development-section/mobile-ui-ux:12", "with clean development.")}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -230,13 +222,14 @@ export function MobileUIUX() {
                     />
                   </svg>
                 </div>
-                <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  A{" "}
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    consistent design approach
-                  </span>{" "}
-                  from the first page to the last.
-                </p>
+                <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">{ct("website-development-section/mobile-ui-ux:13", "A")}{" "}
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct(
+                    "website-development-section/mobile-ui-ux:14",
+                    "consistent design approach"
+                  )}</span>{" "}{ct(
+                  "website-development-section/mobile-ui-ux:15",
+                  "from the first page to the last."
+                )}</p>
               </div>
             </div>
           </div>
@@ -245,8 +238,11 @@ export function MobileUIUX() {
           <div className="advantages-image-wrapper lg:col-span-6 flex justify-center lg:justify-end">
             <div className="advantages-image-container relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsWebsiteDevelopment/d33ecf63-2666-425f-9f98.png"
-                alt="Mobile App UI/UX Design"
+                src={ct(
+                  "website-development-section/mobile-ui-ux:16",
+                  "/Website/WebnexDesignsWebsiteDevelopment/d33ecf63-2666-425f-9f98.png"
+                )}
+                alt={ct("website-development-section/mobile-ui-ux:17", "Mobile App UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

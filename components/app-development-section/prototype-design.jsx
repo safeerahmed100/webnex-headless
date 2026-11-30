@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDevelopment/131cc731-58d.png"
-                alt="Why Webnex Designs?"
+                src={ct(
+                  "app-development-section/prototype-design:1",
+                  "/Website/WebnexDesignsAppDevelopment/131cc731-58d.png"
+                )}
+                alt={ct("app-development-section/prototype-design:2", "Why Webnex Designs?")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,32 +32,29 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1 main-content">
-            <h2
+            <HeadingTag
+              ck="app-development-section/prototype-design:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY{" "}
+              }}>{ct("app-development-section/prototype-design:4", "WHY")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
+              >{ct("app-development-section/prototype-design:5", "WEBNEX DESIGNS")}</span>
               ?
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Mobile app development services in the USA at Webnex Designs
-              follow a clear development process with attention to
-              functionality, performance, and long-term usability.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "app-development-section/prototype-design:6",
+              "Mobile app development services in the USA at Webnex Designs follow a clear development process with attention to functionality, performance, and long-term usability."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -71,11 +74,10 @@ export function PrototypeDesign() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Custom mobile applications
-                  </span>{" "}
-                  for different business requirements.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/prototype-design:7", "Custom mobile applications")}</span>{" "}{ct(
+                  "app-development-section/prototype-design:8",
+                  "for different business requirements."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -94,11 +96,10 @@ export function PrototypeDesign() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Development
-                  </span>{" "}
-                  for iOS, Android, and cross-platform applications.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/prototype-design:9", "Development")}</span>{" "}{ct(
+                  "app-development-section/prototype-design:10",
+                  "for iOS, Android, and cross-platform applications."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -117,11 +118,10 @@ export function PrototypeDesign() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Scalable architecture
-                  </span>{" "}
-                  for future updates and new features.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/prototype-design:11", "Scalable architecture")}</span>{" "}{ct(
+                  "app-development-section/prototype-design:12",
+                  "for future updates and new features."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -140,11 +140,10 @@ export function PrototypeDesign() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Clean code
-                  </span>{" "}
-                  and organized development standards.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/prototype-design:13", "Clean code")}</span>{" "}{ct(
+                  "app-development-section/prototype-design:14",
+                  "and organized development standards."
+                )}</p>
               </div>
 
               <div className="why-custom-list-item">
@@ -163,11 +162,10 @@ export function PrototypeDesign() {
                   </svg>
                 </div>
                 <p className="why-custom-list-item-text !text-base md:!text-2xl lg:!text-[26px] !leading-relaxed">
-                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                    Stable performance
-                  </span>{" "}
-                  across supported devices and operating systems.
-                </p>
+                  <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct("app-development-section/prototype-design:15", "Stable performance")}</span>{" "}{ct(
+                  "app-development-section/prototype-design:16",
+                  "across supported devices and operating systems."
+                )}</p>
               </div>
             </div>
           </div>

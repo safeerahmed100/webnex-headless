@@ -2,8 +2,10 @@
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 /* ─── Data ─────────────────────────────────────────────── */
-const services = [
+const services__d = [
   {
     number: "01",
     title: "Mobile Game Development",
@@ -162,7 +164,7 @@ function TiltCard({ item, index }) {
 
           <div className="dm-step-num">{item.number}</div>
 
-          <h3 className="dm-title">{item.title}</h3>
+          <HeadingTag ck="game-development-section/features:3" tag="h3" className="dm-title">{item.title}</HeadingTag>
 
           <motion.div
             className="dm-accent-line"
@@ -191,22 +193,26 @@ function TiltCard({ item, index }) {
 
 /* ─── Headline word-by-word reveal ──────────────────────── */
 function AnimatedHeadline({ inView }) {
-  const words = [
-    { text: "GAME", blue: false },
-    { text: "DEVELOPMENT", blue: true },
-    { text: "SOLUTIONS", blue: true },
-    { text: "WE", blue: false },
-    { text: "OFFER", blue: false },
+  const ct = useCt();
+  const words__d = [
+    { text: ct("game-development-section/features:5", "GAME"), blue: false },
+    { text: ct("game-development-section/features:6", "DEVELOPMENT"), blue: true },
+    { text: ct("game-development-section/features:7", "SOLUTIONS"), blue: true },
+    { text: ct("game-development-section/features:8", "WE"), blue: false },
+    { text: ct("game-development-section/features:9", "OFFER"), blue: false },
   ];
 
+  const words = useContentList("game-development-section/features:2", words__d);
+
   return (
-    <h2
+    <HeadingTag
+      ck="game-development-section/features:4"
+      tag="h2"
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily: "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(32px, 5vw, 64px)",
-      }}
-    >
+      }}>
       {words.map((w, i) => (
         <motion.span
           key={i}
@@ -222,7 +228,7 @@ function AnimatedHeadline({ inView }) {
           {w.text}
         </motion.span>
       ))}
-    </h2>
+    </HeadingTag>
   );
 }
 
@@ -236,6 +242,7 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
 }));
 
 export function Features() {
+  const services = useContentList("game-development-section/features:1", services__d);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 

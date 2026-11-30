@@ -1,11 +1,13 @@
 "use client";
-
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { formEndpoint } from "@/lib/forms";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Newsletter() {
+  const ct = useCt();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const [message, setMessage] = useState("");
@@ -261,8 +263,8 @@ export function Newsletter() {
               style={{ animation: "nl-float 5s ease-in-out infinite" }}
             >
               <Image
-                src="/Images/123131313.png"
-                alt="Webnex Designs Newsletter"
+                src={ct("sections/newsletter:1", "/Images/123131313.png")}
+                alt={ct("sections/newsletter:2", "Webnex Designs Newsletter")}
                 width={850}
                 height={850}
                 className="w-full h-auto object-contain"
@@ -299,13 +301,13 @@ export function Newsletter() {
                   letterSpacing: "1.5px",
                   textTransform: "uppercase",
                 }}
-              >
-                Newsletter
-              </span>
+              >{ct("sections/newsletter:3", "Newsletter")}</span>
             </div>
 
             {/* Heading */}
-            <h2
+            <HeadingTag
+              ck="sections/newsletter:4"
+              tag="h2"
               className="uppercase mb-3"
               style={{
                 fontFamily: "Boldonse, system-ui, sans-serif",
@@ -314,10 +316,8 @@ export function Newsletter() {
                 color: "#FFFFFF",
                 lineHeight: 1.1,
                 letterSpacing: "-0.5px",
-              }}
-            >
-              STAY IN THE <span style={{ color: "#3A82F7" }}>LOOP</span>
-            </h2>
+              }}>{ct("sections/newsletter:5", "STAY IN THE ")}<span style={{ color: "#3A82F7" }}>{ct("sections/newsletter:6", "LOOP")}</span>
+            </HeadingTag>
 
             {/* Subtitle */}
             <p
@@ -329,11 +329,10 @@ export function Newsletter() {
                 lineHeight: 1.7,
                 maxWidth: "520px",
               }}
-            >
-              Join our community for exclusive design insights, industry trends,
-              and project updates. Premium content delivered straight to your
-              inbox.
-            </p>
+            >{ct(
+              "sections/newsletter:7",
+              "Join our community for exclusive design insights, industry trends, and project updates. Premium content delivered straight to your inbox."
+            )}</p>
 
             {/* Form */}
             <form onSubmit={handleSubmit}>
@@ -362,7 +361,7 @@ export function Newsletter() {
                     setEmail(e.target.value);
                     if (status === "error") setStatus("idle");
                   }}
-                  placeholder="Enter your email address"
+                  placeholder={ct("sections/newsletter:8", "Enter your email address")}
                   disabled={status === "loading" || status === "success"}
                   className="nl-input flex-1 py-3"
                 />
@@ -423,10 +422,10 @@ export function Newsletter() {
                     }}
                   >
                     {status === "loading"
-                      ? "Sending..."
+                      ? ct("sections/newsletter:9", "Sending...")
                       : status === "success"
-                        ? "Subscribed!"
-                        : "Subscribe"}
+                        ? ct("sections/newsletter:10", "Subscribed!")
+                        : ct("sections/newsletter:11", "Subscribe")}
                   </span>
                   <div
                     className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
@@ -546,9 +545,9 @@ export function Newsletter() {
             {/* Trust row */}
             <div className="nl-trust-row flex items-center gap-[8] mt-[6px] flex-wrap justify-center">
               {[
-                { icon: "🔒", label: "Privacy Respected" },
-                { icon: "📧", label: "Unsubscribe Anytime" },
-                { icon: "✨", label: "Exclusive Insights" },
+                { icon: "🔒", label: ct("sections/newsletter:12", "Privacy Respected") },
+                { icon: "📧", label: ct("sections/newsletter:13", "Unsubscribe Anytime") },
+                { icon: "✨", label: ct("sections/newsletter:14", "Exclusive Insights") },
               ].map((item, i) => (
                 <span
                   key={i}

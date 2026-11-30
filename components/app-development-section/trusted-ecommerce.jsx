@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function TrustedEcommerce() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function TrustedEcommerce() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/seo-services-by.png"
-                alt="Prototype Design"
+                src={ct(
+                  "app-development-section/trusted-ecommerce:1",
+                  "/Website/WebnexDesignsSEOServices/seo-services-by.png"
+                )}
+                alt={ct("app-development-section/trusted-ecommerce:2", "Prototype Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -25,23 +31,22 @@ export function TrustedEcommerce() {
           </div>
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="app-development-section/trusted-ecommerce:3"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Best <span className="text-[#2D7CFF]">SEO </span> Services for{" "}
-              <span className="text-[#2D7CFF]">Small Business </span>
-            </h2>
+              }}>{ct("app-development-section/trusted-ecommerce:4", "Best ")}<span className="text-[#2D7CFF]">{ct("app-development-section/trusted-ecommerce:5", "SEO ")}</span>{ct("app-development-section/trusted-ecommerce:6", " Services for")}{" "}
+              <span className="text-[#2D7CFF]">{ct("app-development-section/trusted-ecommerce:7", "Small Business ")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">
-              Big opportunities should be given to small businesses. This is why
-              we provide the best SEO services for small business aimed at
-              helping bring long-term growth at a reasonable cost.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "app-development-section/trusted-ecommerce:8",
+              "Big opportunities should be given to small businesses. This is why we provide the best SEO services for small business aimed at helping bring long-term growth at a reasonable cost."
+            )}</p>
 
             {/* BENEFITS INCLUDE Label */}
             <p
@@ -50,9 +55,7 @@ export function TrustedEcommerce() {
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              We focus on:
-            </p>
+            >{ct("app-development-section/trusted-ecommerce:9", "We focus on:")}</p>
 
             {/* Feature List */}
             <div className="space-y-3 mb-8">
@@ -75,9 +78,10 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Driving qualified traffic
-                </span>
+                >{ct(
+                  "app-development-section/trusted-ecommerce:10",
+                  "Driving qualified traffic"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -98,9 +102,7 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Giving consistent leads
-                </span>
+                >{ct("app-development-section/trusted-ecommerce:11", "Giving consistent leads")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -121,9 +123,10 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Growth-scalable solutions
-                </span>
+                >{ct(
+                  "app-development-section/trusted-ecommerce:12",
+                  "Growth-scalable solutions"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -144,9 +147,10 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Cost-effective search engine optimization
-                </span>
+                >{ct(
+                  "app-development-section/trusted-ecommerce:13",
+                  "Cost-effective search engine optimization"
+                )}</span>
               </div>
             </div>
             <p
@@ -155,10 +159,10 @@ export function TrustedEcommerce() {
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Through us, small businesses will be in a position to compete with
-              the bigger businesses online.
-            </p>
+            >{ct(
+              "app-development-section/trusted-ecommerce:14",
+              "Through us, small businesses will be in a position to compete with the bigger businesses online."
+            )}</p>
           </div>
         </div>
       </div>

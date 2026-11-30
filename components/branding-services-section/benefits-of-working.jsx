@@ -1,34 +1,69 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Experienced Creative Team",
+      title: ct(
+        "branding-services-section/benefits-of-working:8",
+        "Experienced Creative Team"
+      ),
       description:
-        "Designers experienced in logo design, visual identity, brand systems, and communication materials.",
+        ct(
+          "branding-services-section/benefits-of-working:9",
+          "Designers experienced in logo design, visual identity, brand systems, and communication materials."
+        ),
     },
     {
-      title: "Flexible Branding Solutions",
+      title: ct(
+        "branding-services-section/benefits-of-working:10",
+        "Flexible Branding Solutions"
+      ),
       description:
-        "Branding projects developed for businesses at different stages of growth.",
+        ct(
+          "branding-services-section/benefits-of-working:11",
+          "Branding projects developed for businesses at different stages of growth."
+        ),
     },
     {
-      title: "Custom Brand Identity",
+      title: ct(
+        "branding-services-section/benefits-of-working:12",
+        "Custom Brand Identity"
+      ),
       description:
-        "Every brand identity is created around the goals, values, and personality of the business.",
+        ct(
+          "branding-services-section/benefits-of-working:13",
+          "Every brand identity is created around the goals, values, and personality of the business."
+        ),
     },
     {
-      title: "Consistent Design Approach",
+      title: ct(
+        "branding-services-section/benefits-of-working:14",
+        "Consistent Design Approach"
+      ),
       description:
-        "Visual elements are developed to work together across digital and printed materials.",
+        ct(
+          "branding-services-section/benefits-of-working:15",
+          "Visual elements are developed to work together across digital and printed materials."
+        ),
     },
     {
-      title: "Ongoing Brand Support",
+      title: ct(
+        "branding-services-section/benefits-of-working:16",
+        "Ongoing Brand Support"
+      ),
       description:
-        "Support continues with future brand assets, updates, and additional creative materials when required.",
+        ct(
+          "branding-services-section/benefits-of-working:17",
+          "Support continues with future brand assets, updates, and additional creative materials when required."
+        ),
     },
   ];
+
+  const points = useContentList("branding-services-section/benefits-of-working:1", points__d);
 
   return (
     <section
@@ -40,31 +75,28 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="branding-services-section/benefits-of-working:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY BUSINESSES CHOOSE{" "}
+              }}>{ct("branding-services-section/benefits-of-working:3", "WHY BUSINESSES CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
-            </h2>
+              >{ct("branding-services-section/benefits-of-working:4", "WEBNEX DESIGNS")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Businesses work with Webnex Designs because we focus on creating
-              brand identities that remain clear, organized, and consistent
-              across every platform.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "branding-services-section/benefits-of-working:5",
+              "Businesses work with Webnex Designs because we focus on creating brand identities that remain clear, organized, and consistent across every platform."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -100,8 +132,14 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Branding services/company-branding-in-lagos-abuja-nigeria-africa.png"
-                alt="Why Businesses Choose Webnex Designs"
+                src={ct(
+                  "branding-services-section/benefits-of-working:6",
+                  "/Website/Branding services/company-branding-in-lagos-abuja-nigeria-africa.png"
+                )}
+                alt={ct(
+                  "branding-services-section/benefits-of-working:7",
+                  "Why Businesses Choose Webnex Designs"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

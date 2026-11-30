@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-const testimonialData = [
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+const testimonialData__d = [
   {
     id: 1,
     text: "Webnex Designs built a custom RAG chatbot trained on 10,000+ internal PDF manuals. Our support team's ticket resolution time dropped by 60%.",
@@ -16,6 +17,8 @@ const testimonialData = [
 ];
 
 export function Testimonials() {
+  const ct = useCt();
+  const testimonialData = useContentList("ai-development-section/testimonials:1", testimonialData__d);
   const [isHovered, setIsHovered] = useState(false);
   const containerRef = useRef(null);
   const [offset, setOffset] = useState(0);
@@ -89,10 +92,10 @@ export function Testimonials() {
               letterSpacing: "-0.5px",
               lineHeight: 1.3,
             }}
-          >
-            What Our Clients Say
-          </p>
-          <h2
+          >{ct("ai-development-section/testimonials:2", "What Our Clients Say")}</p>
+          <HeadingTag
+            ck="ai-development-section/testimonials:3"
+            tag="h2"
             style={{
               fontFamily: "Boldonse, sans-serif",
               fontSize: "clamp(26px, 4vw, 52px)",
@@ -101,10 +104,10 @@ export function Testimonials() {
               margin: 0,
               letterSpacing: "-0.5px",
               lineHeight: 1.2,
-            }}
-          >
-            Trusted by Businesses Across the USA
-          </h2>
+            }}>{ct(
+            "ai-development-section/testimonials:4",
+            "Trusted by Businesses Across the USA"
+          )}</HeadingTag>
         </div>
       </div>
 
@@ -280,9 +283,10 @@ export function Testimonials() {
             fontSize: "13px",
             color: "rgba(255,255,255,0.4)",
           }}
-        >
-          Hover to pause &middot; Auto-scrolling carousel
-        </p>
+        >{ct(
+          "ai-development-section/testimonials:5",
+          "Hover to pause · Auto-scrolling carousel"
+        )}</p>
       </div>
     </section>
   );

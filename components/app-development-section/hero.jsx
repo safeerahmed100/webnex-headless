@@ -5,7 +5,10 @@ import React from "react";
 import { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -66,7 +69,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="app-development-section/hero:1"
+          tag="h1"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -78,10 +83,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          App Development Services
-        </h1>
+          }}>{ct("app-development-section/hero:2", "App Development Services")}</HeadingTag>
         {/* Upper section description */}
         <p
           style={{
@@ -93,11 +95,10 @@ export function Hero() {
             paddingInline: "1rem",
             textAlign: "center",
           }}
-        >
-          Mobile app development services in the USA for iOS, Android, and
-          custom applications with reliable functionality, responsive
-          performance, and features designed for different business
-          requirements.{" "}
+        >{ct(
+          "app-development-section/hero:3",
+          "Mobile app development services in the USA for iOS, Android, and custom applications with reliable functionality, responsive performance, and features designed for different business requirements."
+        )}{" "}
         </p>
 
         {/* Gradient Button */}
@@ -149,9 +150,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("app-development-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -213,7 +212,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h2
+          <HeadingTag
+            ck="app-development-section/hero:5"
+            tag="h2"
             style={{
               fontSize: "20px",
               fontWeight: 800,
@@ -223,10 +224,8 @@ export function Hero() {
               margin: "0 0 0.5rem 0",
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
-            Mobile App Development <span style={{ color: blue }}>Services</span>
-          </h2>
+            }}>{ct("app-development-section/hero:6", "Mobile App Development ")}<span style={{ color: blue }}>{ct("app-development-section/hero:7", "Services")}</span>
+          </HeadingTag>
           {/* <h3
             style={{
               fontSize: "50px",
@@ -251,18 +250,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs provides mobile app development services in the USA
-            for businesses, startups, and custom digital products. Mobile app
-            development is focused on creating applications with reliable
-            functionality, organized architecture, and features that match the
-            purpose of each project. Every application is developed with
-            attention to performance, usability, scalability, and compatibility
-            across iOS, Android, and cross-platform environments. The process
-            combines clean development practices with a structured approach to
-            deliver applications that are stable, easy to maintain, and built
-            for long-term use.
-          </p>
+          >{ct(
+            "app-development-section/hero:8",
+            "Webnex Designs provides mobile app development services in the USA for businesses, startups, and custom digital products. Mobile app development is focused on creating applications with reliable functionality, organized architecture, and features that match the purpose of each project. Every application is developed with attention to performance, usability, scalability, and compatibility across iOS, Android, and cross-platform environments. The process combines clean development practices with a structured approach to deliver applications that are stable, easy to maintain, and built for long-term use."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -292,8 +283,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsAppDevelopment/mobile-app.png"
-              alt="Neon animation"
+              src={ct(
+                "app-development-section/hero:9",
+                "/Website/WebnexDesignsAppDevelopment/mobile-app.png"
+              )}
+              alt={ct("app-development-section/hero:10", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
@@ -304,7 +298,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="App Development Strategy Call"
+        packageName={ct("app-development-section/hero:11", "App Development Strategy Call")}
       />
       <style jsx>{`
         /* ===========================================

@@ -1,9 +1,10 @@
 "use client";
-
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
-import { websitePortfolioData } from "@/lib/websitePortfolioData";
+import { websitePortfolioData as websitePortfolioData__d } from "@/lib/websitePortfolioData";
+
+import { HeadingTag, useCt, useContentList } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -20,6 +21,8 @@ const staggerContainer = {
 };
 
 export function WebsiteShowcase() {
+  const websitePortfolioData = useContentList("lib/websitePortfolioData:1", websitePortfolioData__d);
+  const ct = useCt();
   const [selectedImage, setSelectedImage] = useState(null);
   return (
     <>
@@ -66,7 +69,9 @@ export function WebsiteShowcase() {
             transition={{ duration: 0.6 }}
             className="text-center mb-20 md:mb-28"
           >
-            <h2
+            <HeadingTag
+              ck="portfolio-section/website-showcase:1"
+              tag="h2"
               className="uppercase font-bold mb-6"
               style={{
                 fontFamily: "Boldonse, sans-serif",
@@ -74,11 +79,9 @@ export function WebsiteShowcase() {
                 color: "#FFFFFF",
                 lineHeight: "1.2",
                 letterSpacing: "-1px",
-              }}
-            >
-              Featured{" "}
-              <span style={{ color: "#3A82F7" }}>Website Projects</span>
-            </h2>
+              }}>{ct("portfolio-section/website-showcase:2", "Featured")}{" "}
+              <span style={{ color: "#3A82F7" }}>{ct("portfolio-section/website-showcase:3", "Website Projects")}</span>
+            </HeadingTag>
             <p
               style={{
                 fontSize: "17px",
@@ -88,10 +91,10 @@ export function WebsiteShowcase() {
                 lineHeight: "1.7",
                 fontWeight: 400,
               }}
-            >
-              Explore our latest web design projects with stunning visuals and
-              exceptional user experiences
-            </p>
+            >{ct(
+              "portfolio-section/website-showcase:4",
+              "Explore our latest web design projects with stunning visuals and exceptional user experiences"
+            )}</p>
           </motion.div>
 
           <motion.div
@@ -189,7 +192,7 @@ export function WebsiteShowcase() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <span>Visit Website</span>
+                    <span>{ct("portfolio-section/website-showcase:5", "Visit Website")}</span>
                     <svg
                       width="16"
                       height="16"
@@ -298,16 +301,17 @@ export function WebsiteShowcase() {
 
               {/* Website Info */}
               <div className="p-8 md:p-10">
-                <h3
+                <HeadingTag
+                  ck="portfolio-section/website-showcase:6"
+                  tag="h3"
                   className="text-3xl md:text-4xl font-bold mb-3"
                   style={{
                     fontFamily: "Boldonse, sans-serif",
                     color: "#FFFFFF",
                     letterSpacing: "-0.8px",
-                  }}
-                >
+                  }}>
                   {selectedImage.name}
-                </h3>
+                </HeadingTag>
                 <p
                   className="text-base md:text-lg mb-8"
                   style={{
@@ -337,7 +341,7 @@ export function WebsiteShowcase() {
                   }}
                   whileTap={{ scale: 0.96 }}
                 >
-                  <span>Visit Website</span>
+                  <span>{ct("portfolio-section/website-showcase:7", "Visit Website")}</span>
                   <svg
                     className="w-5 h-5"
                     fill="none"

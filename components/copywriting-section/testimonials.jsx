@@ -1,11 +1,13 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Testimonials() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -56,8 +58,8 @@ export function Testimonials() {
           style={{ opacity: 0.3, zIndex: -1 }}
         >
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct("copywriting-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+            alt={ct("copywriting-section/testimonials:2", "Animated background")}
             className="w-full h-full"
             style={{
               width: "100%",
@@ -83,7 +85,10 @@ export function Testimonials() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="copywriting-section/testimonials:3"
+              tag="h2"
+              animated
               className="text-white mb-6 mx-auto"
               style={{
                 fontFamily: "Boldonse, Arial, sans-serif",
@@ -99,10 +104,10 @@ export function Testimonials() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Clear Content That Represents Your Brand
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct(
+              "copywriting-section/testimonials:4",
+              "Clear Content That Represents Your Brand"
+            )}</HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -115,13 +120,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Webnex Designs creates copywriting solutions in the USA that help
-              businesses present their message clearly across websites, blogs,
-              and digital platforms. We focus on creating well-structured
-              content that reflects your brand, explains your services, and
-              communicates with your audience in a simple and effective way.
-            </motion.p>
+            >{ct(
+              "copywriting-section/testimonials:5",
+              "Webnex Designs creates copywriting solutions in the USA that help businesses present their message clearly across websites, blogs, and digital platforms. We focus on creating well-structured content that reflects your brand, explains your services, and communicates with your audience in a simple and effective way."
+            )}</motion.p>
             <motion.p
               className="text-white text-base md:text-lg lg:text-xl leading-relaxed mb-8 max-w-lg mx-auto text-center"
               style={{
@@ -132,9 +134,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Connect with Webnex Designs to discuss your content needs.
-            </motion.p>
+            >{ct(
+              "copywriting-section/testimonials:6",
+              "Connect with Webnex Designs to discuss your content needs."
+            )}</motion.p>
             {/* CTA Button */}
             <motion.div
               className="flex justify-center items-center w-full"
@@ -204,9 +207,7 @@ export function Testimonials() {
                     color: "#000000",
                     transition: "color 0.7s ease",
                   }}
-                >
-                  Book A Call
-                </span>
+                >{ct("copywriting-section/testimonials:7", "Book A Call")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                   style={{
@@ -260,7 +261,7 @@ export function Testimonials() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Copywriting Strategy Call"
+        packageName={ct("copywriting-section/testimonials:8", "Copywriting Strategy Call")}
       />
     </div>
   );

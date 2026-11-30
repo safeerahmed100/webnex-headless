@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/reference-zonky-app-mockup.png"
-                alt="Prototype Design"
+                src={ct(
+                  "app-design-section/prototype-design:1",
+                  "/Website/WebnexDesignsAppDesignServices/reference-zonky-app-mockup.png"
+                )}
+                alt={ct("app-design-section/prototype-design:2", "Prototype Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -25,33 +31,31 @@ export function PrototypeDesign() {
           </div>
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1 main-content">
-            <h2
+            <HeadingTag
+              ck="app-design-section/prototype-design:3"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">PROTOTYPE</span> DESIGN SERVICES
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("app-design-section/prototype-design:4", "PROTOTYPE")}</span>{ct("app-design-section/prototype-design:5", " DESIGN SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              Our prototype design services allow you to test your app before
-              full development. Prototypes save time and costs by identifying
-              improvements early.
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "app-design-section/prototype-design:6",
+              "Our prototype design services allow you to test your app before full development. Prototypes save time and costs by identifying improvements early."
+            )}</p>
 
             {/* BENEFITS INCLUDE Label */}
-            <h3
+            <HeadingTag
+              ck="app-design-section/prototype-design:7"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              BENEFITS INCLUDE:
-            </h3>
+              }}>{ct("app-design-section/prototype-design:8", "BENEFITS INCLUDE:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-3 mb-8">
@@ -74,9 +78,10 @@ export function PrototypeDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Customer and stakeholder feedback
-                </span>
+                >{ct(
+                  "app-design-section/prototype-design:9",
+                  "Customer and stakeholder feedback"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -97,9 +102,7 @@ export function PrototypeDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Workflow visualization
-                </span>
+                >{ct("app-design-section/prototype-design:10", "Workflow visualization")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -120,9 +123,7 @@ export function PrototypeDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Improved development planning
-                </span>
+                >{ct("app-design-section/prototype-design:11", "Improved development planning")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -143,9 +144,7 @@ export function PrototypeDesign() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Cost and time efficiency
-                </span>
+                >{ct("app-design-section/prototype-design:12", "Cost and time efficiency")}</span>
               </div>
             </div>
           </div>

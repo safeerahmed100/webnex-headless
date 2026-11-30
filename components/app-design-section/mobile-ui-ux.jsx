@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,33 +15,31 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="app-design-section/mobile-ui-ux:1"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">MOBILE APP UI/UX</span> DESIGN
-              SERVICES
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("app-design-section/mobile-ui-ux:2", "MOBILE APP UI/UX")}</span>{ct("app-design-section/mobile-ui-ux:3", " DESIGN SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              All good apps rely on strong UI/UX. Our mobile app UI/UX design
-              services keep users engaged throughout the process.
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "app-design-section/mobile-ui-ux:4",
+              "All good apps rely on strong UI/UX. Our mobile app UI/UX design services keep users engaged throughout the process."
+            )}</p>
 
             {/* WE USE Label */}
-            <h3
+            <HeadingTag
+              ck="app-design-section/mobile-ui-ux:5"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WE USE:
-            </h3>
+              }}>{ct("app-design-section/mobile-ui-ux:6", "WE USE:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-3 mb-8">
@@ -61,9 +62,7 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Early wireframes and prototypes
-                </span>
+                >{ct("app-design-section/mobile-ui-ux:7", "Early wireframes and prototypes")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -84,9 +83,7 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Frictionless user journey maps
-                </span>
+                >{ct("app-design-section/mobile-ui-ux:8", "Frictionless user journey maps")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -107,9 +104,7 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Engaging features
-                </span>
+                >{ct("app-design-section/mobile-ui-ux:9", "Engaging features")}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -130,9 +125,7 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Multi-device design systems
-                </span>
+                >{ct("app-design-section/mobile-ui-ux:10", "Multi-device design systems")}</span>
               </div>
             </div>
           </div>
@@ -141,8 +134,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/Ideation.png"
-                alt="Mobile App UI/UX Design"
+                src={ct(
+                  "app-design-section/mobile-ui-ux:11",
+                  "/Website/WebnexDesignsAppDesignServices/Ideation.png"
+                )}
+                alt={ct("app-design-section/mobile-ui-ux:12", "Mobile App UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

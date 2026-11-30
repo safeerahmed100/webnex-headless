@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 const heroMobileStyles = `
   @media (max-width: 768px) {
     .hero-lower-content { grid-template-columns: 1fr !important; gap: 32px !important; padding: 2rem 1rem 3rem !important; }
@@ -19,6 +21,7 @@ const heroMobileStyles = `
 `;
 
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const blue = "#2D7CFF";
 
@@ -67,7 +70,9 @@ export function Hero() {
             />
           </div>
 
-          <h1
+          <HeadingTag
+            ck="video-editing-section/hero:1"
+            tag="h1"
             style={{
               textTransform: "uppercase",
               fontWeight: 900,
@@ -81,10 +86,7 @@ export function Hero() {
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
-            }}
-          >
-            Video Editing Services
-          </h1>
+            }}>{ct("video-editing-section/hero:2", "Video Editing Services")}</HeadingTag>
 
           <p
             style={{
@@ -100,11 +102,10 @@ export function Hero() {
               position: "relative",
               zIndex: 2,
             }}
-          >
-            Video editing services in the USA focused on creating clear,
-            engaging, and professionally edited videos that match the purpose,
-            style, and goals of each project.
-          </p>
+          >{ct(
+            "video-editing-section/hero:3",
+            "Video editing services in the USA focused on creating clear, engaging, and professionally edited videos that match the purpose, style, and goals of each project."
+          )}</p>
 
           <div style={{ marginTop: "1.2rem", position: "relative", zIndex: 2 }}>
             <button
@@ -134,9 +135,7 @@ export function Hero() {
                   lineHeight: "22px",
                   color: "#000000",
                 }}
-              >
-                Get Started
-              </span>
+              >{ct("video-editing-section/hero:4", "Get Started")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                 style={{
@@ -184,7 +183,9 @@ export function Hero() {
           }}
         >
           <div className="hero-text-block">
-            <h2
+            <HeadingTag
+              ck="video-editing-section/hero:5"
+              tag="h2"
               style={{
                 fontSize: "44px",
                 fontWeight: 900,
@@ -192,11 +193,8 @@ export function Hero() {
                 lineHeight: 1.4,
                 margin: 0,
                 fontFamily: "Boldonse, system-ui, sans-serif",
-              }}
-            >
-              <span style={{ color: blue }}>Video Editing Services </span>in the
-              USA
-            </h2>
+              }}>
+              <span style={{ color: blue }}>{ct("video-editing-section/hero:6", "Video Editing Services ")}</span>{ct("video-editing-section/hero:7", "in the USA")}</HeadingTag>
             <p
               style={{
                 color: "#fff",
@@ -205,13 +203,10 @@ export function Hero() {
                 marginTop: "1.5rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Webnex Designs provides video editing services in the USA with a
-              focus on visual quality, clear storytelling, and organized editing
-              workflows. Every project is edited to align with the content,
-              audience, and creative direction while maintaining consistency
-              from beginning to end.
-            </p>
+            >{ct(
+              "video-editing-section/hero:8",
+              "Webnex Designs provides video editing services in the USA with a focus on visual quality, clear storytelling, and organized editing workflows. Every project is edited to align with the content, audience, and creative direction while maintaining consistency from beginning to end."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -220,13 +215,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Video editing at Webnex Designs brings together footage editing,
-              transitions, sound, color correction, motion elements, and final
-              production in one place. From promotional videos and social media
-              content to corporate videos and branded visuals, every project is
-              completed with attention to detail and smooth presentation.
-            </p>
+            >{ct(
+              "video-editing-section/hero:9",
+              "Video editing at Webnex Designs brings together footage editing, transitions, sound, color correction, motion elements, and final production in one place. From promotional videos and social media content to corporate videos and branded visuals, every project is completed with attention to detail and smooth presentation."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -235,11 +227,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Each project follows a clear editing process with careful
-              planning, organized production, and detailed attention at every
-              stage, from raw footage to the final video.
-            </p>
+            >{ct(
+              "video-editing-section/hero:10",
+              "Each project follows a clear editing process with careful planning, organized production, and detailed attention at every stage, from raw footage to the final video."
+            )}</p>
           </div>
 
           <div
@@ -258,8 +249,11 @@ export function Hero() {
               }}
             >
               <Image
-                src="/Website/VIdeo Editing/marketing-video-maker.webp"
-                alt="Video Editing Services"
+                src={ct(
+                  "video-editing-section/hero:11",
+                  "/Website/VIdeo Editing/marketing-video-maker.webp"
+                )}
+                alt={ct("video-editing-section/hero:12", "Video Editing Services")}
                 fill
                 priority
                 style={{ objectFit: "contain" }}
@@ -271,7 +265,7 @@ export function Hero() {
         <InquiryModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          packageName="Video Editing Strategy Call"
+          packageName={ct("video-editing-section/hero:13", "Video Editing Strategy Call")}
         />
       </main>
     </>

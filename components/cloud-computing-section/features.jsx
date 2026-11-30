@@ -2,8 +2,10 @@
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 /* ─── Data ─────────────────────────────────────────────── */
-const services = [
+const services__d = [
   {
     number: "01",
     title: "AWS Cloud Services",
@@ -172,7 +174,7 @@ function TiltCard({ item, index }) {
           <div className="dm-step-num">{item.number}</div>
 
           {/* Title */}
-          <h3 className="dm-title">{item.title}</h3>
+          <HeadingTag ck="cloud-computing-section/features:3" tag="h3" className="dm-title">{item.title}</HeadingTag>
 
           {/* Animated accent line */}
           <motion.div
@@ -204,22 +206,26 @@ function TiltCard({ item, index }) {
 
 /* ─── Headline word-by-word reveal ──────────────────────── */
 function AnimatedHeadline({ inView }) {
-  const words = [
-    { text: "CLOUD", blue: false },
-    { text: "COMPUTING", blue: true },
-    { text: "SOLUTIONS", blue: true },
-    { text: "WE", blue: false },
-    { text: "OFFER", blue: false },
+  const ct = useCt();
+  const words__d = [
+    { text: ct("cloud-computing-section/features:6", "CLOUD"), blue: false },
+    { text: ct("cloud-computing-section/features:7", "COMPUTING"), blue: true },
+    { text: ct("cloud-computing-section/features:8", "SOLUTIONS"), blue: true },
+    { text: ct("cloud-computing-section/features:9", "WE"), blue: false },
+    { text: ct("cloud-computing-section/features:10", "OFFER"), blue: false },
   ];
 
+  const words = useContentList("cloud-computing-section/features:2", words__d);
+
   return (
-    <h2
+    <HeadingTag
+      ck="cloud-computing-section/features:4"
+      tag="h2"
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily: "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(32px, 5vw, 64px)",
-      }}
-    >
+      }}>
       {words.map((w, i) => (
         <motion.span
           key={i}
@@ -235,7 +241,7 @@ function AnimatedHeadline({ inView }) {
           {w.text}
         </motion.span>
       ))}
-    </h2>
+    </HeadingTag>
   );
 }
 
@@ -251,6 +257,8 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
 
 /* ─── Main Section ───────────────────────────────────────── */
 export function Features() {
+  const ct = useCt();
+  const services = useContentList("cloud-computing-section/features:1", services__d);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -308,9 +316,10 @@ export function Features() {
             initial={{ opacity: 0, y: 22 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Comprehensive cloud computing solutions in the USA including AWS, Google Cloud, cloud migration, infrastructure management, and cloud security.
-          </motion.p>
+          >{ct(
+            "cloud-computing-section/features:5",
+            "Comprehensive cloud computing solutions in the USA including AWS, Google Cloud, cloud migration, infrastructure management, and cloud security."
+          )}</motion.p>
 
           {/* Decorative horizontal rule */}
           <motion.div

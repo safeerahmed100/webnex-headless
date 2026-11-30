@@ -1,14 +1,19 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "AI solutions planned around project requirements.",
     "Organized development from planning through deployment.",
     "Intelligent systems designed for practical business use.",
     "Reliable implementation supported by structured testing.",
     "Ongoing support after deployment.",
   ];
+
+  const points = useContentList("ai-development-section/mobile-ui-ux:1", points__d);
 
   return (
     <section
@@ -20,33 +25,29 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="ai-development-section/mobile-ui-ux:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY{" "}
+              }}>{ct("ai-development-section/mobile-ui-ux:3", "WHY")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
+              >{ct("ai-development-section/mobile-ui-ux:4", "WEBNEX DESIGNS")}</span>
               ?
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs approaches AI development with structured planning,
-              technical knowledge, and organized implementation. Every solution
-              is developed with attention to functionality, performance, and
-              long-term reliability.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "ai-development-section/mobile-ui-ux:5",
+              "Webnex Designs approaches AI development with structured planning, technical knowledge, and organized implementation. Every solution is developed with attention to functionality, performance, and long-term reliability."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -78,8 +79,8 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Images/astraunat.png"
-                alt="Why Webnex Designs?"
+                src={ct("ai-development-section/mobile-ui-ux:6", "/Images/astraunat.png")}
+                alt={ct("ai-development-section/mobile-ui-ux:7", "Why Webnex Designs?")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

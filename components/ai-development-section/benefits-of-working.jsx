@@ -1,34 +1,66 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Experienced Development Team",
+      title: ct(
+        "ai-development-section/benefits-of-working:8",
+        "Experienced Development Team"
+      ),
       description:
-        "Developers experienced in AI technologies, machine learning, automation, and intelligent applications.",
+        ct(
+          "ai-development-section/benefits-of-working:9",
+          "Developers experienced in AI technologies, machine learning, automation, and intelligent applications."
+        ),
     },
     {
-      title: "Flexible Development Solutions",
+      title: ct(
+        "ai-development-section/benefits-of-working:10",
+        "Flexible Development Solutions"
+      ),
       description:
-        "AI projects planned around different industries, project sizes, and business requirements.",
+        ct(
+          "ai-development-section/benefits-of-working:11",
+          "AI projects planned around different industries, project sizes, and business requirements."
+        ),
     },
     {
-      title: "Custom AI Systems",
+      title: ct("ai-development-section/benefits-of-working:12", "Custom AI Systems"),
       description:
-        "Every solution is developed based on the project's functionality and objectives.",
+        ct(
+          "ai-development-section/benefits-of-working:13",
+          "Every solution is developed based on the project's functionality and objectives."
+        ),
     },
     {
-      title: "Performance-Focused Development",
+      title: ct(
+        "ai-development-section/benefits-of-working:14",
+        "Performance-Focused Development"
+      ),
       description:
-        "Applications developed with attention to stability, accuracy, and long-term usability.",
+        ct(
+          "ai-development-section/benefits-of-working:15",
+          "Applications developed with attention to stability, accuracy, and long-term usability."
+        ),
     },
     {
-      title: "Ongoing Technical Support",
+      title: ct(
+        "ai-development-section/benefits-of-working:16",
+        "Ongoing Technical Support"
+      ),
       description:
-        "Support continues through monitoring, updates, maintenance, and future development.",
+        ct(
+          "ai-development-section/benefits-of-working:17",
+          "Support continues through monitoring, updates, maintenance, and future development."
+        ),
     },
   ];
+
+  const points = useContentList("ai-development-section/benefits-of-working:1", points__d);
 
   return (
     <section
@@ -40,30 +72,28 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="ai-development-section/benefits-of-working:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY BUSINESSES CHOOSE{" "}
+              }}>{ct("ai-development-section/benefits-of-working:3", "WHY BUSINESSES CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
-            </h2>
+              >{ct("ai-development-section/benefits-of-working:4", "WEBNEX DESIGNS")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Businesses work with Webnex Designs because we focus on building
-              AI solutions that remain organized, reliable, and easy to manage.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "ai-development-section/benefits-of-working:5",
+              "Businesses work with Webnex Designs because we focus on building AI solutions that remain organized, reliable, and easy to manage."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -99,8 +129,14 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Ai Development/ai-services-infographic.webp"
-                alt="Why Businesses Choose Webnex Designs"
+                src={ct(
+                  "ai-development-section/benefits-of-working:6",
+                  "/Website/Ai Development/ai-services-infographic.webp"
+                )}
+                alt={ct(
+                  "ai-development-section/benefits-of-working:7",
+                  "Why Businesses Choose Webnex Designs"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

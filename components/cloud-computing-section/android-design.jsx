@@ -1,8 +1,11 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "Retail & eCommerce",
     "Healthcare & Wellness",
     "Education & eLearning",
@@ -12,6 +15,8 @@ export function AndroidDesign() {
     "Media & Entertainment",
     "Professional Services",
   ];
+
+  const points = useContentList("cloud-computing-section/android-design:1", points__d);
 
   return (
     <section
@@ -25,8 +30,14 @@ export function AndroidDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Cloud Computing/your-trusted-google-cloud-partner.webp"
-                alt="Cloud Computing for Different Industries"
+                src={ct(
+                  "cloud-computing-section/android-design:2",
+                  "/Website/Cloud Computing/your-trusted-google-cloud-partner.webp"
+                )}
+                alt={ct(
+                  "cloud-computing-section/android-design:3",
+                  "Cloud Computing for Different Industries"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -37,31 +48,28 @@ export function AndroidDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="cloud-computing-section/android-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              CLOUD COMPUTING FOR{" "}
+              }}>{ct("cloud-computing-section/android-design:5", "CLOUD COMPUTING FOR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                DIFFERENT INDUSTRIES
-              </span>
-            </h2>
+              >{ct("cloud-computing-section/android-design:6", "DIFFERENT INDUSTRIES")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs provides cloud computing services in the USA for
-              businesses and organizations across different industries,
-              including:
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "cloud-computing-section/android-design:7",
+              "Webnex Designs provides cloud computing services in the USA for businesses and organizations across different industries, including:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
@@ -92,10 +100,10 @@ export function AndroidDesign() {
             </div>
 
             {/* Closing Note */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">
-              Every cloud environment is planned around the daily operations,
-              applications, and infrastructure requirements of each industry.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">{ct(
+              "cloud-computing-section/android-design:8",
+              "Every cloud environment is planned around the daily operations, applications, and infrastructure requirements of each industry."
+            )}</p>
           </div>
         </div>
       </div>

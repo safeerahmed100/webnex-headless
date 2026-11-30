@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AgencyIntro() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function AgencyIntro() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start">
             <div className="group relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsE-Commerce/SAAS-banner-11-min-1.png"
-                alt="E-Commerce Services Mockups"
+                src={ct(
+                  "ecommerce-section/agency-intro:1",
+                  "/Website/WebnexDesignsE-Commerce/SAAS-banner-11-min-1.png"
+                )}
+                alt={ct("ecommerce-section/agency-intro:2", "E-Commerce Services Mockups")}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"
@@ -26,39 +32,34 @@ export function AgencyIntro() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="ecommerce-section/agency-intro:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE WEBNEX DESIGNS FOR{" "}
+              }}>{ct("ecommerce-section/agency-intro:4", "WHY CHOOSE WEBNEX DESIGNS FOR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                E-COMMERCE SERVICES
-              </span>
+              >{ct("ecommerce-section/agency-intro:5", "E-COMMERCE SERVICES")}</span>
               ?
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs provides e-commerce services in the USA with
-              solutions designed for different business types and online store
-              requirements. Every project is planned with attention to website
-              structure, product organization, user experience, and store
-              functionality.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "ecommerce-section/agency-intro:6",
+              "Webnex Designs provides e-commerce services in the USA with solutions designed for different business types and online store requirements. Every project is planned with attention to website structure, product organization, user experience, and store functionality."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "Custom online store development",
+                ct("ecommerce-section/agency-intro:7", "Custom online store development"),
                 "Secure payment gateway integration",
                 "Product and inventory management",
                 "Responsive design for all devices",

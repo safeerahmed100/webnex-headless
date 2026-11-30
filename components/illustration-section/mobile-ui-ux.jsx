@@ -2,8 +2,10 @@
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 /* ─── Data ─────────────────────────────────────────────── */
-const services = [
+const services__d = [
   {
     number: "01",
     title: "Book Illustration",
@@ -165,7 +167,7 @@ function TiltCard({ item, index }) {
           <div className="dm-step-num">{item.number}</div>
 
           {/* Title */}
-          <h3 className="dm-title">{item.title}</h3>
+          <HeadingTag ck="illustration-section/mobile-ui-ux:3" tag="h3" className="dm-title">{item.title}</HeadingTag>
 
           {/* Animated accent line */}
           <motion.div
@@ -197,21 +199,25 @@ function TiltCard({ item, index }) {
 
 /* ─── Headline word-by-word reveal ──────────────────────── */
 function AnimatedHeadline({ inView }) {
-  const words = [
-    { text: "ILLUSTRATION", blue: true },
-    { text: "SERVICES", blue: true },
-    { text: "WE", blue: false },
-    { text: "OFFER", blue: false },
+  const ct = useCt();
+  const words__d = [
+    { text: ct("illustration-section/mobile-ui-ux:6", "ILLUSTRATION"), blue: true },
+    { text: ct("illustration-section/mobile-ui-ux:7", "SERVICES"), blue: true },
+    { text: ct("illustration-section/mobile-ui-ux:8", "WE"), blue: false },
+    { text: ct("illustration-section/mobile-ui-ux:9", "OFFER"), blue: false },
   ];
 
+  const words = useContentList("illustration-section/mobile-ui-ux:2", words__d);
+
   return (
-    <h2
+    <HeadingTag
+      ck="illustration-section/mobile-ui-ux:4"
+      tag="h2"
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily: "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(32px, 5vw, 64px)",
-      }}
-    >
+      }}>
       {words.map((w, i) => (
         <motion.span
           key={i}
@@ -227,7 +233,7 @@ function AnimatedHeadline({ inView }) {
           {w.text}
         </motion.span>
       ))}
-    </h2>
+    </HeadingTag>
   );
 }
 
@@ -243,6 +249,8 @@ const particles = Array.from({ length: 22 }, (_, i) => ({
 
 /* ─── Main Section ───────────────────────────────────────── */
 export function MobileUIUX() {
+  const ct = useCt();
+  const services = useContentList("illustration-section/mobile-ui-ux:1", services__d);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -300,9 +308,10 @@ export function MobileUIUX() {
             initial={{ opacity: 0, y: 22 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            We provide a wide range of illustration services in the USA for businesses, publishers, agencies, and creators looking for original artwork.
-          </motion.p>
+          >{ct(
+            "illustration-section/mobile-ui-ux:5",
+            "We provide a wide range of illustration services in the USA for businesses, publishers, agencies, and creators looking for original artwork."
+          )}</motion.p>
 
           {/* Decorative horizontal rule */}
           <motion.div

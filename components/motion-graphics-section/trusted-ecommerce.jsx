@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function TrustedEcommerce() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function TrustedEcommerce() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.png"
-                alt="Prototype Design"
+                src={ct(
+                  "motion-graphics-section/trusted-ecommerce:1",
+                  "/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.png"
+                )}
+                alt={ct("motion-graphics-section/trusted-ecommerce:2", "Prototype Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -25,24 +31,22 @@ export function TrustedEcommerce() {
           </div>
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="motion-graphics-section/trusted-ecommerce:3"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Why Do You Hire a{" "}
-              <span className="text-[#2D7CFF]">Designer </span> for a
-              <span className="text-[#2D7CFF]">Logo? </span>
-            </h2>
+              }}>{ct("motion-graphics-section/trusted-ecommerce:4", "Why Do You Hire a")}{" "}
+              <span className="text-[#2D7CFF]">{ct("motion-graphics-section/trusted-ecommerce:5", "Designer ")}</span>{ct("motion-graphics-section/trusted-ecommerce:6", " for a")}<span className="text-[#2D7CFF]">{ct("motion-graphics-section/trusted-ecommerce:7", "Logo? ")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">
-              So many DIY tools can be found, and you may be left wondering if
-              you need to hire a designer for a logo. It is as easy as quality
-              and originality. A professional designer:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "motion-graphics-section/trusted-ecommerce:8",
+              "So many DIY tools can be found, and you may be left wondering if you need to hire a designer for a logo. It is as easy as quality and originality. A professional designer:"
+            )}</p>
 
             {/* BENEFITS INCLUDE Label */}
             {/* <h3
@@ -76,9 +80,10 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Avoids overused templates.
-                </span>
+                >{ct(
+                  "motion-graphics-section/trusted-ecommerce:9",
+                  "Avoids overused templates."
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -99,9 +104,10 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Knows the psychology of brand.
-                </span>
+                >{ct(
+                  "motion-graphics-section/trusted-ecommerce:10",
+                  "Knows the psychology of brand."
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -122,9 +128,10 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Make sure that your logo design is cross-platform.
-                </span>
+                >{ct(
+                  "motion-graphics-section/trusted-ecommerce:11",
+                  "Make sure that your logo design is cross-platform."
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -145,9 +152,10 @@ export function TrustedEcommerce() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Delivers scalable high-resolution files.
-                </span>
+                >{ct(
+                  "motion-graphics-section/trusted-ecommerce:12",
+                  "Delivers scalable high-resolution files."
+                )}</span>
               </div>
             </div>
             {/* <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">

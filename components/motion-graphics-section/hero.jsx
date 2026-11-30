@@ -4,7 +4,10 @@ import React, { useState } from "react";
 
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -66,7 +69,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="motion-graphics-section/hero:1"
+          tag="h1"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -78,10 +83,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Motion Graphics Services
-        </h1>
+          }}>{ct("motion-graphics-section/hero:2", "Motion Graphics Services")}</HeadingTag>
 
         <p
           style={{
@@ -91,11 +93,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          Webnex Designs creates motion graphics that bring your brand visuals
-          to life. We focus on thoughtful animation, clear storytelling, and
-          consistent design to support your digital content across different
-          platforms.{" "}
+        >{ct(
+          "motion-graphics-section/hero:3",
+          "Webnex Designs creates motion graphics that bring your brand visuals to life. We focus on thoughtful animation, clear storytelling, and consistent design to support your digital content across different platforms."
+        )}{" "}
         </p>
 
         {/* Gradient Button */}
@@ -147,9 +148,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("motion-graphics-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -211,7 +210,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h1
+          <HeadingTag
+            ck="motion-graphics-section/hero:5"
+            tag="h1"
             style={{
               fontSize: "clamp(28px, 4.5vw, 50px)",
               fontWeight: 900,
@@ -221,8 +222,7 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             {" "}
             <span
               style={{
@@ -230,11 +230,8 @@ export function Hero() {
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Motion Graphics{" "}
-            </span>
-            Services
-          </h1>
+            >{ct("motion-graphics-section/hero:6", "Motion Graphics")}{" "}
+            </span>{ct("motion-graphics-section/hero:7", "Services")}</HeadingTag>
           <p
             style={{
               color: "#fff",
@@ -245,12 +242,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs creates motion graphics that help brands communicate
-            ideas through movement, visuals, and storytelling. We focus on
-            developing animations that match your brand identity and present
-            information in a clear and engaging format.
-          </p>
+          >{ct(
+            "motion-graphics-section/hero:8",
+            "Webnex Designs creates motion graphics that help brands communicate ideas through movement, visuals, and storytelling. We focus on developing animations that match your brand identity and present information in a clear and engaging format."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -261,13 +256,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Motion graphics can help explain concepts, simplify complex
-            information, add visual interest to digital content, and create a
-            consistent experience across different platforms. Our work focuses
-            on combining design, timing, and visual elements to support your
-            brand message through animated content.
-          </p>
+          >{ct(
+            "motion-graphics-section/hero:9",
+            "Motion graphics can help explain concepts, simplify complex information, add visual interest to digital content, and create a consistent experience across different platforms. Our work focuses on combining design, timing, and visual elements to support your brand message through animated content."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -297,8 +289,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsMotionGraphicsServices/PinDow.gif"
-              alt="Neon animation"
+              src={ct(
+                "motion-graphics-section/hero:10",
+                "/Website/WebnexDesignsMotionGraphicsServices/PinDow.gif"
+              )}
+              alt={ct("motion-graphics-section/hero:11", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
@@ -309,7 +304,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Motion Graphics Strategy Call"
+        packageName={ct("motion-graphics-section/hero:12", "Motion Graphics Strategy Call")}
       />
       <style jsx>{`
         @media (max-width: 768px) {

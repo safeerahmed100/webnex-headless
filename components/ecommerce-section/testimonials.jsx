@@ -1,11 +1,13 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Testimonials() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -56,8 +58,8 @@ export function Testimonials() {
           style={{ opacity: 0.3, zIndex: -1 }}
         >
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct("ecommerce-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+            alt={ct("ecommerce-section/testimonials:2", "Animated background")}
             className="w-full h-full"
             style={{
               width: "100%",
@@ -83,7 +85,10 @@ export function Testimonials() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="ecommerce-section/testimonials:3"
+              tag="h2"
+              animated
               className="text-white mb-6 mx-auto"
               style={{
                 fontFamily: "Boldonse, Arial, sans-serif",
@@ -99,10 +104,7 @@ export function Testimonials() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Ready to Build Your Online Store?
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct("ecommerce-section/testimonials:4", "Ready to Build Your Online Store?")}</HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -115,13 +117,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Webnex Designs helps businesses create and improve online stores
-              with professional e-commerce solutions. From custom e-commerce
-              development and website design to Shopify services, we create
-              platforms that support business growth and provide customers with
-              a better shopping experience.
-            </motion.p>
+            >{ct(
+              "ecommerce-section/testimonials:5",
+              "Webnex Designs helps businesses create and improve online stores with professional e-commerce solutions. From custom e-commerce development and website design to Shopify services, we create platforms that support business growth and provide customers with a better shopping experience."
+            )}</motion.p>
             <motion.p
               className="text-white text-base md:text-lg lg:text-xl leading-relaxed mb-8 max-w-lg mx-auto text-center"
               style={{
@@ -132,10 +131,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Contact Webnex Designs today and get started with your e-commerce
-              project.
-            </motion.p>
+            >{ct(
+              "ecommerce-section/testimonials:6",
+              "Contact Webnex Designs today and get started with your e-commerce project."
+            )}</motion.p>
             {/* CTA Button */}
             <motion.div
               className="flex justify-center items-center w-full"
@@ -205,9 +204,7 @@ export function Testimonials() {
                     color: "#000000",
                     transition: "color 0.7s ease",
                   }}
-                >
-                  Book A Call
-                </span>
+                >{ct("ecommerce-section/testimonials:7", "Book A Call")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                   style={{
@@ -261,7 +258,7 @@ export function Testimonials() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Ecommerce Strategy Call"
+        packageName={ct("ecommerce-section/testimonials:8", "Ecommerce Strategy Call")}
       />
     </div>
   );

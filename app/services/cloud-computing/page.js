@@ -16,6 +16,9 @@ import { CTA } from "@/components/cloud-computing-section/cta";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Cloud Computing Services USA | Webnex Designs",
   description:
@@ -32,27 +35,30 @@ export async function generateMetadata() {
 }
 
 export default async function CloudComputingPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <div className="min-h-screen bg-black">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <PrototypeDesign />
-        <ProcessWorkflow />
-        <Features />
-        <MobileUIUX />
-        <AndroidDesign />
-        <BenefitsOfWorking />
-        <Pricing />
+    <ContentProvider content={content}>
+      <div className="min-h-screen bg-black">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <PrototypeDesign />
+          <ProcessWorkflow />
+          <Features />
+          <MobileUIUX />
+          <AndroidDesign />
+          <BenefitsOfWorking />
+          <Pricing />
 
-        <Testimonials />
-        <FAQ items={faqs} />
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+          <Testimonials />
+          <FAQ items={faqs} />
+          <CTA />
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

@@ -1,10 +1,12 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Testimonials() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -22,8 +24,8 @@ export function Testimonials() {
         {/* Animated Background GIF - Smooth Radial Mask Blend */}
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct("about-us-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+            alt={ct("about-us-section/testimonials:2", "Animated background")}
             className="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-screen"
             style={{
               width: "100%",
@@ -50,7 +52,10 @@ export function Testimonials() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="about-us-section/testimonials:3"
+              tag="h2"
+              animated
               className="text-white mt-0 mb-2 sm:mb-4 md:mb-6 mx-auto max-w-[1200px] text-center uppercase block w-full"
               style={{
                 fontFamily: "Boldonse, Arial, sans-serif",
@@ -68,11 +73,9 @@ export function Testimonials() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Build Your Brand with{" "}
-              <span className="text-[#2D7CFF]">Webnex Designs</span>
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct("about-us-section/testimonials:4", "Build Your Brand with")}{" "}
+              <span className="text-[#2D7CFF]">{ct("about-us-section/testimonials:5", "Webnex Designs")}</span>
+            </HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -87,12 +90,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Webnex Designs is a digital marketing company in the USA focused
-              on creativity, design, and digital services. Every project is
-              approached with clear ideas, careful planning, and a style that
-              reflects the identity of each brand.
-            </motion.p>
+            >{ct(
+              "about-us-section/testimonials:6",
+              "Webnex Designs is a digital marketing company in the USA focused on creativity, design, and digital services. Every project is approached with clear ideas, careful planning, and a style that reflects the identity of each brand."
+            )}</motion.p>
 
             <motion.p
               className="sec-desc-2 text-white text-xs sm:text-base md:text-lg lg:text-xl leading-normal sm:leading-relaxed mt-0 mb-3 sm:mb-5 md:mb-6 max-w-3xl mx-auto text-center font-normal w-full block"
@@ -106,10 +107,10 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Start a conversation with Webnex Designs to discuss your next
-              project and explore the right creative direction for your brand.
-            </motion.p>
+            >{ct(
+              "about-us-section/testimonials:7",
+              "Start a conversation with Webnex Designs to discuss your next project and explore the right creative direction for your brand."
+            )}</motion.p>
 
             {/* CTA Button - Original Liquid Style */}
             <motion.div
@@ -177,9 +178,7 @@ export function Testimonials() {
                     transition: "color 0.7s ease",
                     fontFamily: "Boldonse, Inter, system-ui, sans-serif",
                   }}
-                >
-                  Schedule a Consultation
-                </span>
+                >{ct("about-us-section/testimonials:8", "Schedule a Consultation")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                   style={{
@@ -232,7 +231,7 @@ export function Testimonials() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="About Us Strategy Call"
+        packageName={ct("about-us-section/testimonials:9", "About Us Strategy Call")}
       />
     </div>
   );

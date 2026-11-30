@@ -2,33 +2,56 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
-  const industries = [
+  const ct = useCt();
+  const industries__d = [
     {
-      title: "Technology:",
-      desc: "Modern logos that reflect innovation and growth.",
+      title: ct("logo-design-section/mobile-ui-ux:11", "Technology:"),
+      desc: ct(
+        "logo-design-section/mobile-ui-ux:12",
+        "Modern logos that reflect innovation and growth."
+      ),
     },
     {
-      title: "Retail & E-Commerce:",
-      desc: "Creative designs that help brands stand out and attract customers.",
+      title: ct("logo-design-section/mobile-ui-ux:13", "Retail & E-Commerce:"),
+      desc: ct(
+        "logo-design-section/mobile-ui-ux:14",
+        "Creative designs that help brands stand out and attract customers."
+      ),
     },
     {
-      title: "Healthcare:",
-      desc: "Professional logos that build trust and credibility.",
+      title: ct("logo-design-section/mobile-ui-ux:15", "Healthcare:"),
+      desc: ct(
+        "logo-design-section/mobile-ui-ux:16",
+        "Professional logos that build trust and credibility."
+      ),
     },
     {
-      title: "Food & Beverage:",
-      desc: "Unique branding that captures attention and represents your business.",
+      title: ct("logo-design-section/mobile-ui-ux:17", "Food & Beverage:"),
+      desc: ct(
+        "logo-design-section/mobile-ui-ux:18",
+        "Unique branding that captures attention and represents your business."
+      ),
     },
     {
-      title: "Hospitality:",
-      desc: "Clean and memorable logo designs for hotels, restaurants, and travel businesses.",
+      title: ct("logo-design-section/mobile-ui-ux:19", "Hospitality:"),
+      desc: ct(
+        "logo-design-section/mobile-ui-ux:20",
+        "Clean and memorable logo designs for hotels, restaurants, and travel businesses."
+      ),
     },
     {
-      title: "Professional Services:",
-      desc: "Strong visual identities for agencies, consultants, and service-based companies.",
+      title: ct("logo-design-section/mobile-ui-ux:21", "Professional Services:"),
+      desc: ct(
+        "logo-design-section/mobile-ui-ux:22",
+        "Strong visual identities for agencies, consultants, and service-based companies."
+      ),
     },
   ];
+
+  const industries = useContentList("logo-design-section/mobile-ui-ux:1", industries__d);
 
   return (
     <section
@@ -48,8 +71,11 @@ export function MobileUIUX() {
           >
             <div className="group relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsLogoDesignService/1891ab36-6d5b-4cda-8304-15fb48ea0879.png"
-                alt="Industries We Serve - Logo Design"
+                src={ct(
+                  "logo-design-section/mobile-ui-ux:2",
+                  "/Website/WebnexDesignsLogoDesignService/1891ab36-6d5b-4cda-8304-15fb48ea0879.png"
+                )}
+                alt={ct("logo-design-section/mobile-ui-ux:3", "Industries We Serve - Logo Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"
@@ -66,41 +92,36 @@ export function MobileUIUX() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
             className="lg:col-span-6 min-w-0 main-content"
           >
-            <h2
+            <HeadingTag
+              ck="logo-design-section/mobile-ui-ux:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                INDUSTRIES WE
-              </span>{" "}
-              SERVE
-            </h2>
+              >{ct("logo-design-section/mobile-ui-ux:5", "INDUSTRIES WE")}</span>{" "}{ct("logo-design-section/mobile-ui-ux:6", "SERVE")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              At Webnex Designs, we create professional logo designs for
-              businesses across a wide range of industries. Every logo is
-              designed to match your brand, audience, and business goals.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "logo-design-section/mobile-ui-ux:7",
+              "At Webnex Designs, we create professional logo designs for businesses across a wide range of industries. Every logo is designed to match your brand, audience, and business goals."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="logo-design-section/mobile-ui-ux:8"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              We work with businesses in:
-            </h3>
+              }}>{ct("logo-design-section/mobile-ui-ux:9", "We work with businesses in:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-3 lg:space-y-4 mb-6">
@@ -133,11 +154,10 @@ export function MobileUIUX() {
               ))}
             </div>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">
-              No matter your industry, our logo design services in the USA help
-              create a brand identity that is memorable, professional, and built
-              for long-term success.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">{ct(
+              "logo-design-section/mobile-ui-ux:10",
+              "No matter your industry, our logo design services in the USA help create a brand identity that is memorable, professional, and built for long-term success."
+            )}</p>
           </motion.div>
         </div>
       </div>

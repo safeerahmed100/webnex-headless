@@ -5,7 +5,10 @@ import React from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { formEndpoint } from "@/lib/forms";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const blue = "#3A82F7";
   const { executeRecaptcha } = useGoogleReCaptcha();
 
@@ -151,7 +154,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="contact-us-section/hero:1"
+          tag="h1"
           className="contact-us-hero-subtitle"
           style={{
             textTransform: "uppercase",
@@ -164,10 +169,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Contact Us
-        </h1>
+          }}>{ct("contact-us-section/hero:2", "Contact Us")}</HeadingTag>
 
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -217,9 +219,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("contact-us-section/hero:3", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-90 "
               style={{
@@ -288,7 +288,9 @@ export function Hero() {
           {/* Kicker (small intro line like the screenshot has above the grid) */}
 
           {/* Big stacked headline: “LET’S TALK / ABOUT YOUR / BRAND” */}
-          <h2
+          <HeadingTag
+            ck="contact-us-section/hero:4"
+            tag="h2"
             className="contact-us-section-title"
             style={{
               margin: "0 0 16px 0",
@@ -299,20 +301,15 @@ export function Hero() {
               fontWeight: 900,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{ color: "#fff", display: "block", marginBottom: "10px" }}
-            >
-              Let’s Talk
-            </span>
+            >{ct("contact-us-section/hero:5", "Let’s Talk")}</span>
             <span
               style={{ color: blue, display: "block", marginBottom: "10px" }}
-            >
-              About Your
-            </span>
-            <span style={{ color: blue, display: "block" }}>Brand</span>
-          </h2>
+            >{ct("contact-us-section/hero:6", "About Your")}</span>
+            <span style={{ color: blue, display: "block" }}>{ct("contact-us-section/hero:7", "Brand")}</span>
+          </HeadingTag>
 
           {/* Paragraph like in screenshot */}
           <p
@@ -325,12 +322,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            We work with you to build powerful brands that are in line with your
-            vision and goals. Our team of creative designers and strategists
-            will respond to your questions and assist you in discussing
-            customized brand development options.
-          </p>
+          >{ct(
+            "contact-us-section/hero:8",
+            "We work with you to build powerful brands that are in line with your vision and goals. Our team of creative designers and strategists will respond to your questions and assist you in discussing customized brand development options."
+          )}</p>
         </div>
 
         {/* RIGHT: FORM CARD */}
@@ -383,13 +378,11 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  FIRST NAME
-                </label>
+                >{ct("contact-us-section/hero:9", "FIRST NAME")}</label>
                 <input
                   id="firstName"
                   name="firstName"
-                  placeholder="Your First Name"
+                  placeholder={ct("contact-us-section/hero:10", "Your First Name")}
                   style={inputStyle}
                   type="text"
                   autoComplete="given-name"
@@ -407,13 +400,11 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  LAST NAME
-                </label>
+                >{ct("contact-us-section/hero:11", "LAST NAME")}</label>
                 <input
                   id="lastName"
                   name="lastName"
-                  placeholder="Your Last Name"
+                  placeholder={ct("contact-us-section/hero:12", "Your Last Name")}
                   style={inputStyle}
                   type="text"
                   autoComplete="family-name"
@@ -434,13 +425,11 @@ export function Hero() {
                   marginBottom: 8,
                   color: "#fff",
                 }}
-              >
-                EMAIL
-              </label>
+              >{ct("contact-us-section/hero:13", "EMAIL")}</label>
               <input
                 id="email"
                 name="email"
-                placeholder="your.email@example.com"
+                placeholder={ct("contact-us-section/hero:14", "your.email@example.com")}
                 style={inputStyle}
                 type="email"
                 autoComplete="email"
@@ -461,13 +450,11 @@ export function Hero() {
                   marginBottom: 8,
                   color: "#fff",
                 }}
-              >
-                PHONE
-              </label>
+              >{ct("contact-us-section/hero:15", "PHONE")}</label>
               <input
                 id="phone"
                 name="phone"
-                placeholder="+1 (555) 000-0000"
+                placeholder={ct("contact-us-section/hero:16", "+1 (555) 000-0000")}
                 style={inputStyle}
                 type="tel"
                 autoComplete="tel"
@@ -488,13 +475,11 @@ export function Hero() {
                   marginBottom: 8,
                   color: "#fff",
                 }}
-              >
-                YOUR MESSAGE
-              </label>
+              >{ct("contact-us-section/hero:17", "YOUR MESSAGE")}</label>
               <textarea
                 id="message"
                 name="message"
-                placeholder="Tell us about your project or inquiry..."
+                placeholder={ct("contact-us-section/hero:18", "Tell us about your project or inquiry...")}
                 rows={4}
                 style={{
                   ...inputStyle,
@@ -531,9 +516,9 @@ export function Hero() {
                   cursor: loading ? "not-allowed" : "pointer",
                   opacity: loading ? 0.6 : 1,
                 }}
-                aria-label="Send Message"
+                aria-label={ct("contact-us-section/hero:19", "Send Message")}
               >
-                {loading ? "SENDING..." : "SEND MESSAGE"}
+                {loading ? ct("contact-us-section/hero:20", "SENDING...") : ct("contact-us-section/hero:21", "SEND MESSAGE")}
               </button>
             </div>
 
@@ -587,7 +572,7 @@ export function Hero() {
           }
         `}</style>
       </section>
-      
+
     </main>
   );
 }

@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileAppDesignTrends() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,30 +15,30 @@ export function MobileAppDesignTrends() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Text Content */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="illustration-section/mobile-app-design-trends:1"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">MOBILE APP</span>
-            </h2>
-            <h2
+              }}>
+              <span className="text-[#2D7CFF]">{ct("illustration-section/mobile-app-design-trends:2", "MOBILE APP")}</span>
+            </HeadingTag>
+            <HeadingTag
+              ck="illustration-section/mobile-app-design-trends:3"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              DESIGN TRENDS
-            </h2>
+              }}>{ct("illustration-section/mobile-app-design-trends:4", "DESIGN TRENDS")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              At Webnex Designs, we stay on top of trends in mobile app design
-              services:
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "illustration-section/mobile-app-design-trends:5",
+              "At Webnex Designs, we stay on top of trends in mobile app design services:"
+            )}</p>
 
             {/* Trends List */}
             <div className="space-y-3 mb-8">
@@ -54,9 +57,10 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  Minimalist designs with simple navigation
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct(
+                  "illustration-section/mobile-app-design-trends:6",
+                  "Minimalist designs with simple navigation"
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -73,9 +77,7 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  Dark Mode for comfort
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct("illustration-section/mobile-app-design-trends:7", "Dark Mode for comfort")}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -92,9 +94,10 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  Micro-interactions for engagement
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct(
+                  "illustration-section/mobile-app-design-trends:8",
+                  "Micro-interactions for engagement"
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -111,9 +114,10 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  Custom branding illustrations
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct(
+                  "illustration-section/mobile-app-design-trends:9",
+                  "Custom branding illustrations"
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -130,22 +134,25 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  AR/VR immersive experiences
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct(
+                  "illustration-section/mobile-app-design-trends:10",
+                  "AR/VR immersive experiences"
+                )}</span>
               </div>
             </div>
 
             {/* Future Innovations Section */}
-            <h3
+            <HeadingTag
+              ck="illustration-section/mobile-app-design-trends:11"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              FUTURE INNOVATIONS INCLUDE:
-            </h3>
+              }}>{ct(
+              "illustration-section/mobile-app-design-trends:12",
+              "FUTURE INNOVATIONS INCLUDE:"
+            )}</HeadingTag>
 
             <div className="space-y-3 mb-8">
               <div className="flex items-start gap-3">
@@ -163,9 +170,10 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  AI and machine learning personalization
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct(
+                  "illustration-section/mobile-app-design-trends:13",
+                  "AI and machine learning personalization"
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -182,9 +190,10 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  Strong privacy and security
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct(
+                  "illustration-section/mobile-app-design-trends:14",
+                  "Strong privacy and security"
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -201,9 +210,10 @@ export function MobileAppDesignTrends() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[15px] md:text-[16px] font-semibold">
-                  Voice navigation accessibility
-                </span>
+                <span className="text-white text-[15px] md:text-[16px] font-semibold">{ct(
+                  "illustration-section/mobile-app-design-trends:15",
+                  "Voice navigation accessibility"
+                )}</span>
               </div>
               <div
                 className="flex items-center gap-3"
@@ -224,9 +234,10 @@ export function MobileAppDesignTrends() {
                 <span
                   className="text-white text-[15px] md:text-[16px] font-semibold"
                   style={{ marginLeft: "5px" }}
-                >
-                  Dynamic motion design
-                </span>
+                >{ct(
+                  "illustration-section/mobile-app-design-trends:16",
+                  "Dynamic motion design"
+                )}</span>
               </div>
             </div>
           </div>
@@ -235,8 +246,14 @@ export function MobileAppDesignTrends() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[800px] h-[600px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/image.png"
-                alt="Mobile App Design Trends"
+                src={ct(
+                  "illustration-section/mobile-app-design-trends:17",
+                  "/Website/WebnexDesignsAppDesignServices/image.png"
+                )}
+                alt={ct(
+                  "illustration-section/mobile-app-design-trends:18",
+                  "Mobile App Design Trends"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

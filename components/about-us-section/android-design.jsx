@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,21 +17,23 @@ export function AndroidDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="about-us-section/android-design:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#fff]"> Where</span>
-              <span className="text-[#2D7CFF]"> We Work </span>{" "}
-            </h2>
+              }}>
+              <span className="text-[#fff]">{ct("about-us-section/android-design:2", " Where")}</span>
+              <span className="text-[#2D7CFF]">{ct("about-us-section/android-design:3", " We Work ")}</span>{" "}
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              We are represented throughout the important areas in the USA:
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "about-us-section/android-design:4",
+              "We are represented throughout the important areas in the USA:"
+            )}</p>
 
             {/* WE ENSURE Label */}
             {/* <h3
@@ -60,9 +65,10 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Mobile application development Dallas, TX
-                  {/* <span
+                >{ct(
+                  "about-us-section/android-design:5",
+                  "Mobile application development Dallas, TX"
+                )}{/* <span
                         className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                         style={{ marginLeft: "5px", fontWeight: 400 }}
                       >
@@ -90,9 +96,7 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Mobile app development Atlanta
-                  {/* <span
+                >{ct("about-us-section/android-design:6", "Mobile app development Atlanta")}{/* <span
                         className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                         style={{ marginLeft: "5px", fontWeight: 400 }}
                       >
@@ -119,9 +123,7 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Mobile app development in Austin
-                  {/* <span
+                >{ct("about-us-section/android-design:7", "Mobile app development in Austin")}{/* <span
                         className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                         style={{ marginLeft: "5px", fontWeight: 400 }}
                       >
@@ -150,9 +152,10 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Mobile application development in San Francisco
-                  {/* <span
+                >{ct(
+                  "about-us-section/android-design:8",
+                  "Mobile application development in San Francisco"
+                )}{/* <span
                         className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                         style={{ marginLeft: "5px", fontWeight: 400 }}
                       >
@@ -179,9 +182,10 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Mobile app development company in Houston
-                  {/* <span
+                >{ct(
+                  "about-us-section/android-design:9",
+                  "Mobile app development company in Houston"
+                )}{/* <span
                         className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                         style={{ marginLeft: "5px", fontWeight: 400 }}
                       >
@@ -208,9 +212,10 @@ export function AndroidDesign() {
                 <span
                   className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Mobile app development in New Jersey
-                  {/* <span
+                >{ct(
+                  "about-us-section/android-design:10",
+                  "Mobile app development in New Jersey"
+                )}{/* <span
                         className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold"
                         style={{ marginLeft: "5px", fontWeight: 400 }}
                       >
@@ -225,17 +230,20 @@ export function AndroidDesign() {
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                Whatever the location, our developers are willing to create
-                impact through apps.
-              </p>
+              >{ct(
+                "about-us-section/android-design:11",
+                "Whatever the location, our developers are willing to create impact through apps."
+              )}</p>
             </div>
           </div>
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDevelopment/c523a1f7ee3d1b.gif"
-                alt="Android App Design"
+                src={ct(
+                  "about-us-section/android-design:12",
+                  "/Website/WebnexDesignsAppDevelopment/c523a1f7ee3d1b.gif"
+                )}
+                alt={ct("about-us-section/android-design:13", "Android App Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

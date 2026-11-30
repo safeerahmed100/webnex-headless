@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
+  const ct = useCt();
   return (
     <section
       className="ecom-benefits-section bg-black text-white overflow-hidden"
@@ -12,24 +15,23 @@ export function BenefitsOfWorking() {
         <div className="ecom-benefits-grid grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="ecommerce-section/benefits-of-working:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              {" "}
-              Benefits of Working with{" "}
-              <span className="text-[#2D7CFF]">Webnex Design </span>{" "}
-            </h2>
+              }}>
+              {" "}{ct("ecommerce-section/benefits-of-working:2", "Benefits of Working with")}{" "}
+              <span className="text-[#2D7CFF]">{ct("ecommerce-section/benefits-of-working:3", "Webnex Design ")}</span>{" "}
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px] max-w-[560px]">
-              Working with Webnex Design has several advantages. Choosing us
-              means getting a partner devoted to your success. Our advantages
-              are:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] max-w-[560px]">{ct(
+              "ecommerce-section/benefits-of-working:4",
+              "Working with Webnex Design has several advantages. Choosing us means getting a partner devoted to your success. Our advantages are:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-3 mb-8">
@@ -48,9 +50,10 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Higher Conversions: Sales-driven designs and functions.
-                </span>
+                <span className="seo-bullet-text">{ct(
+                  "ecommerce-section/benefits-of-working:5",
+                  "Higher Conversions: Sales-driven designs and functions."
+                )}</span>
               </div>
 
               <div className="seo-bullet-item">
@@ -68,9 +71,10 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Stronger branding: a professional online presence.
-                </span>
+                <span className="seo-bullet-text">{ct(
+                  "ecommerce-section/benefits-of-working:6",
+                  "Stronger branding: a professional online presence."
+                )}</span>
               </div>
 
               <div className="seo-bullet-item">
@@ -88,10 +92,10 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Swift, responsive, and intuitive interfaces define smooth user
-                  experience.
-                </span>
+                <span className="seo-bullet-text">{ct(
+                  "ecommerce-section/benefits-of-working:7",
+                  "Swift, responsive, and intuitive interfaces define smooth user experience."
+                )}</span>
               </div>
 
               <div className="seo-bullet-item">
@@ -109,9 +113,10 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Sustained Support: post-launch upkeep and releases.
-                </span>
+                <span className="seo-bullet-text">{ct(
+                  "ecommerce-section/benefits-of-working:8",
+                  "Sustained Support: post-launch upkeep and releases."
+                )}</span>
               </div>
 
               <div className="seo-bullet-item">
@@ -129,10 +134,10 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Scalable solutions that develop along with your company are
-                  known as future-ready platforms.
-                </span>
+                <span className="seo-bullet-text">{ct(
+                  "ecommerce-section/benefits-of-working:9",
+                  "Scalable solutions that develop along with your company are known as future-ready platforms."
+                )}</span>
               </div>
             </div>
           </div>
@@ -141,8 +146,11 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsE-Commerce/ff1b460e-0be0-4754-a059-fbb4f55964e7.png"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "ecommerce-section/benefits-of-working:10",
+                  "/Website/WebnexDesignsE-Commerce/ff1b460e-0be0-4754-a059-fbb4f55964e7.png"
+                )}
+                alt={ct("ecommerce-section/benefits-of-working:11", "Custom UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

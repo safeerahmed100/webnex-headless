@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 // Mobile responsive CSS for prototype design section
 const prototypeDesignMobileStyles = `
   /* ===========================================
@@ -87,6 +89,7 @@ const prototypeDesignMobileStyles = `
 `;
 
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden prototype-design-section"
@@ -100,8 +103,11 @@ export function PrototypeDesign() {
           <div className="prototype-image-wrapper lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="prototype-image-container relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsWebsiteDevelopment/portrait-young-office.png"
-                alt="Prototype Design"
+                src={ct(
+                  "website-development-section/prototype-design:1",
+                  "/Website/WebnexDesignsWebsiteDevelopment/portrait-young-office.png"
+                )}
+                alt={ct("website-development-section/prototype-design:2", "Prototype Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -111,19 +117,21 @@ export function PrototypeDesign() {
           </div>
           {/* RIGHT: Headings + Copy */}
           <div className="prototype-text-wrapper lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="website-development-section/prototype-design:3"
+              tag="h2"
               className="prototype-heading uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Why Choose <br className="hidden md:inline" />
-              <span className="text-[#2D7CFF]">
-                Our Website Development{" "}
+              }}>{ct("website-development-section/prototype-design:4", "Why Choose ")}<br className="hidden md:inline" />
+              <span className="text-[#2D7CFF]">{ct(
+                "website-development-section/prototype-design:5",
+                "Our Website Development"
+              )}{" "}
               </span>{" "}
-              <span className="text-[#fff]">Services?</span>{" "}
-            </h2>
+              <span className="text-[#fff]">{ct("website-development-section/prototype-design:6", "Services?")}</span>{" "}
+            </HeadingTag>
 
             {/* Description */}
             <p
@@ -134,13 +142,10 @@ export function PrototypeDesign() {
                 color: "#ccc",
                 lineHeight: 1.6,
               }}
-            >
-              Website development services in the USA at Webnex Designs are
-              based on clear design, simple navigation, and a consistent user
-              experience. Every website is created to match the style and
-              purpose of the brand while keeping the layout clean and easy to
-              use.
-            </p>
+            >{ct(
+              "website-development-section/prototype-design:7",
+              "Website development services in the USA at Webnex Designs are based on clear design, simple navigation, and a consistent user experience. Every website is created to match the style and purpose of the brand while keeping the layout clean and easy to use."
+            )}</p>
 
             {/* Feature List - Consistent aligned bullets */}
             <div
@@ -189,18 +194,17 @@ export function PrototypeDesign() {
                       fontFamily: "Boldonse, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
-                  >
-                    Clear Structure
-                  </span>
+                  >{ct("website-development-section/prototype-design:8", "Clear Structure")}</span>
                   <span
                     className="prototype-bullet-text text-[#b3b3b3] text-[14px] md:text-[15px]"
                     style={{
                       lineHeight: 1.5,
                       fontFamily: "system-ui, -apple-system, sans-serif",
                     }}
-                  >
-                    Well-organized pages with a layout that is easy to navigate.
-                  </span>
+                  >{ct(
+                    "website-development-section/prototype-design:9",
+                    "Well-organized pages with a layout that is easy to navigate."
+                  )}</span>
                 </div>
               </div>
 
@@ -241,19 +245,17 @@ export function PrototypeDesign() {
                       fontFamily: "Boldonse, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
-                  >
-                    Responsive Design
-                  </span>
+                  >{ct("website-development-section/prototype-design:10", "Responsive Design")}</span>
                   <span
                     className="prototype-bullet-text text-[#b3b3b3] text-[14px] md:text-[15px]"
                     style={{
                       lineHeight: 1.5,
                       fontFamily: "system-ui, -apple-system, sans-serif",
                     }}
-                  >
-                    A consistent experience across desktop, tablet, and mobile
-                    devices.
-                  </span>
+                  >{ct(
+                    "website-development-section/prototype-design:11",
+                    "A consistent experience across desktop, tablet, and mobile devices."
+                  )}</span>
                 </div>
               </div>
 
@@ -294,19 +296,17 @@ export function PrototypeDesign() {
                       fontFamily: "Boldonse, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
-                  >
-                    Custom Design
-                  </span>
+                  >{ct("website-development-section/prototype-design:12", "Custom Design")}</span>
                   <span
                     className="prototype-bullet-text text-[#b3b3b3] text-[14px] md:text-[15px]"
                     style={{
                       lineHeight: 1.5,
                       fontFamily: "system-ui, -apple-system, sans-serif",
                     }}
-                  >
-                    Every website is designed to match the identity and style of
-                    the brand.
-                  </span>
+                  >{ct(
+                    "website-development-section/prototype-design:13",
+                    "Every website is designed to match the identity and style of the brand."
+                  )}</span>
                 </div>
               </div>
 
@@ -347,18 +347,17 @@ export function PrototypeDesign() {
                       fontFamily: "Boldonse, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
-                  >
-                    Simple Management
-                  </span>
+                  >{ct("website-development-section/prototype-design:14", "Simple Management")}</span>
                   <span
                     className="prototype-bullet-text text-[#b3b3b3] text-[14px] md:text-[15px]"
                     style={{
                       lineHeight: 1.5,
                       fontFamily: "system-ui, -apple-system, sans-serif",
                     }}
-                  >
-                    Websites built with an easy-to-manage content structure.
-                  </span>
+                  >{ct(
+                    "website-development-section/prototype-design:15",
+                    "Websites built with an easy-to-manage content structure."
+                  )}</span>
                 </div>
               </div>
 
@@ -399,19 +398,17 @@ export function PrototypeDesign() {
                       fontFamily: "Boldonse, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
-                  >
-                    Consistent Experience
-                  </span>
+                  >{ct("website-development-section/prototype-design:16", "Consistent Experience")}</span>
                   <span
                     className="prototype-bullet-text text-[#b3b3b3] text-[14px] md:text-[15px]"
                     style={{
                       lineHeight: 1.5,
                       fontFamily: "system-ui, -apple-system, sans-serif",
                     }}
-                  >
-                    Design, functionality, and content work together across
-                    every page.
-                  </span>
+                  >{ct(
+                    "website-development-section/prototype-design:17",
+                    "Design, functionality, and content work together across every page."
+                  )}</span>
                 </div>
               </div>
             </div>

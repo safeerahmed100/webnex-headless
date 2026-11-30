@@ -26,6 +26,9 @@ import { CTA } from "@/components/about-us-section/cta";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "About Webnex Designs | Creative Experts",
   description:
@@ -42,21 +45,24 @@ export async function generateMetadata() {
 }
 
 export default async function AboutUsPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <div className="about-us-page-wrapper min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <PrototypeDesign />
-        <MobileUIUX />
-        <Experience />
-        <FAQ items={faqs} />
-        <Testimonials />
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="about-us-page-wrapper min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <PrototypeDesign />
+          <MobileUIUX />
+          <Experience />
+          <FAQ items={faqs} />
+          <Testimonials />
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

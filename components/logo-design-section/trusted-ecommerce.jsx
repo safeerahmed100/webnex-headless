@@ -2,14 +2,19 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function TrustedEcommerce() {
-  const items = [
+  const ct = useCt();
+  const items__d = [
     "Original design concepts",
     "Brand-focused visual direction",
     "Digital and print-ready formats",
     "Scalable designs for different uses",
     "Consistent identity across brand materials",
   ];
+
+  const items = useContentList("logo-design-section/trusted-ecommerce:1", items__d);
 
   return (
     <section
@@ -29,8 +34,11 @@ export function TrustedEcommerce() {
           >
             <div className="group relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.png"
-                alt="Logo Design Approach"
+                src={ct(
+                  "logo-design-section/trusted-ecommerce:2",
+                  "/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.png"
+                )}
+                alt={ct("logo-design-section/trusted-ecommerce:3", "Logo Design Approach")}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"
@@ -47,43 +55,36 @@ export function TrustedEcommerce() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
             className="lg:col-span-6 min-w-0 main-content"
           >
-            <h2
+            <HeadingTag
+              ck="logo-design-section/trusted-ecommerce:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                LOGO DESIGN
-              </span>{" "}
-              APPROACH
-            </h2>
+              >{ct("logo-design-section/trusted-ecommerce:5", "LOGO DESIGN")}</span>{" "}{ct("logo-design-section/trusted-ecommerce:6", "APPROACH")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs focuses on creating original logo concepts that
-              reflect your brand direction and visual identity. Our process
-              considers your business style, audience, and platform requirements
-              to create designs that remain consistent across digital and print
-              applications.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "logo-design-section/trusted-ecommerce:7",
+              "Webnex Designs focuses on creating original logo concepts that reflect your brand direction and visual identity. Our process considers your business style, audience, and platform requirements to create designs that remain consistent across digital and print applications."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="logo-design-section/trusted-ecommerce:8"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Logo design includes:
-            </h3>
+              }}>{ct("logo-design-section/trusted-ecommerce:9", "Logo design includes:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">

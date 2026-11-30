@@ -3,6 +3,8 @@ import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 const heroMobileStyles = `
   @media (max-width: 768px) {
     .hero-lower-content { grid-template-columns: 1fr !important; gap: 32px !important; padding: 2rem 1rem 3rem !important; }
@@ -19,6 +21,7 @@ const heroMobileStyles = `
 `;
 
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const blue = "#2D7CFF";
 
@@ -67,7 +70,9 @@ export function Hero() {
             />
           </div>
 
-          <h1
+          <HeadingTag
+            ck="blockchain-development-section/hero:1"
+            tag="h1"
             style={{
               textTransform: "uppercase",
               fontWeight: 900,
@@ -81,10 +86,7 @@ export function Hero() {
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
-            }}
-          >
-            Blockchain Development Services
-          </h1>
+            }}>{ct("blockchain-development-section/hero:2", "Blockchain Development Services")}</HeadingTag>
 
           <p
             style={{
@@ -100,11 +102,10 @@ export function Hero() {
               position: "relative",
               zIndex: 2,
             }}
-          >
-            Blockchain development services in the USA focused on building
-            secure, transparent, and scalable blockchain solutions that support
-            different business and project requirements.
-          </p>
+          >{ct(
+            "blockchain-development-section/hero:3",
+            "Blockchain development services in the USA focused on building secure, transparent, and scalable blockchain solutions that support different business and project requirements."
+          )}</p>
 
           <div style={{ marginTop: "1.2rem", position: "relative", zIndex: 2 }}>
             <button
@@ -134,9 +135,7 @@ export function Hero() {
                   lineHeight: "22px",
                   color: "#000000",
                 }}
-              >
-                Get Started
-              </span>
+              >{ct("blockchain-development-section/hero:4", "Get Started")}</span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                 style={{
@@ -184,7 +183,9 @@ export function Hero() {
           }}
         >
           <div className="hero-text-block">
-            <h2
+            <HeadingTag
+              ck="blockchain-development-section/hero:5"
+              tag="h2"
               style={{
                 fontSize: "44px",
                 fontWeight: 900,
@@ -192,13 +193,9 @@ export function Hero() {
                 lineHeight: 1.4,
                 margin: 0,
                 fontFamily: "Boldonse, system-ui, sans-serif",
-              }}
-            >
-              <span style={{ color: blue }}>
-                Blockchain Development Services{" "}
-              </span>
-              in the USA
-            </h2>
+              }}>
+              <span style={{ color: blue }}>{ct("blockchain-development-section/hero:6", "Blockchain Development Services")}{" "}
+              </span>{ct("blockchain-development-section/hero:7", "in the USA")}</HeadingTag>
             <p
               style={{
                 color: "#fff",
@@ -207,12 +204,10 @@ export function Hero() {
                 marginTop: "1.5rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Webnex Designs provides blockchain development services in the USA
-              with a focus on security, transparency, and reliable digital
-              solutions. Every blockchain project is planned around the
-              business's purpose while maintaining a structured development
-              process from start to finish.{" "}
+            >{ct(
+              "blockchain-development-section/hero:8",
+              "Webnex Designs provides blockchain development services in the USA with a focus on security, transparency, and reliable digital solutions. Every blockchain project is planned around the business's purpose while maintaining a structured development process from start to finish."
+            )}{" "}
             </p>
 
             <p
@@ -223,14 +218,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Blockchain development at Webnex Designs brings together
-              blockchain architecture, smart contracts, decentralized
-              applications, digital assets, and secure transaction systems in
-              one place. From private blockchain networks to public blockchain
-              solutions, every project is developed with attention to
-              functionality, performance, and long-term usability.
-            </p>
+            >{ct(
+              "blockchain-development-section/hero:9",
+              "Blockchain development at Webnex Designs brings together blockchain architecture, smart contracts, decentralized applications, digital assets, and secure transaction systems in one place. From private blockchain networks to public blockchain solutions, every project is developed with attention to functionality, performance, and long-term usability."
+            )}</p>
             <p
               style={{
                 color: "#fff",
@@ -239,11 +230,10 @@ export function Hero() {
                 marginTop: "1.2rem",
                 fontFamily: "system-ui, sans-serif",
               }}
-            >
-              Each project follows a clear workflow with careful planning,
-              organized development, testing, and implementation to ensure every
-              stage supports the overall project goals.
-            </p>
+            >{ct(
+              "blockchain-development-section/hero:10",
+              "Each project follows a clear workflow with careful planning, organized development, testing, and implementation to ensure every stage supports the overall project goals."
+            )}</p>
           </div>
 
           <div
@@ -262,8 +252,14 @@ export function Hero() {
               }}
             >
               <Image
-                src="/Website/Blockchain Development/blockchain-development-company.webp"
-                alt="Blockchain Development Services"
+                src={ct(
+                  "blockchain-development-section/hero:11",
+                  "/Website/Blockchain Development/blockchain-development-company.webp"
+                )}
+                alt={ct(
+                  "blockchain-development-section/hero:12",
+                  "Blockchain Development Services"
+                )}
                 fill
                 priority
                 style={{ objectFit: "contain" }}
@@ -275,7 +271,7 @@ export function Hero() {
         <InquiryModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          packageName="Blockchain Strategy Call"
+          packageName={ct("blockchain-development-section/hero:13", "Blockchain Strategy Call")}
         />
       </main>
     </>

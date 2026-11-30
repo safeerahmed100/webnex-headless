@@ -99,6 +99,11 @@ function webnex_setup_checks() {
 		'Fill in the GitHub repository and access token below.',
 	);
 	$checks[] = array(
+		'' === webnex_site_dir_problem() && class_exists( 'ZipArchive' ),
+		'Website folder is set (publishing without FTP)',
+		'Set the website folder under "Publishing the website" below, and add the deploy key to GitHub.',
+	);
+	$checks[] = array(
 		function_exists( 'wp_mail_smtp' ) || defined( 'WPMS_PLUGIN_VER' ) || has_action( 'phpmailer_init' ),
 		'Email sending is set up (recommended)',
 		'Install "WP Mail SMTP" and connect your info@ mailbox so form emails reach your inbox instead of spam.',
@@ -189,6 +194,8 @@ function webnex_render_settings_page() {
 		</p>
 		<p class="description">Use this after changing things that aren't a page or post (Yoast settings, menus, categories) or if an automatic rebuild failed.</p>
 
+		<?php webnex_render_deploy_box(); ?>
+
 		<h2 style="margin-top:2em">Settings</h2>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'webnex_headless' ); ?>
@@ -207,13 +214,21 @@ function webnex_render_settings_page() {
 		</form>
 
 		<h2 style="margin-top:2em">Import the current website content</h2>
-		<p>Creates a WordPress page for every page of the website (same addresses), fills each page's Yoast SEO title and description and its FAQs, copies the Privacy, Terms and Cookies text, and sets up the homepage, blog page and permalinks. Pages you already have are kept.</p>
+		<p>Creates a WordPress page for every page of the website (same addresses) and fills in everything the website shows today: each page's text, links, lists and heading levels, its Yoast SEO title and description and its FAQs, plus the header, footer and pop-ups (on the "Site-wide content" page). It also copies the Privacy, Terms and Cookies text and sets up the homepage, blog page and permalinks. Fields you already changed are kept.</p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<?php wp_nonce_field( 'webnex_import' ); ?>
 			<input type="hidden" name="action" value="webnex_import">
 			<p><label><input type="checkbox" name="webnex_overwrite" value="1"> Overwrite SEO, FAQs and text I've already changed in WordPress</label></p>
 			<?php submit_button( 'Import website content', 'secondary', 'submit', false ); ?>
 		</form>
+		<?php if ( get_option( 'webnex_import_pending' ) ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:8px">
+				<?php wp_nonce_field( 'webnex_import' ); ?>
+				<input type="hidden" name="action" value="webnex_import_continue">
+				<?php submit_button( 'Continue import', 'primary', 'submit', false ); ?>
+				<span class="description">Some pages' content is still waiting to be filled in.</span>
+			</form>
+		<?php endif; ?>
 	</div>
 	<?php
 }

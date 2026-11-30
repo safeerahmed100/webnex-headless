@@ -3,7 +3,10 @@ import Image from "next/image";
 import React from "react";
 import { useRouter } from "next/navigation";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const router = useRouter();
   const blue = "#3A82F7";
 
@@ -78,7 +81,9 @@ export function Hero() {
           WEBNEX DESIGNS
         </h1> */}
 
-        <h2
+        <HeadingTag
+          ck="about-us-section/hero:1"
+          tag="h2"
           className="about-us-hero-subtitle"
           style={{
             textTransform: "uppercase",
@@ -91,10 +96,7 @@ export function Hero() {
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
             fontSize: "clamp(26px, 4vw, 52px)",
-          }}
-        >
-          ABOUT US
-        </h2>
+          }}>{ct("about-us-section/hero:2", "ABOUT US")}</HeadingTag>
 
         <p
           style={{
@@ -106,11 +108,10 @@ export function Hero() {
             margin: "1.5rem auto 1.5rem auto",
             padding: "0 1.5rem",
           }}
-        >
-          Webnex Designs was founded in 2018. Since then, the company has
-          focused on creative design and digital marketing, bringing together
-          branding, websites, marketing, and digital solutions under one name.
-        </p>
+        >{ct(
+          "about-us-section/hero:3",
+          "Webnex Designs was founded in 2018. Since then, the company has focused on creative design and digital marketing, bringing together branding, websites, marketing, and digital solutions under one name."
+        )}</p>
 
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -161,9 +162,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Schedule a Consultation
-            </span>
+            >{ct("about-us-section/hero:4", "Schedule a Consultation")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -223,7 +222,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div>
-          <h2
+          <HeadingTag
+            ck="about-us-section/hero:5"
+            tag="h2"
             className="about-us-section-title"
             style={{
               fontWeight: 900,
@@ -234,16 +235,14 @@ export function Hero() {
               margin: 0,
               fontFamily:
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-            }}
-          >
+            }}>
             <span
               style={{
                 color: " #fff",
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              About{" "}
+            >{ct("about-us-section/hero:6", "About")}{" "}
             </span>
             <span
               style={{
@@ -251,10 +250,8 @@ export function Hero() {
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Webnex Designs
-            </span>
-          </h2>
+            >{ct("about-us-section/hero:7", "Webnex Designs")}</span>
+          </HeadingTag>
           {/* <p
             style={{
               color: "#fff",
@@ -278,12 +275,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs is a creative and digital marketing company in the
-            USA. The brand brings together creativity, design, and digital
-            services under one name, with a simple and thoughtful approach to
-            every project.
-          </p>
+          >{ct(
+            "about-us-section/hero:8",
+            "Webnex Designs is a creative and digital marketing company in the USA. The brand brings together creativity, design, and digital services under one name, with a simple and thoughtful approach to every project."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -294,12 +289,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Since the beginning, Webnex Designs has been built on clear ideas,
-            consistency, and attention to detail. Every project reflects the
-            same approach, with a focus on design, creativity, and quality that
-            remains part of the brand today.
-          </p>
+          >{ct(
+            "about-us-section/hero:9",
+            "Since the beginning, Webnex Designs has been built on clear ideas, consistency, and attention to detail. Every project reflects the same approach, with a focus on design, creativity, and quality that remains part of the brand today."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -310,12 +303,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Over the years, the company has continued to refine its creative
-            process, making every stage of a project clear, organized, and easy
-            to manage. This approach keeps every project consistent while
-            allowing each brand to have its own unique identity.
-          </p>
+          >{ct(
+            "about-us-section/hero:10",
+            "Over the years, the company has continued to refine its creative process, making every stage of a project clear, organized, and easy to manage. This approach keeps every project consistent while allowing each brand to have its own unique identity."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -345,8 +336,8 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsAboutUs/24e1b5.gif"
-              alt="Neon animation"
+              src={ct("about-us-section/hero:11", "/Website/WebnexDesignsAboutUs/24e1b5.gif")}
+              alt={ct("about-us-section/hero:12", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}

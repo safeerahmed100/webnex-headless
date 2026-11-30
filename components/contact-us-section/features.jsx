@@ -1,14 +1,20 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Features() {
+  const ct = useCt();
   return (
     <section className="relative min-h-[80vh] text-white overflow-hidden">
       {/* Background GIF */}
       <div className="absolute inset-0 w-full h-full z-0">
         <Image
-          src="/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif"
-          alt="Digital Marketing Background"
+          src={ct(
+            "contact-us-section/features:1",
+            "/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif"
+          )}
+          alt={ct("contact-us-section/features:2", "Digital Marketing Background")}
           fill
           unoptimized
           priority
@@ -51,9 +57,9 @@ export function Features() {
                 "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
-            <span className="text-[white]">Our </span>
-            <span className="text-[#2D7CFF]"> Application Development </span>
-            <span className="text-[white]">Services</span>
+            <span className="text-[white]">{ct("contact-us-section/features:3", "Our ")}</span>
+            <span className="text-[#2D7CFF]">{ct("contact-us-section/features:4", " Application Development ")}</span>
+            <span className="text-[white]">{ct("contact-us-section/features:5", "Services")}</span>
           </p>
           {/* <p
             // className="uppercase text-[38px] md:text-[58px] leading-[1] tracking-tight"
@@ -69,88 +75,78 @@ export function Features() {
 
         <div className="space-y-10 md:space-y-12">
           <section>
-            <h3
+            <HeadingTag
+              ck="contact-us-section/features:6"
+              tag="h3"
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              iOS Mobile App Development
-            </h3>
-            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">
-              Our apps are designed and released in high quality, run perfectly
-              on all Apple devices, and ensure that your users have a smooth
-              experience.
-            </p>
+              }}>{ct("contact-us-section/features:7", "iOS Mobile App Development")}</HeadingTag>
+            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
+              "contact-us-section/features:8",
+              "Our apps are designed and released in high quality, run perfectly on all Apple devices, and ensure that your users have a smooth experience."
+            )}</p>
           </section>
 
           <section>
-            <h3
+            <HeadingTag
+              ck="contact-us-section/features:9"
+              tag="h3"
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Android App Development
-            </h3>
-            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">
-              Being one of the top Android mobile app development firms in
-              Orlando, we provide secure, reliable, and scalable applications
-              aimed at capturing audiences and improving performance.
-            </p>
+              }}>{ct("contact-us-section/features:10", "Android App Development")}</HeadingTag>
+            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
+              "contact-us-section/features:11",
+              "Being one of the top Android mobile app development firms in Orlando, we provide secure, reliable, and scalable applications aimed at capturing audiences and improving performance."
+            )}</p>
           </section>
 
           <section>
-            <h3
+            <HeadingTag
+              ck="contact-us-section/features:12"
+              tag="h3"
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Cross-Platform Development
-            </h3>
-            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">
-              Extend your presence using cross-platform solutions that deliver a
-              consistent experience on both iOS and Android while saving time
-              and costs.
-            </p>
+              }}>{ct("contact-us-section/features:13", "Cross-Platform Development")}</HeadingTag>
+            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
+              "contact-us-section/features:14",
+              "Extend your presence using cross-platform solutions that deliver a consistent experience on both iOS and Android while saving time and costs."
+            )}</p>
           </section>
 
           <section>
-            <h3
+            <HeadingTag
+              ck="contact-us-section/features:15"
+              tag="h3"
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Enterprise Mobile Apps
-            </h3>
-            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">
-              Our talent lies in streamlining workflows and improving customer
-              interaction and productivity with enterprise-scale applications
-              for organizations.
-            </p>
+              }}>{ct("contact-us-section/features:16", "Enterprise Mobile Apps")}</HeadingTag>
+            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
+              "contact-us-section/features:17",
+              "Our talent lies in streamlining workflows and improving customer interaction and productivity with enterprise-scale applications for organizations."
+            )}</p>
           </section>
 
           <section>
-            <h3
+            <HeadingTag
+              ck="contact-us-section/features:18"
+              tag="h3"
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              UI/UX Design for Apps
-            </h3>
-            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">
-              Our design team creates user-friendly interfaces and easy
-              navigation to give your users a pleasant and interactive
-              experience.
-            </p>
+              }}>{ct("contact-us-section/features:19", "UI/UX Design for Apps")}</HeadingTag>
+            <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
+              "contact-us-section/features:20",
+              "Our design team creates user-friendly interfaces and easy navigation to give your users a pleasant and interactive experience."
+            )}</p>
           </section>
           {/* <section>
             <h3

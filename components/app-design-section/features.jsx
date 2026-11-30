@@ -1,6 +1,7 @@
 "use client";
-
 import { motion } from "framer-motion";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const steps = [
   {
@@ -353,6 +354,7 @@ const timelineCSS = `
 `;
 
 export function Features() {
+  const ct = useCt();
   return (
     <>
       <style>{timelineCSS}</style>
@@ -367,20 +369,19 @@ export function Features() {
             transition={{ duration: 0.5 }}
           >
             <div className="pw-badge-dot" />
-            <span>Step-By-Step Workflow</span>
+            <span>{ct("app-design-section/features:1", "Step-By-Step Workflow")}</span>
           </motion.div>
 
-          <motion.h2
+          <HeadingTag
+            ck="app-design-section/features:2"
+            tag="h2"
+            animated
             className="pw-title"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-          >
-            Our <span className="pw-title-gradient">Mobile App Design</span>
-            <br />
-            Process
-          </motion.h2>
+            transition={{ duration: 0.7, delay: 0.1 }}>{ct("app-design-section/features:3", "Our ")}<span className="pw-title-gradient">{ct("app-design-section/features:4", "Mobile App Design")}</span>
+            <br />{ct("app-design-section/features:5", "Process")}</HeadingTag>
 
           <motion.p
             className="pw-subtitle"
@@ -388,9 +389,10 @@ export function Features() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            A structured UI/UX design process to transform app ideas into intuitive mobile experiences.
-          </motion.p>
+          >{ct(
+            "app-design-section/features:6",
+            "A structured UI/UX design process to transform app ideas into intuitive mobile experiences."
+          )}</motion.p>
         </div>
 
         {/* ── Timeline ── */}
@@ -453,11 +455,10 @@ export function Features() {
                         <div
                           className="pw-card-tag-dot"
                           style={{ background: step.color }}
-                        />
-                        Step {step.number}
+                        />{ct("app-design-section/features:7", "Step ")}{step.number}
                       </div>
 
-                      <h3 className="pw-card-title">{step.title}</h3>
+                      <HeadingTag ck="app-design-section/features:8" tag="h3" className="pw-card-title">{step.title}</HeadingTag>
                       <p className="pw-card-desc">{step.description}</p>
                     </div>
                   </div>

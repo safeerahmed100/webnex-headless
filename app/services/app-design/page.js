@@ -24,6 +24,9 @@ import { CTA } from "@/components/app-design-section/cta";
 import { getSeoMetadata } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Mobile App UI/UX / App Design Services | Webnex Designs",
   description:
@@ -40,22 +43,25 @@ export async function generateMetadata() {
 }
 
 export default async function AppDesignPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   return (
-    <div className="min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <AgencyIntro />
-        <DesignSolutions />
-        <ResponsiveUIUX />
-        <Features />
-        <MobileAppDesignTrends />
-        <DevelopingDesigns />
-        <Experience />
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <AgencyIntro />
+          <DesignSolutions />
+          <ResponsiveUIUX />
+          <Features />
+          <MobileAppDesignTrends />
+          <DevelopingDesigns />
+          <Experience />
+          <CTA />
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

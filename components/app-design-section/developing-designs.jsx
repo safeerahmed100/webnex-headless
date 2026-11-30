@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function DevelopingDesigns() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function DevelopingDesigns() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsAppDesignServices/354979522c01244af92ca7b0f9a57b24.gif"
-                alt="Developing Designs That Work"
+                src={ct(
+                  "app-design-section/developing-designs:1",
+                  "/Website/WebnexDesignsAppDesignServices/354979522c01244af92ca7b0f9a57b24.gif"
+                )}
+                alt={ct("app-design-section/developing-designs:2", "Developing Designs That Work")}
                 fill
                 priority
                 sizes="(min-width:1024px) 400px, 100vw"
@@ -26,27 +32,21 @@ export function DevelopingDesigns() {
 
           {/* RIGHT: Text Content */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="app-design-section/developing-designs:3"
+              tag="h2"
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">Mobile App Design</span> by
-              Webnex Designs
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("app-design-section/developing-designs:4", "Mobile App Design")}</span>{ct("app-design-section/developing-designs:5", " by Webnex Designs")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              Webnex Designs provides mobile app design services in the USA for
-              businesses, startups, and custom digital products. Every project
-              follows a clear design process with attention to layout,
-              navigation, functionality, and visual consistency. From the first
-              screen to the final design, each mobile app is created to match
-              the purpose of the project while maintaining a simple and
-              organized user experience.
-            </p>
+            <p className="text-[#fff] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "app-design-section/developing-designs:6",
+              "Webnex Designs provides mobile app design services in the USA for businesses, startups, and custom digital products. Every project follows a clear design process with attention to layout, navigation, functionality, and visual consistency. From the first screen to the final design, each mobile app is created to match the purpose of the project while maintaining a simple and organized user experience."
+            )}</p>
           </div>
         </div>
       </div>

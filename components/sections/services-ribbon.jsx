@@ -1,9 +1,10 @@
 "use client";
-
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-const services = [
+import { useContentList } from "@/components/content/content-provider";
+
+const services__d = [
   "Logo Design",
   "Website Development",
   "App Design & Development",
@@ -17,6 +18,7 @@ const services = [
 ];
 
 export function ServicesRibbon() {
+  const services = useContentList("sections/services-ribbon:1", services__d);
   const containerRef = useRef(null);
 
   // Track the scroll position relative to this container entering & leaving the viewport

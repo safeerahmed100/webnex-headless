@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsCopywritingServices/4b85fd95-d3eb-423e-9be8-9d4c78e4d874.png"
-                alt="Website Copywriting Services"
+                src={ct(
+                  "copywriting-section/prototype-design:1",
+                  "/Website/WebnexDesignsCopywritingServices/4b85fd95-d3eb-423e-9be8-9d4c78e4d874.png"
+                )}
+                alt={ct("copywriting-section/prototype-design:2", "Website Copywriting Services")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,46 +32,44 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="copywriting-section/prototype-design:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBSITE COPYWRITING
-              </span>{" "}
-              SERVICES
-            </h2>
+              >{ct("copywriting-section/prototype-design:4", "WEBSITE COPYWRITING")}</span>{" "}{ct("copywriting-section/prototype-design:5", "SERVICES")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs creates website copy that helps visitors understand
-              your business and services. We focus on clear structure, simple
-              language, and content that represents your brand professionally.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "copywriting-section/prototype-design:6",
+              "Webnex Designs creates website copy that helps visitors understand your business and services. We focus on clear structure, simple language, and content that represents your brand professionally."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="copywriting-section/prototype-design:7"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Our website copywriting includes:
-            </h3>
+              }}>{ct(
+              "copywriting-section/prototype-design:8",
+              "Our website copywriting includes:"
+            )}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
               {[
-                "Homepage content",
+                ct("copywriting-section/prototype-design:9", "Homepage content"),
                 "Service and product pages",
                 "Landing page content",
                 "About page writing",
@@ -97,10 +101,10 @@ export function PrototypeDesign() {
               ))}
             </div>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">
-              Each page is created to maintain a consistent message and provide
-              clear information about your business.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px]">{ct(
+              "copywriting-section/prototype-design:10",
+              "Each page is created to maintain a consistent message and provide clear information about your business."
+            )}</p>
           </div>
         </div>
       </div>

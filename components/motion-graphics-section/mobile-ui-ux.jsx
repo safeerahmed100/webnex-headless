@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,25 +15,25 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="motion-graphics-section/mobile-ui-ux:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               {" "}
               {/* Types of Digital{" "} */}
-              <span className="text-[#fff]"> Why Choose </span>
-              <span className="text-[#2D7CFF]">Webnex Designs? </span>
-            </h2>
+              <span className="text-[#fff]">{ct("motion-graphics-section/mobile-ui-ux:2", " Why Choose ")}</span>
+              <span className="text-[#2D7CFF]">{ct("motion-graphics-section/mobile-ui-ux:3", "Webnex Designs? ")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              By selecting Webnex Designs, you are not merely purchasing design,
-              but the strategy, creativity, and implementation that will yield
-              results. Here's what sets us apart:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "motion-graphics-section/mobile-ui-ux:4",
+              "By selecting Webnex Designs, you are not merely purchasing design, but the strategy, creativity, and implementation that will yield results. Here's what sets us apart:"
+            )}</p>
 
             {/* WE USE Label */}
             {/* <h3
@@ -65,14 +68,13 @@ export function MobileUIUX() {
                   <span
                     className="text-white text-[18px] md:text-[20px]  font-semibold"
                     style={{ marginLeft: "5px", fontWeight: 800 }}
-                  >
-                    Flexible solutions:
-                    <span
+                  >{ct("motion-graphics-section/mobile-ui-ux:5", "Flexible solutions:")}<span
                       className="text-white text-[18px] md:text-[20px] font-semibold"
                       style={{ fontWeight: 400 }}
-                    >
-                      We tailor each piece of collateral to your requirements.
-                    </span>
+                    >{ct(
+                      "motion-graphics-section/mobile-ui-ux:6",
+                      "We tailor each piece of collateral to your requirements."
+                    )}</span>
                   </span>
                 </div>
               </div>
@@ -96,15 +98,13 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Best in the creative world:
-                  <span
+                >{ct("motion-graphics-section/mobile-ui-ux:7", "Best in the creative world:")}<span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
-                  >
-                    Our designers do not rely on templates; they come up with
-                    something new and original.
-                  </span>
+                  >{ct(
+                    "motion-graphics-section/mobile-ui-ux:8",
+                    "Our designers do not rely on templates; they come up with something new and original."
+                  )}</span>
                 </span>
               </div>
               <div
@@ -127,15 +127,13 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Brand consistency:
-                  <span
+                >{ct("motion-graphics-section/mobile-ui-ux:9", "Brand consistency:")}<span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
-                  >
-                    We ensure that your brand voice and visuals are consistent
-                    across all platforms.
-                  </span>
+                  >{ct(
+                    "motion-graphics-section/mobile-ui-ux:10",
+                    "We ensure that your brand voice and visuals are consistent across all platforms."
+                  )}</span>
                 </span>
               </div>
               <div
@@ -158,15 +156,13 @@ export function MobileUIUX() {
                 <span
                   className="text-white text-[18px] md:text-[20px]  font-semibold"
                   style={{ marginLeft: "5px", fontWeight: 800 }}
-                >
-                  Results-oriented:
-                  <span
+                >{ct("motion-graphics-section/mobile-ui-ux:11", "Results-oriented:")}<span
                     className="text-white text-[18px] md:text-[20px] font-semibold"
                     style={{ fontWeight: 400 }}
-                  >
-                    Each design is developed based on the ultimate objective –
-                    brand awareness, lead generation, or customer engagement.
-                  </span>
+                  >{ct(
+                    "motion-graphics-section/mobile-ui-ux:12",
+                    "Each design is developed based on the ultimate objective – brand awareness, lead generation, or customer engagement."
+                  )}</span>
                 </span>
               </div>
               {/* <div
@@ -207,8 +203,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMarketingCollateral/Group.png"
-                alt="Mobile App UI/UX Design"
+                src={ct(
+                  "motion-graphics-section/mobile-ui-ux:13",
+                  "/Website/WebnexDesignsMarketingCollateral/Group.png"
+                )}
+                alt={ct("motion-graphics-section/mobile-ui-ux:14", "Mobile App UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

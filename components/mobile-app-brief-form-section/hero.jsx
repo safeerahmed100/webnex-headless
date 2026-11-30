@@ -5,7 +5,10 @@ import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 import { formEndpoint } from "@/lib/forms";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export default function Hero() {
+  const ct = useCt();
   const blue = "#3A82F7";
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -269,7 +272,9 @@ export default function Hero() {
           />
         </div>
 
-        <h2
+        <HeadingTag
+          ck="mobile-app-brief-form-section/hero:1"
+          tag="h2"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -281,10 +286,7 @@ export default function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Mobile App Brief
-        </h2>
+          }}>{ct("mobile-app-brief-form-section/hero:2", "Mobile App Brief")}</HeadingTag>
 
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -335,9 +337,7 @@ export default function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("mobile-app-brief-form-section/hero:3", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -462,10 +462,8 @@ export default function Hero() {
                   fontWeight: 900,
                   textTransform: "uppercase",
                 }}
-              >
-                Company Foundation
-              </div>
-              <div style={{ fontSize: 12, opacity: 0.8 }}>Step 1</div>
+              >{ct("mobile-app-brief-form-section/hero:4", "Company Foundation")}</div>
+              <div style={{ fontSize: 12, opacity: 0.8 }}>{ct("mobile-app-brief-form-section/hero:5", "Step 1")}</div>
             </div>
           </div>
 
@@ -535,10 +533,8 @@ export default function Hero() {
                   fontWeight: 900,
                   textTransform: "uppercase",
                 }}
-              >
-                App Requirements
-              </div>
-              <div style={{ fontSize: 12, opacity: 0.8 }}>Step 2</div>
+              >{ct("mobile-app-brief-form-section/hero:6", "App Requirements")}</div>
+              <div style={{ fontSize: 12, opacity: 0.8 }}>{ct("mobile-app-brief-form-section/hero:7", "Step 2")}</div>
             </div>
           </div>
         </div>
@@ -559,7 +555,9 @@ export default function Hero() {
             }}
           >
             <div style={{ textAlign: "center", marginBottom: 18 }}>
-              <h3
+              <HeadingTag
+                ck="mobile-app-brief-form-section/hero:8"
+                tag="h3"
                 className="website-brief-title"
                 style={{
                   margin: 0,
@@ -569,10 +567,7 @@ export default function Hero() {
                   fontWeight: 900,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                }}
-              >
-                Company Foundation
-              </h3>
+                }}>{ct("mobile-app-brief-form-section/hero:9", "Company Foundation")}</HeadingTag>
               <p
                 className="website-brief-subtitle"
                 style={{
@@ -581,9 +576,10 @@ export default function Hero() {
                   fontSize: 14,
                   lineHeight: 1.5,
                 }}
-              >
-                Let's understand your brand's core identity
-              </p>
+              >{ct(
+                "mobile-app-brief-form-section/hero:10",
+                "Let's understand your brand's core identity"
+              )}</p>
             </div>
 
             <form onSubmit={(e) => e.preventDefault()}>
@@ -608,13 +604,11 @@ export default function Hero() {
                       color: "#fff",
                       lineHeight: 1.4,
                     }}
-                  >
-                    FIRST NAME
-                  </label>
+                  >{ct("mobile-app-brief-form-section/hero:11", "FIRST NAME")}</label>
                   <input
                     id="firstName"
                     name="firstName"
-                    placeholder="Your First Name"
+                    placeholder={ct("mobile-app-brief-form-section/hero:12", "Your First Name")}
                     style={inputStyle}
                     type="text"
                     autoComplete="given-name"
@@ -634,13 +628,11 @@ export default function Hero() {
                       color: "#fff",
                       lineHeight: 1.4,
                     }}
-                  >
-                    LAST NAME
-                  </label>
+                  >{ct("mobile-app-brief-form-section/hero:13", "LAST NAME")}</label>
                   <input
                     id="lastName"
                     name="lastName"
-                    placeholder="Your Last Name"
+                    placeholder={ct("mobile-app-brief-form-section/hero:14", "Your Last Name")}
                     style={inputStyle}
                     type="text"
                     autoComplete="family-name"
@@ -663,13 +655,11 @@ export default function Hero() {
                     color: "#fff",
                     lineHeight: 1.4,
                   }}
-                >
-                  COMPANY EMAIL
-                </label>
+                >{ct("mobile-app-brief-form-section/hero:15", "COMPANY EMAIL")}</label>
                 <input
                   id="businessEmail"
                   name="businessEmail"
-                  placeholder="your.email@example.com"
+                  placeholder={ct("mobile-app-brief-form-section/hero:16", "your.email@example.com")}
                   style={inputStyle}
                   type="email"
                   autoComplete="email"
@@ -701,13 +691,11 @@ export default function Hero() {
                       color: "#fff",
                       lineHeight: 1.4,
                     }}
-                  >
-                    PHONE NUMBER
-                  </label>
+                  >{ct("mobile-app-brief-form-section/hero:17", "PHONE NUMBER")}</label>
                   <input
                     id="phone"
                     name="phone"
-                    placeholder="+1 (555) 000-0000"
+                    placeholder={ct("mobile-app-brief-form-section/hero:18", "+1 (555) 000-0000")}
                     style={inputStyle}
                     type="tel"
                     autoComplete="tel"
@@ -727,13 +715,11 @@ export default function Hero() {
                       color: "#fff",
                       lineHeight: 1.4,
                     }}
-                  >
-                    COMPANY NAME
-                  </label>
+                  >{ct("mobile-app-brief-form-section/hero:19", "COMPANY NAME")}</label>
                   <input
                     id="company"
                     name="company"
-                    placeholder="Your Amazing Company Name"
+                    placeholder={ct("mobile-app-brief-form-section/hero:20", "Your Amazing Company Name")}
                     style={inputStyle}
                     type="text"
                     value={company}
@@ -754,13 +740,14 @@ export default function Hero() {
                     color: "#fff",
                     lineHeight: 1.4,
                   }}
-                >
-                  INDUSTRY/SECTOR
-                </label>
+                >{ct("mobile-app-brief-form-section/hero:21", "INDUSTRY/SECTOR")}</label>
                 <input
                   id="industry"
                   name="industry"
-                  placeholder="Technology, Healthcare, Finance, etc."
+                  placeholder={ct(
+                    "mobile-app-brief-form-section/hero:22",
+                    "Technology, Healthcare, Finance, etc."
+                  )}
                   style={inputStyle}
                   type="text"
                   value={industry}
@@ -790,9 +777,7 @@ export default function Hero() {
                     boxShadow:
                       "inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.45)",
                   }}
-                >
-                  CONTINUE
-                </button>
+                >{ct("mobile-app-brief-form-section/hero:23", "CONTINUE")}</button>
               </div>
             </form>
             <style jsx>{`
@@ -821,7 +806,9 @@ export default function Hero() {
             }}
           >
             <div style={{ textAlign: "center", marginBottom: 18 }}>
-              <h3
+              <HeadingTag
+                ck="mobile-app-brief-form-section/hero:24"
+                tag="h3"
                 className="website-brief-title"
                 style={{
                   margin: 0,
@@ -831,10 +818,7 @@ export default function Hero() {
                   fontWeight: 900,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                }}
-              >
-                APP REQUIREMENTS
-              </h3>
+                }}>{ct("mobile-app-brief-form-section/hero:25", "APP REQUIREMENTS")}</HeadingTag>
               <p
                 className="website-brief-subtitle"
                 style={{
@@ -843,9 +827,10 @@ export default function Hero() {
                   fontSize: 14,
                   lineHeight: 1.5,
                 }}
-              >
-                Tell us about your mobile app needs
-              </p>
+              >{ct(
+                "mobile-app-brief-form-section/hero:26",
+                "Tell us about your mobile app needs"
+              )}</p>
             </div>
 
             <form onSubmit={(e) => e.preventDefault()}>
@@ -861,13 +846,17 @@ export default function Hero() {
                     color: "#fff",
                     lineHeight: 1.4,
                   }}
-                >
-                  WHAT TYPE OF MOBILE APP DO YOU NEED?
-                </label>
+                >{ct(
+                  "mobile-app-brief-form-section/hero:27",
+                  "WHAT TYPE OF MOBILE APP DO YOU NEED?"
+                )}</label>
                 <input
                   id="appType"
                   name="appType"
-                  placeholder="e.g., iOS, Android, Hybrid, Web App"
+                  placeholder={ct(
+                    "mobile-app-brief-form-section/hero:28",
+                    "e.g., iOS, Android, Hybrid, Web App"
+                  )}
                   style={inputStyle}
                   type="text"
                   value={appType}
@@ -887,14 +876,18 @@ export default function Hero() {
                     color: "#fff",
                     lineHeight: 1.4,
                   }}
-                >
-                  WHAT IS THE MAIN PURPOSE OR GOAL OF YOUR APP?
-                </label>
+                >{ct(
+                  "mobile-app-brief-form-section/hero:29",
+                  "WHAT IS THE MAIN PURPOSE OR GOAL OF YOUR APP?"
+                )}</label>
                 <textarea
                   id="appPurpose"
                   name="appPurpose"
                   rows={4}
-                  placeholder="Describe the core function or value your app provides."
+                  placeholder={ct(
+                    "mobile-app-brief-form-section/hero:30",
+                    "Describe the core function or value your app provides."
+                  )}
                   value={appPurpose}
                   onChange={(e) => setAppPurpose(e.target.value)}
                   style={{
@@ -919,14 +912,18 @@ export default function Hero() {
                     color: "#fff",
                     lineHeight: 1.4,
                   }}
-                >
-                  DO YOU HAVE ANY DESIGN OR BRANDING MATERIALS?
-                </label>
+                >{ct(
+                  "mobile-app-brief-form-section/hero:31",
+                  "DO YOU HAVE ANY DESIGN OR BRANDING MATERIALS?"
+                )}</label>
                 <textarea
                   id="designMaterials"
                   name="designMaterials"
                   rows={4}
-                  placeholder="List or describe any existing materials."
+                  placeholder={ct(
+                    "mobile-app-brief-form-section/hero:32",
+                    "List or describe any existing materials."
+                  )}
                   value={designMaterials}
                   onChange={(e) => setDesignMaterials(e.target.value)}
                   style={{
@@ -951,14 +948,18 @@ export default function Hero() {
                     color: "#fff",
                     lineHeight: 1.4,
                   }}
-                >
-                  WHAT FEATURES DO YOU WANT IN YOUR APP?
-                </label>
+                >{ct(
+                  "mobile-app-brief-form-section/hero:33",
+                  "WHAT FEATURES DO YOU WANT IN YOUR APP?"
+                )}</label>
                 <textarea
                   id="appFeatures"
                   name="appFeatures"
                   rows={4}
-                  placeholder="List the main features (e.g., login, payments, push notifications, chat, etc.)"
+                  placeholder={ct(
+                    "mobile-app-brief-form-section/hero:34",
+                    "List the main features (e.g., login, payments, push notifications, chat, etc.)"
+                  )}
                   value={appFeatures}
                   onChange={(e) => setAppFeatures(e.target.value)}
                   style={{
@@ -992,13 +993,11 @@ export default function Hero() {
                       color: "#fff",
                       lineHeight: 1.4,
                     }}
-                  >
-                    ESTIMATED BUDGET
-                  </label>
+                  >{ct("mobile-app-brief-form-section/hero:35", "ESTIMATED BUDGET")}</label>
                   <input
                     id="budget"
                     name="budget"
-                    placeholder="e.g., $5,000 - $10,000"
+                    placeholder={ct("mobile-app-brief-form-section/hero:36", "e.g., $5,000 - $10,000")}
                     style={inputStyle}
                     type="text"
                     value={budget}
@@ -1016,13 +1015,11 @@ export default function Hero() {
                       color: "#fff",
                       lineHeight: 1.4,
                     }}
-                  >
-                    EXPECTED TIMELINE
-                  </label>
+                  >{ct("mobile-app-brief-form-section/hero:37", "EXPECTED TIMELINE")}</label>
                   <input
                     id="timeline"
                     name="timeline"
-                    placeholder="E.g., 3 Months, ASAP"
+                    placeholder={ct("mobile-app-brief-form-section/hero:38", "E.g., 3 Months, ASAP")}
                     style={inputStyle}
                     type="text"
                     value={timeline}
@@ -1042,12 +1039,11 @@ export default function Hero() {
                     marginBottom: 8,
                   }}
                 >
-                  <label style={{ fontSize: 12, opacity: 0.8, color: "#fff" }}>
-                    UPLOAD REFERENCE FILES
-                  </label>
-                  <div style={{ fontSize: 12, opacity: 0.75 }}>
-                    Brand guidelines, content documents, or inspiration images
-                  </div>
+                  <label style={{ fontSize: 12, opacity: 0.8, color: "#fff" }}>{ct("mobile-app-brief-form-section/hero:39", "UPLOAD REFERENCE FILES")}</label>
+                  <div style={{ fontSize: 12, opacity: 0.75 }}>{ct(
+                    "mobile-app-brief-form-section/hero:40",
+                    "Brand guidelines, content documents, or inspiration images"
+                  )}</div>
                 </div>
 
                 <div
@@ -1133,16 +1129,10 @@ export default function Hero() {
                           letterSpacing: ".4px",
                           cursor: "pointer",
                         }}
-                      >
-                        UPLOAD FILE
-                      </button>
+                      >{ct("mobile-app-brief-form-section/hero:41", "UPLOAD FILE")}</button>
                     </div>
-                    <div style={{ fontSize: 12, opacity: 0.8 }}>
-                      or drag and drop
-                    </div>
-                    <div style={{ fontSize: 12, opacity: 0.9, marginTop: 4 }}>
-                      PNG, JPG, PDF UP TO 10MB EACH
-                    </div>
+                    <div style={{ fontSize: 12, opacity: 0.8 }}>{ct("mobile-app-brief-form-section/hero:42", "or drag and drop")}</div>
+                    <div style={{ fontSize: 12, opacity: 0.9, marginTop: 4 }}>{ct("mobile-app-brief-form-section/hero:43", "PNG, JPG, PDF UP TO 10MB EACH")}</div>
                   </div>
                   <input
                     id="project-files-input"
@@ -1174,9 +1164,7 @@ export default function Hero() {
                         textTransform: "uppercase",
                       }}
                     >
-                      ✓ {uploads.length} File{uploads.length !== 1 ? "s" : ""}{" "}
-                      Selected
-                    </div>
+                      ✓ {uploads.length}{ct("mobile-app-brief-form-section/hero:44", " File")}{uploads.length !== 1 ? ct("mobile-app-brief-form-section/hero:45", "s") : ""}{" "}{ct("mobile-app-brief-form-section/hero:46", "Selected")}</div>
                     <div style={{ fontSize: 12, opacity: 0.8 }}>
                       {uploads.map((file, idx) => (
                         <div
@@ -1194,8 +1182,7 @@ export default function Hero() {
                         >
                           <span>{file.name}</span>
                           <span style={{ opacity: 0.6 }}>
-                            {(file.size / 1024).toFixed(1)} KB
-                          </span>
+                            {(file.size / 1024).toFixed(1)}{ct("mobile-app-brief-form-section/hero:47", " KB")}</span>
                         </div>
                       ))}
                     </div>
@@ -1214,9 +1201,7 @@ export default function Hero() {
                         cursor: "pointer",
                         textTransform: "uppercase",
                       }}
-                    >
-                      Clear All
-                    </button>
+                    >{ct("mobile-app-brief-form-section/hero:48", "Clear All")}</button>
                   </div>
                 )}
               </div>
@@ -1283,9 +1268,7 @@ export default function Hero() {
                     textTransform: "uppercase",
                     cursor: "pointer",
                   }}
-                >
-                  BACK
-                </button>
+                >{ct("mobile-app-brief-form-section/hero:49", "BACK")}</button>
                 <button
                   type="button"
                   onClick={handleSubmit}
@@ -1309,7 +1292,7 @@ export default function Hero() {
                       "inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.45)",
                   }}
                 >
-                  {loading ? "SUBMITTING..." : "SUBMIT BRIEF"}
+                  {loading ? ct("mobile-app-brief-form-section/hero:50", "SUBMITTING...") : ct("mobile-app-brief-form-section/hero:51", "SUBMIT BRIEF")}
                 </button>
               </div>
             </form>
@@ -1328,7 +1311,7 @@ export default function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Strategy Call"
+        packageName={ct("mobile-app-brief-form-section/hero:52", "Strategy Call")}
       />
     </main>
   );

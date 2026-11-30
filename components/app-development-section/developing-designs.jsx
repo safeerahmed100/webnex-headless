@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function DevelopingDesigns() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,14 @@ export function DevelopingDesigns() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-2 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/Pngtre.png"
-                alt="Developing Designs That Work"
+                src={ct(
+                  "app-development-section/developing-designs:1",
+                  "/Website/WebnexDesignsSEOServices/Pngtre.png"
+                )}
+                alt={ct(
+                  "app-development-section/developing-designs:2",
+                  "Developing Designs That Work"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 400px, 100vw"
@@ -26,26 +35,23 @@ export function DevelopingDesigns() {
 
           {/* RIGHT: Text Content */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="app-development-section/developing-designs:3"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              {" "}
-              Best <span className="text-[#2D7CFF]">Local SEO </span>{" "}
-              <span className="text-[#fff]">Services</span>
-            </h2>
+              }}>
+              {" "}{ct("app-development-section/developing-designs:4", "Best ")}<span className="text-[#2D7CFF]">{ct("app-development-section/developing-designs:5", "Local SEO ")}</span>{" "}
+              <span className="text-[#fff]">{ct("app-development-section/developing-designs:6", "Services")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              The competition at the local level might be intense. Our superior
-              strategies deliver the best local SEO services to give you an
-              advantage and help your business shine in the market. These are
-              best suited to restaurants, clinics, fitness centers, property,
-              and stores that depend on local patrons.
-            </p>
+            <p className="text-[#D3D3D3] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "app-development-section/developing-designs:7",
+              "The competition at the local level might be intense. Our superior strategies deliver the best local SEO services to give you an advantage and help your business shine in the market. These are best suited to restaurants, clinics, fitness centers, property, and stores that depend on local patrons."
+            )}</p>
           </div>
         </div>
       </div>

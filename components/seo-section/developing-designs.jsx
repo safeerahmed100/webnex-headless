@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function DevelopingDesigns() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden seo-local-section"
@@ -14,8 +17,11 @@ export function DevelopingDesigns() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-2 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/Pngtre.png"
-                alt="Developing Designs That Work"
+                src={ct(
+                  "seo-section/developing-designs:1",
+                  "/Website/WebnexDesignsSEOServices/Pngtre.png"
+                )}
+                alt={ct("seo-section/developing-designs:2", "Developing Designs That Work")}
                 fill
                 priority
                 sizes="(min-width:1024px) 400px, 100vw"
@@ -26,27 +32,24 @@ export function DevelopingDesigns() {
 
           {/* RIGHT: Text Content */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="seo-section/developing-designs:3"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
+              }}>
               {" "}
-              <span className="text-[#2D7CFF]">SEO </span>{" "}
-              <span className="text-[#fff]">Services</span>
-            </h2>
+              <span className="text-[#2D7CFF]">{ct("seo-section/developing-designs:4", "SEO ")}</span>{" "}
+              <span className="text-[#fff]">{ct("seo-section/developing-designs:5", "Services")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">
-              Webnex Designs provides SEO services in the USA for businesses
-              across different industries. Services include local SEO, technical
-              SEO, on-page SEO, off-page SEO, keyword research, content
-              optimization, and website audits. Every SEO service is planned to
-              improve website structure, content organization, and search engine
-              performance.
-            </p>
+            <p className="text-[#fff] text-[15px] md:text-[16px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "seo-section/developing-designs:6",
+              "Webnex Designs provides SEO services in the USA for businesses across different industries. Services include local SEO, technical SEO, on-page SEO, off-page SEO, keyword research, content optimization, and website audits. Every SEO service is planned to improve website structure, content organization, and search engine performance."
+            )}</p>
           </div>
         </div>
       </div>

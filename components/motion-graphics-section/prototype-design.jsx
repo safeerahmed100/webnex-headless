@@ -1,14 +1,19 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "Explain complex ideas with simple visuals",
     "Increase brand awareness and recognition",
     "Capture attention on websites and social media",
     "Improve engagement across marketing campaigns",
     "Present your products and services more effectively",
   ];
+
+  const points = useContentList("motion-graphics-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -22,8 +27,11 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMotionGraphicsServices/adasd.png"
-                alt="Why Motion Graphics Matter"
+                src={ct(
+                  "motion-graphics-section/prototype-design:2",
+                  "/Website/WebnexDesignsMotionGraphicsServices/adasd.png"
+                )}
+                alt={ct("motion-graphics-section/prototype-design:3", "Why Motion Graphics Matter")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -34,37 +42,32 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="motion-graphics-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY{" "}
+              }}>{ct("motion-graphics-section/prototype-design:5", "WHY")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                MOTION GRAPHICS
-              </span>{" "}
-              MATTER
-            </h2>
+              >{ct("motion-graphics-section/prototype-design:6", "MOTION GRAPHICS")}</span>{" "}{ct("motion-graphics-section/prototype-design:7", "MATTER")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Motion graphics help businesses communicate ideas quickly and keep
-              audiences engaged. Animated visuals make it easier to explain
-              products, services, and messages in a way that is clear,
-              memorable, and easy to understand.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "motion-graphics-section/prototype-design:8",
+              "Motion graphics help businesses communicate ideas quickly and keep audiences engaged. Animated visuals make it easier to explain products, services, and messages in a way that is clear, memorable, and easy to understand."
+            )}</p>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">
-              Professional motion graphics can help you:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">{ct(
+              "motion-graphics-section/prototype-design:9",
+              "Professional motion graphics can help you:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -92,14 +95,14 @@ export function PrototypeDesign() {
             </div>
 
             {/* Bottom Note */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">
-              Our{" "}
-              <span style={{ color: "#2D7CFF", fontWeight: 800 }}>
-                motion graphics services in the USA
-              </span>{" "}
-              help businesses create professional animated content that connects
-              with customers and supports their marketing goals.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">{ct("motion-graphics-section/prototype-design:10", "Our")}{" "}
+              <span style={{ color: "#2D7CFF", fontWeight: 800 }}>{ct(
+                "motion-graphics-section/prototype-design:11",
+                "motion graphics services in the USA"
+              )}</span>{" "}{ct(
+              "motion-graphics-section/prototype-design:12",
+              "help businesses create professional animated content that connects with customers and supports their marketing goals."
+            )}</p>
           </div>
         </div>
       </div>

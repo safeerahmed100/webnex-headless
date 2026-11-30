@@ -4,7 +4,12 @@ import React from "react";
 
 
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+
+
 export function Hero() {
+  const ct = useCt();
   const blue = "#3A82F7";
 
   return (
@@ -62,7 +67,9 @@ export function Hero() {
           />
         </div>
 
-        <h2
+        <HeadingTag
+          ck="portfolio-section/hero:1"
+          tag="h2"
           className="portfolio-hero-subtitle"
           style={{
             textTransform: "uppercase",
@@ -75,10 +82,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Portfolio
-        </h2>
+          }}>{ct("portfolio-section/hero:2", "Portfolio")}</HeadingTag>
 
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -128,9 +132,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              View Our Work
-            </span>
+            >{ct("portfolio-section/hero:3", "View Our Work")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{

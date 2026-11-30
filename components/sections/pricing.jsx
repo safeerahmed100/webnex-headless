@@ -1,11 +1,12 @@
 "use client";
-
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { packagesData } from "@/lib/packagesData";
+import { packagesData as packagesData__d } from "@/lib/packagesData";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
-const serviceCategories = [
+import { HeadingTag, useContentList, useCt, useContentListGroup } from "@/components/content/content-provider";
+
+const serviceCategories__d = [
   { id: "logo", name: "Logo Design" },
   { id: "website", name: "Website Design" },
   { id: "ecommerce", name: "E-Commerce" },
@@ -74,6 +75,7 @@ function GridBg() {
 const INITIAL_FEATURE_COUNT = 5;
 
 function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeService }) {
+  const ct = useCt();
   const [expanded, setExpanded] = useState(false);
   let displayPrice = pkg.price;
   let originalPrice = null;
@@ -182,23 +184,24 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
           fontSize: "11px", fontWeight: 700, letterSpacing: "1px",
           fontFamily: "Inter, sans-serif", textTransform: "uppercase",
           boxShadow: "0 4px 12px rgba(58,130,247,0.35)",
-        }}>
-          ★ POPULAR
-        </div>
+        }}>{ct("sections/pricing:2", "★ POPULAR")}</div>
       )}
 
       {/* Package name */}
-      <h3 style={{
-        color: "#FFFFFF",
-        fontFamily: "Boldonse, sans-serif",
-        fontSize: "clamp(13px, 1.15vw, 17px)",
-        fontWeight: 400,
-        marginBottom: "6px",
-        marginTop: pkg.highlighted ? "26px" : "0",
-        lineHeight: 1.25,
-      }}>
+      <HeadingTag
+        ck="sections/pricing:3"
+        tag="h3"
+        style={{
+          color: "#FFFFFF",
+          fontFamily: "Boldonse, sans-serif",
+          fontSize: "clamp(13px, 1.15vw, 17px)",
+          fontWeight: 400,
+          marginBottom: "6px",
+          marginTop: pkg.highlighted ? "26px" : "0",
+          lineHeight: 1.25,
+        }}>
         {pkg.name}
-      </h3>
+      </HeadingTag>
 
       {/* Description */}
       <p style={{
@@ -348,7 +351,7 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
                 >
                   <path d="M3 6l5 5 5-5" stroke="#3A82F7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-                {expanded ? "Show less" : `See ${hiddenCount} more feature${hiddenCount > 1 ? "s" : ""}`}
+                {expanded ? ct("sections/pricing:4", "Show less") : `See ${hiddenCount} more feature${hiddenCount > 1 ? "s" : ""}`}
               </button>
             )}
           </>
@@ -402,9 +405,7 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
             color: "#000000",
             paddingLeft: "8px",
           }}
-        >
-          Get Now
-        </span>
+        >{ct("sections/pricing:5", "Get Now")}</span>
         <div
           className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
           style={{
@@ -454,6 +455,9 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
 
 /* ── Main Pricing Section ───────────────────────────── */
 export function Pricing() {
+  const packagesData = useContentListGroup("lib/packagesData:1", packagesData__d);
+  const ct = useCt();
+  const serviceCategories = useContentList("sections/pricing:1", serviceCategories__d);
   const [activeService, setActiveService] = useState("logo");
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -533,28 +537,25 @@ export function Pricing() {
                   display: "inline-block", width: "28px", height: "2px",
                   background: "linear-gradient(90deg,#3A82F7,#FFFFFF)",
                   borderRadius: "2px", verticalAlign: "middle",
-                }}/>
-                OUR PRICING
-              </p>
-              <h2 style={{
-                fontFamily: "Boldonse, sans-serif",
-                fontSize: "clamp(32px, 5vw, 64px)",
-                fontWeight: 400,
-                color: "#FFFFFF",
-                margin: 0,
-                lineHeight: 1.1,
-              }}>
-                Start With{" "}
+                }}/>{ct("sections/pricing:6", "OUR PRICING")}</p>
+              <HeadingTag
+                ck="sections/pricing:7"
+                tag="h2"
+                style={{
+                  fontFamily: "Boldonse, sans-serif",
+                  fontSize: "clamp(32px, 5vw, 64px)",
+                  fontWeight: 400,
+                  color: "#FFFFFF",
+                  margin: 0,
+                  lineHeight: 1.1,
+                }}>{ct("sections/pricing:8", "Start With")}{" "}
                 <span style={{
                   background: "linear-gradient(135deg, #3A82F7 0%, #FFFFFF 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
-                }}>
-                  Affordable
-                </span>
-                {" "}Price
-              </h2>
+                }}>{ct("sections/pricing:9", "Affordable")}</span>
+                {" "}{ct("sections/pricing:10", "Price")}</HeadingTag>
             </div>
 
             {/* Animated "Save 10%" pill */}
@@ -583,9 +584,7 @@ export function Pricing() {
                   </linearGradient>
                 </defs>
               </svg>
-              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "#FFFFFF" }}>
-                Save 10% on all packages
-              </span>
+              <span style={{ fontFamily: "Inter, sans-serif", fontSize: "14px", fontWeight: 700, color: "#FFFFFF" }}>{ct("sections/pricing:11", "Save 10% on all packages")}</span>
             </motion.div>
           </motion.div>
 
@@ -654,10 +653,10 @@ export function Pricing() {
                 style={{ display: "flex", justifyContent: "center", gap: "8px", marginBottom: "32px", flexWrap: "wrap" }}
               >
                 {[
-                  { id: "monthly", label: "Monthly" },
-                  { id: "Quarterly", label: "Quarterly (15% off)" },
-                  { id: "Bi-Annual", label: "Bi-Annual (25% off)" },
-                  { id: "Annual", label: "Annual (33% off)" },
+                  { id: "monthly", label: ct("sections/pricing:12", "Monthly") },
+                  { id: "Quarterly", label: ct("sections/pricing:13", "Quarterly (15% off)") },
+                  { id: "Bi-Annual", label: ct("sections/pricing:14", "Bi-Annual (25% off)") },
+                  { id: "Annual", label: ct("sections/pricing:15", "Annual (33% off)") },
                 ].map((cycle) => (
                   <button
                     key={cycle.id}

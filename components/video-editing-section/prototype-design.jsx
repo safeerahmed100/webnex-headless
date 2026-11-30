@@ -1,34 +1,54 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Professional Editing",
+      title: ct("video-editing-section/prototype-design:9", "Professional Editing"),
       description:
-        "Videos edited with smooth transitions, balanced pacing, and clear visual flow.",
+        ct(
+          "video-editing-section/prototype-design:10",
+          "Videos edited with smooth transitions, balanced pacing, and clear visual flow."
+        ),
     },
     {
-      title: "Custom Editing Style",
+      title: ct("video-editing-section/prototype-design:11", "Custom Editing Style"),
       description:
-        "Every project follows the client's creative direction, branding, and content requirements.",
+        ct(
+          "video-editing-section/prototype-design:12",
+          "Every project follows the client's creative direction, branding, and content requirements."
+        ),
     },
     {
-      title: "High-Quality Production",
+      title: ct("video-editing-section/prototype-design:13", "High-Quality Production"),
       description:
-        "Attention to visuals, sound, color, and finishing to create a polished final video.",
+        ct(
+          "video-editing-section/prototype-design:14",
+          "Attention to visuals, sound, color, and finishing to create a polished final video."
+        ),
     },
     {
-      title: "Consistent Visual Identity",
+      title: ct("video-editing-section/prototype-design:15", "Consistent Visual Identity"),
       description:
-        "Editing styles remain aligned with your brand across different types of content.",
+        ct(
+          "video-editing-section/prototype-design:16",
+          "Editing styles remain aligned with your brand across different types of content."
+        ),
     },
     {
-      title: "Complete Editing Workflow",
+      title: ct("video-editing-section/prototype-design:17", "Complete Editing Workflow"),
       description:
-        "Planning, editing, reviewing, and final delivery remain connected throughout the production process.",
+        ct(
+          "video-editing-section/prototype-design:18",
+          "Planning, editing, reviewing, and final delivery remain connected throughout the production process."
+        ),
     },
   ];
+
+  const points = useContentList("video-editing-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -42,8 +62,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/VIdeo Editing/social-influencer.png"
-                alt="Why Choose Our Video Editing Services?"
+                src={ct(
+                  "video-editing-section/prototype-design:2",
+                  "/Website/VIdeo Editing/social-influencer.png"
+                )}
+                alt={ct(
+                  "video-editing-section/prototype-design:3",
+                  "Why Choose Our Video Editing Services?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -54,33 +80,27 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="video-editing-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE OUR{" "}
+              }}>{ct("video-editing-section/prototype-design:5", "WHY CHOOSE OUR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                VIDEO EDITING
-              </span>{" "}
-              SERVICES?
-            </h2>
+              >{ct("video-editing-section/prototype-design:6", "VIDEO EDITING")}</span>{" "}{ct("video-editing-section/prototype-design:7", "SERVICES?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Video editing services in the USA at Webnex Designs are built
-              around quality, consistency, and visual storytelling. Every video
-              is edited with attention to pacing, structure, and presentation
-              while supporting the content's purpose.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "video-editing-section/prototype-design:8",
+              "Video editing services in the USA at Webnex Designs are built around quality, consistency, and visual storytelling. Every video is edited with attention to pacing, structure, and presentation while supporting the content's purpose."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">

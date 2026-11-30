@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden seo-content-section"
@@ -12,16 +15,14 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="seo-section/benefits-of-working:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Affordable <span className="text-[#2D7CFF]"> Local SEO</span>{" "}
-              Services
-            </h2>
+              }}>{ct("seo-section/benefits-of-working:2", "Affordable ")}<span className="text-[#2D7CFF]">{ct("seo-section/benefits-of-working:3", " Local SEO")}</span>{" "}{ct("seo-section/benefits-of-working:4", "Services")}</HeadingTag>
 
             {/* Description */}
             <p
@@ -30,21 +31,17 @@ export function BenefitsOfWorking() {
                 fontFamily:
                   " system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              When your customers are in the neighborhood, your business should
-              be on the first page. As your partner, our affordable local SEO
-              services give you presence in local search and Google
-              Maps—assisting in attracting more local traffic.
-            </p>
+            >{ct(
+              "seo-section/benefits-of-working:5",
+              "When your customers are in the neighborhood, your business should be on the first page. As your partner, our affordable local SEO services give you presence in local search and Google Maps—assisting in attracting more local traffic."
+            )}</p>
             <span
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              We optimize:
-            </span>
+            >{ct("seo-section/benefits-of-working:6", "We optimize:")}</span>
 
             {/* OUR DESIGNS ARE IDEAL FOR Label */}
 
@@ -65,7 +62,7 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">Google Business Profile</span>
+                <span className="seo-bullet-text">{ct("seo-section/benefits-of-working:7", "Google Business Profile")}</span>
               </div>
               <div className="seo-bullet-item">
                 <div className="seo-bullet-icon">
@@ -82,9 +79,7 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Local keywords and references
-                </span>
+                <span className="seo-bullet-text">{ct("seo-section/benefits-of-working:8", "Local keywords and references")}</span>
               </div>
               <div className="seo-bullet-item">
                 <div className="seo-bullet-icon">
@@ -101,9 +96,7 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">
-                  Reviews and ratings by customers
-                </span>
+                <span className="seo-bullet-text">{ct("seo-section/benefits-of-working:9", "Reviews and ratings by customers")}</span>
               </div>
               <div className="seo-bullet-item">
                 <div className="seo-bullet-icon">
@@ -120,24 +113,27 @@ export function BenefitsOfWorking() {
                     />
                   </svg>
                 </div>
-                <span className="seo-bullet-text">Local backlinks</span>
+                <span className="seo-bullet-text">{ct("seo-section/benefits-of-working:10", "Local backlinks")}</span>
               </div>
             </div>
             <p
               className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6"
               style={{ fontFamily: "boldonse , sans-serif", fontWeight: 400 }}
-            >
-              This makes sure that your business appears at the point where the
-              customers in the area are searching.
-            </p>
+            >{ct(
+              "seo-section/benefits-of-working:11",
+              "This makes sure that your business appears at the point where the customers in the area are searching."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsSEOServices/homepage-her.png"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "seo-section/benefits-of-working:12",
+                  "/Website/WebnexDesignsSEOServices/homepage-her.png"
+                )}
+                alt={ct("seo-section/benefits-of-working:13", "Custom UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

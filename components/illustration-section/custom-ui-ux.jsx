@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CustomUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,32 +15,31 @@ export function CustomUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0">
-            <h2
+            <HeadingTag
+              ck="illustration-section/custom-ui-ux:1"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              <span className="text-[#2D7CFF]">Shopify Development </span>{" "}
-              Company in USA
-            </h2>
+              }}>
+              <span className="text-[#2D7CFF]">{ct("illustration-section/custom-ui-ux:2", "Shopify Development ")}</span>{" "}{ct("illustration-section/custom-ui-ux:3", "Company in USA")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px]  max-w-[560px] ">
-              Seeking for Shopify experts in the USA? We offer end-to-end
-              Shopify development solutions to aid in your brand's expansion at
-              Webnex Design.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px]  max-w-[560px] ">{ct(
+              "illustration-section/custom-ui-ux:4",
+              "Seeking for Shopify experts in the USA? We offer end-to-end Shopify development solutions to aid in your brand's expansion at Webnex Design."
+            )}</p>
             <span
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
-            >
-              Business assistance is given by us:
-            </span>
+            >{ct(
+              "illustration-section/custom-ui-ux:5",
+              "Business assistance is given by us:"
+            )}</span>
 
             {/* OUR DESIGNS ARE IDEAL FOR Label */}
 
@@ -58,9 +60,7 @@ export function CustomUIUX() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Launch new Shopify stores.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct("illustration-section/custom-ui-ux:6", "Launch new Shopify stores.")}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -77,9 +77,10 @@ export function CustomUIUX() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Redesign and maximize current businesses.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct(
+                  "illustration-section/custom-ui-ux:7",
+                  "Redesign and maximize current businesses."
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -96,9 +97,10 @@ export function CustomUIUX() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Add programs and third-party tools.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct(
+                  "illustration-section/custom-ui-ux:8",
+                  "Add programs and third-party tools."
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -115,9 +117,10 @@ export function CustomUIUX() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Create custom themes for distinctive branding.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct(
+                  "illustration-section/custom-ui-ux:9",
+                  "Create custom themes for distinctive branding."
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -134,26 +137,27 @@ export function CustomUIUX() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Improve SEO and increase sales.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct("illustration-section/custom-ui-ux:10", "Improve SEO and increase sales.")}</span>
               </div>
             </div>
             <p
               className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6"
               // style={{ fontFamily: "boldonse , sans-serif", fontWeight: 400 }}
-            >
-              Should you require continuing assistance or need to hire Shopify
-              developers, we will make sure your store is created for expansion.
-            </p>
+            >{ct(
+              "illustration-section/custom-ui-ux:11",
+              "Should you require continuing assistance or need to hire Shopify developers, we will make sure your store is created for expansion."
+            )}</p>
           </div>
 
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsE-Commerce/Grou.png"
-                alt="Custom UI/UX Design"
+                src={ct(
+                  "illustration-section/custom-ui-ux:12",
+                  "/Website/WebnexDesignsE-Commerce/Grou.png"
+                )}
+                alt={ct("illustration-section/custom-ui-ux:13", "Custom UI/UX Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

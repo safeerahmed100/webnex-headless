@@ -2,6 +2,9 @@ import PackagesPage from "@/components/packages-section/packages-page";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const PAGE_PATH = "/packages";
 
 const fallbackMetadata = {
@@ -18,12 +21,15 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <>
-      <SeoSchema path={PAGE_PATH} />
-      <PackagesPage faqItems={faqs} />
-    </>
+    <ContentProvider content={content}>
+      <>
+        <SeoSchema path={PAGE_PATH} />
+        <PackagesPage faqItems={faqs} />
+      </>
+    </ContentProvider>
   );
 }

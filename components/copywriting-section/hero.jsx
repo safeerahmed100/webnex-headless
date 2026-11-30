@@ -4,7 +4,10 @@ import React, { useState } from "react";
 
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -67,7 +70,9 @@ export function Hero() {
           />
         </div>
 
-        <h1
+        <HeadingTag
+          ck="copywriting-section/hero:1"
+          tag="h1"
           className="cw-hero-title-sub"
           style={{
             textTransform: "uppercase",
@@ -78,10 +83,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             marginBottom: "0.3rem",
-          }}
-        >
-          Copywriting Services
-        </h1>
+          }}>{ct("copywriting-section/hero:2", "Copywriting Services")}</HeadingTag>
         <p
           style={{
             color: "#fff",
@@ -90,11 +92,10 @@ export function Hero() {
             maxWidth: 760,
             marginTop: "1rem",
           }}
-        >
-          E-commerce services in the USA for online stores, shopping websites,
-          product management, payment integration, and order management.
-          Solutions are designed to create a simple shopping experience with
-          secure features and easy website management.{" "}
+        >{ct(
+          "copywriting-section/hero:3",
+          "E-commerce services in the USA for online stores, shopping websites, product management, payment integration, and order management. Solutions are designed to create a simple shopping experience with secure features and easy website management."
+        )}{" "}
         </p>
 
         {/* Gradient Button */}
@@ -145,9 +146,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("copywriting-section/hero:4", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -210,7 +209,9 @@ export function Hero() {
       >
         {/* LEFT TEXT BLOCK */}
         <div className="cw-hero-left-block">
-          <h2
+          <HeadingTag
+            ck="copywriting-section/hero:5"
+            tag="h2"
             style={{
               fontSize: "clamp(28px, 4.5vw, 64px)",
               fontWeight: 900,
@@ -219,19 +220,14 @@ export function Hero() {
               lineHeight: 1.5,
               margin: 0,
               fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
-            }}
-          >
+            }}>
             <span
               style={{
                 color: blue,
                 fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
               }}
-            >
-              Copywriting
-              <br />
-            </span>
-            Services
-          </h2>
+            >{ct("copywriting-section/hero:6", "Copywriting")}<br />
+            </span>{ct("copywriting-section/hero:7", "Services")}</HeadingTag>
           <p
             style={{
               color: "#fff",
@@ -242,13 +238,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Webnex Designs provides copywriting services in the USA focused on
-            creating clear, organized, and brand-focused content. We develop
-            written content for websites, service pages, blogs, product
-            information, emails, and digital materials that communicate your
-            message in a consistent way.
-          </p>
+          >{ct(
+            "copywriting-section/hero:8",
+            "Webnex Designs provides copywriting services in the USA focused on creating clear, organized, and brand-focused content. We develop written content for websites, service pages, blogs, product information, emails, and digital materials that communicate your message in a consistent way."
+          )}</p>
           <p
             style={{
               color: "#fff",
@@ -259,11 +252,10 @@ export function Hero() {
               fontFamily:
                 "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
-          >
-            Our approach focuses on understanding your brand, services, and
-            audience to create content that is simple, meaningful, and aligned
-            with your overall brand identity.
-          </p>
+          >{ct(
+            "copywriting-section/hero:9",
+            "Our approach focuses on understanding your brand, services, and audience to create content that is simple, meaningful, and aligned with your overall brand identity."
+          )}</p>
         </div>
 
         {/* RIGHT VISUAL */}
@@ -294,8 +286,11 @@ export function Hero() {
             }}
           >
             <Image
-              src="/Website/WebnexDesignsCopywritingServices/woman.png"
-              alt="Neon animation"
+              src={ct(
+                "copywriting-section/hero:10",
+                "/Website/WebnexDesignsCopywritingServices/woman.png"
+              )}
+              alt={ct("copywriting-section/hero:11", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
@@ -306,7 +301,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Copywriting Strategy Call"
+        packageName={ct("copywriting-section/hero:12", "Copywriting Strategy Call")}
       />
       <style jsx>{`
         @media (max-width: 768px) {

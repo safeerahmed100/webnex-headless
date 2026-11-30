@@ -5,7 +5,10 @@ import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 import { formEndpoint } from "@/lib/forms";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function Hero() {
+  const ct = useCt();
   const blue = "#3A82F7";
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [isModalOpen, setIsModalOpen] = React.useState(false);
@@ -32,18 +35,19 @@ export function Hero() {
 
   // Step 2 (Design Vision) state
   const [brandColors, setBrandColors] = React.useState("");
-  const TYPO_OPTIONS = [
-    { key: "modern-sans", title: "Modern Sans", sub: "Contemporary" },
-    { key: "display-bold", title: "Display Bold", sub: "Statement" },
-    { key: "classic-serif", title: "Classic Serif", sub: "Traditional" },
-    { key: "script-elegant", title: "Script Elegant", sub: "Sophisticated" },
-    { key: "handwritten", title: "Handwritten", sub: "Personal" },
-    { key: "geometric", title: "Geometric", sub: "Structured" },
-    { key: "humanist", title: "Humanist", sub: "Friendly" },
-    { key: "monospace", title: "Monospace", sub: "Technical" },
-    { key: "innovation", title: "Innovation", sub: "Contemporary" },
-    { key: "condensed", title: "Condensed", sub: "Efficient" },
+  const TYPO_OPTIONS__d = [
+    { key: "modern-sans", title: ct("logo-brief-form-section/hero:80", "Modern Sans"), sub: ct("logo-brief-form-section/hero:81", "Contemporary") },
+    { key: "display-bold", title: ct("logo-brief-form-section/hero:82", "Display Bold"), sub: ct("logo-brief-form-section/hero:83", "Statement") },
+    { key: "classic-serif", title: ct("logo-brief-form-section/hero:84", "Classic Serif"), sub: ct("logo-brief-form-section/hero:85", "Traditional") },
+    { key: "script-elegant", title: ct("logo-brief-form-section/hero:86", "Script Elegant"), sub: ct("logo-brief-form-section/hero:87", "Sophisticated") },
+    { key: "handwritten", title: ct("logo-brief-form-section/hero:88", "Handwritten"), sub: ct("logo-brief-form-section/hero:89", "Personal") },
+    { key: "geometric", title: ct("logo-brief-form-section/hero:90", "Geometric"), sub: ct("logo-brief-form-section/hero:91", "Structured") },
+    { key: "humanist", title: ct("logo-brief-form-section/hero:92", "Humanist"), sub: ct("logo-brief-form-section/hero:93", "Friendly") },
+    { key: "monospace", title: ct("logo-brief-form-section/hero:94", "Monospace"), sub: ct("logo-brief-form-section/hero:95", "Technical") },
+    { key: "innovation", title: ct("logo-brief-form-section/hero:96", "Innovation"), sub: ct("logo-brief-form-section/hero:97", "Contemporary") },
+    { key: "condensed", title: ct("logo-brief-form-section/hero:98", "Condensed"), sub: ct("logo-brief-form-section/hero:99", "Efficient") },
   ];
+  const TYPO_OPTIONS = useContentList("logo-brief-form-section/hero:1", TYPO_OPTIONS__d);
   const [selectedTypographies, setSelectedTypographies] = React.useState(
     new Set(["modern-sans"]), // default selection like screenshot
   );
@@ -56,18 +60,19 @@ export function Hero() {
     });
   };
 
-  const LOGO_OPTIONS = [
+  const LOGO_OPTIONS__d = [
     {
       key: "wordmark",
-      title: "WORDMARK",
-      sub: "Typography-focused brand identity",
+      title: ct("logo-brief-form-section/hero:100", "WORDMARK"),
+      sub: ct("logo-brief-form-section/hero:101", "Typography-focused brand identity"),
     },
-    { key: "lettermark", title: "LETTERMARK", sub: "Monogram-based elegance" },
-    { key: "pictorial", title: "PICTORIAL", sub: "Iconic visual storytelling" },
-    { key: "abstract", title: "ABSTRACT", sub: "Conceptual design innovation" },
-    { key: "mascot", title: "MASCOT", sub: "Character-driven branding" },
-    { key: "emblem", title: "EMBLEM", sub: "Heritage and authority" },
+    { key: "lettermark", title: ct("logo-brief-form-section/hero:102", "LETTERMARK"), sub: ct("logo-brief-form-section/hero:103", "Monogram-based elegance") },
+    { key: "pictorial", title: ct("logo-brief-form-section/hero:104", "PICTORIAL"), sub: ct("logo-brief-form-section/hero:105", "Iconic visual storytelling") },
+    { key: "abstract", title: ct("logo-brief-form-section/hero:106", "ABSTRACT"), sub: ct("logo-brief-form-section/hero:107", "Conceptual design innovation") },
+    { key: "mascot", title: ct("logo-brief-form-section/hero:108", "MASCOT"), sub: ct("logo-brief-form-section/hero:109", "Character-driven branding") },
+    { key: "emblem", title: ct("logo-brief-form-section/hero:110", "EMBLEM"), sub: ct("logo-brief-form-section/hero:111", "Heritage and authority") },
   ];
+  const LOGO_OPTIONS = useContentList("logo-brief-form-section/hero:2", LOGO_OPTIONS__d);
   const [logoStyle, setLogoStyle] = React.useState("lettermark");
   const [inspiration, setInspiration] = React.useState("");
   const [referenceText, setReferenceText] = React.useState("");
@@ -267,7 +272,9 @@ export function Hero() {
           />
         </div>
 
-        <h2
+        <HeadingTag
+          ck="logo-brief-form-section/hero:3"
+          tag="h2"
           style={{
             textTransform: "uppercase",
             fontWeight: 900,
@@ -279,10 +286,7 @@ export function Hero() {
             fontFamily:
               "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
-          }}
-        >
-          Logo Design Brief
-        </h2>
+          }}>{ct("logo-brief-form-section/hero:4", "Logo Design Brief")}</HeadingTag>
 
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
@@ -333,9 +337,7 @@ export function Hero() {
                 lineHeight: "22px",
                 color: "#000000",
               }}
-            >
-              Book a Call
-            </span>
+            >{ct("logo-brief-form-section/hero:5", "Book a Call")}</span>
             <div
               className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
               style={{
@@ -463,10 +465,8 @@ export function Hero() {
                   fontWeight: 900,
                   textTransform: "uppercase",
                 }}
-              >
-                Company Foundation
-              </div>
-              <div style={{ fontSize: 12, opacity: 0.8 }}>Step 1</div>
+              >{ct("logo-brief-form-section/hero:6", "Company Foundation")}</div>
+              <div style={{ fontSize: 12, opacity: 0.8 }}>{ct("logo-brief-form-section/hero:7", "Step 1")}</div>
             </div>
           </div>
 
@@ -536,10 +536,8 @@ export function Hero() {
                   fontWeight: 900,
                   textTransform: "uppercase",
                 }}
-              >
-                Design Vision
-              </div>
-              <div style={{ fontSize: 12, opacity: 0.8 }}>Step 2</div>
+              >{ct("logo-brief-form-section/hero:8", "Design Vision")}</div>
+              <div style={{ fontSize: 12, opacity: 0.8 }}>{ct("logo-brief-form-section/hero:9", "Step 2")}</div>
             </div>
           </div>
 
@@ -598,10 +596,8 @@ export function Hero() {
                   fontWeight: 900,
                   textTransform: "uppercase",
                 }}
-              >
-                Brand Essence
-              </div>
-              <div style={{ fontSize: 12, opacity: 0.8 }}>Step 3</div>
+              >{ct("logo-brief-form-section/hero:10", "Brand Essence")}</div>
+              <div style={{ fontSize: 12, opacity: 0.8 }}>{ct("logo-brief-form-section/hero:11", "Step 3")}</div>
             </div>
           </div>
         </div>
@@ -622,7 +618,9 @@ export function Hero() {
             }}
           >
             <div style={{ textAlign: "center", marginBottom: 18 }}>
-              <h3
+              <HeadingTag
+                ck="logo-brief-form-section/hero:12"
+                tag="h3"
                 className="logo-brief-title"
                 style={{
                   margin: 0,
@@ -632,10 +630,7 @@ export function Hero() {
                   fontWeight: 900,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                }}
-              >
-                Company Foundation
-              </h3>
+                }}>{ct("logo-brief-form-section/hero:13", "Company Foundation")}</HeadingTag>
               <p
                 className="logo-brief-subtitle"
                 style={{
@@ -644,9 +639,10 @@ export function Hero() {
                   fontSize: 14,
                   lineHeight: 1.5,
                 }}
-              >
-                Let's understand your brand's core identity
-              </p>
+              >{ct(
+                "logo-brief-form-section/hero:14",
+                "Let's understand your brand's core identity"
+              )}</p>
             </div>
 
             <form onSubmit={(e) => e.preventDefault()}>
@@ -670,13 +666,11 @@ export function Hero() {
                       marginBottom: 8,
                       color: "#fff",
                     }}
-                  >
-                    FIRST NAME
-                  </label>
+                  >{ct("logo-brief-form-section/hero:15", "FIRST NAME")}</label>
                   <input
                     id="firstName"
                     name="firstName"
-                    placeholder="Your First Name"
+                    placeholder={ct("logo-brief-form-section/hero:16", "Your First Name")}
                     style={inputStyle}
                     type="text"
                     autoComplete="given-name"
@@ -695,13 +689,11 @@ export function Hero() {
                       marginBottom: 8,
                       color: "#fff",
                     }}
-                  >
-                    LAST NAME
-                  </label>
+                  >{ct("logo-brief-form-section/hero:17", "LAST NAME")}</label>
                   <input
                     id="lastName"
                     name="lastName"
-                    placeholder="Your Last Name"
+                    placeholder={ct("logo-brief-form-section/hero:18", "Your Last Name")}
                     style={inputStyle}
                     type="text"
                     autoComplete="family-name"
@@ -723,13 +715,11 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  BUSINESS EMAIL
-                </label>
+                >{ct("logo-brief-form-section/hero:19", "BUSINESS EMAIL")}</label>
                 <input
                   id="businessEmail"
                   name="businessEmail"
-                  placeholder="your.email@example.com"
+                  placeholder={ct("logo-brief-form-section/hero:20", "your.email@example.com")}
                   style={inputStyle}
                   type="email"
                   autoComplete="email"
@@ -760,13 +750,11 @@ export function Hero() {
                       marginBottom: 8,
                       color: "#fff",
                     }}
-                  >
-                    PHONE NUMBER
-                  </label>
+                  >{ct("logo-brief-form-section/hero:21", "PHONE NUMBER")}</label>
                   <input
                     id="phone"
                     name="phone"
-                    placeholder="+1 (555) 000-0000"
+                    placeholder={ct("logo-brief-form-section/hero:22", "+1 (555) 000-0000")}
                     style={inputStyle}
                     type="tel"
                     autoComplete="tel"
@@ -785,13 +773,11 @@ export function Hero() {
                       marginBottom: 8,
                       color: "#fff",
                     }}
-                  >
-                    COMPANY NAME
-                  </label>
+                  >{ct("logo-brief-form-section/hero:23", "COMPANY NAME")}</label>
                   <input
                     id="company"
                     name="company"
-                    placeholder="Your Amazing Company Name"
+                    placeholder={ct("logo-brief-form-section/hero:24", "Your Amazing Company Name")}
                     style={inputStyle}
                     type="text"
                     value={company}
@@ -811,13 +797,11 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  INDUSTRY/SECTOR
-                </label>
+                >{ct("logo-brief-form-section/hero:25", "INDUSTRY/SECTOR")}</label>
                 <input
                   id="industry"
                   name="industry"
-                  placeholder="Technology, Healthcare, Finance, etc."
+                  placeholder={ct("logo-brief-form-section/hero:26", "Technology, Healthcare, Finance, etc.")}
                   style={inputStyle}
                   type="text"
                   value={industry}
@@ -836,14 +820,15 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  TARGET AUDIENCE
-                </label>
+                >{ct("logo-brief-form-section/hero:27", "TARGET AUDIENCE")}</label>
                 <textarea
                   id="audience"
                   name="audience"
                   rows={5}
-                  placeholder="Describe Your Ideal Customers - Their Demographics, Interests, And Preferences"
+                  placeholder={ct(
+                    "logo-brief-form-section/hero:28",
+                    "Describe Your Ideal Customers - Their Demographics, Interests, And Preferences"
+                  )}
                   style={{
                     ...inputStyle,
                     height: "auto",
@@ -878,9 +863,7 @@ export function Hero() {
                     boxShadow:
                       "inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.45)",
                   }}
-                >
-                  CONTINUE
-                </button>
+                >{ct("logo-brief-form-section/hero:29", "CONTINUE")}</button>
               </div>
             </form>
             <style jsx>{`
@@ -908,7 +891,9 @@ export function Hero() {
             }}
           >
             <div style={{ textAlign: "center", marginBottom: 18 }}>
-              <h3
+              <HeadingTag
+                ck="logo-brief-form-section/hero:30"
+                tag="h3"
                 className="logo-brief-title"
                 style={{
                   margin: 0,
@@ -920,10 +905,7 @@ export function Hero() {
                   lineHeight: 1.3,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                }}
-              >
-                Design Vision
-              </h3>
+                }}>{ct("logo-brief-form-section/hero:31", "Design Vision")}</HeadingTag>
               <p
                 className="logo-brief-subtitle"
                 style={{
@@ -932,9 +914,7 @@ export function Hero() {
                   fontSize: 14,
                   lineHeight: 1.5,
                 }}
-              >
-                Shape your brand's visual personality
-              </p>
+              >{ct("logo-brief-form-section/hero:32", "Shape your brand's visual personality")}</p>
             </div>
 
             <form onSubmit={(e) => e.preventDefault()}>
@@ -949,13 +929,14 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  BRAND COLORS
-                </label>
+                >{ct("logo-brief-form-section/hero:33", "BRAND COLORS")}</label>
                 <input
                   id="brandColors"
                   name="brandColors"
-                  placeholder="Choose colors that embody your brand's personality"
+                  placeholder={ct(
+                    "logo-brief-form-section/hero:34",
+                    "Choose colors that embody your brand's personality"
+                  )}
                   style={inputStyle}
                   type="text"
                   value={brandColors}
@@ -965,9 +946,7 @@ export function Hero() {
 
               {/* Typography Style */}
               <div style={{ marginBottom: 18 }}>
-                <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 8 }}>
-                  TYPOGRAPHY STYLE
-                </div>
+                <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 8 }}>{ct("logo-brief-form-section/hero:35", "TYPOGRAPHY STYLE")}</div>
                 <div
                   className="typo-grid"
                   style={{
@@ -1025,9 +1004,7 @@ export function Hero() {
                             lineHeight: 1,
                             marginBottom: 6,
                           }}
-                        >
-                          Aa
-                        </div>
+                        >{ct("logo-brief-form-section/hero:36", "Aa")}</div>
                         <div style={{ fontSize: 13, fontWeight: 800 }}>
                           {t.title}
                         </div>
@@ -1042,9 +1019,7 @@ export function Hero() {
 
               {/* Logo Style */}
               <div style={{ marginBottom: 18 }}>
-                <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 8 }}>
-                  LOGO STYLE
-                </div>
+                <div style={{ fontSize: 12, opacity: 0.8, marginBottom: 8 }}>{ct("logo-brief-form-section/hero:37", "LOGO STYLE")}</div>
                 <div
                   className="logo-grid"
                   style={{
@@ -1102,14 +1077,15 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  INSPIRATION & REFERENCES
-                </label>
+                >{ct("logo-brief-form-section/hero:38", "INSPIRATION & REFERENCES")}</label>
                 <textarea
                   id="inspiration"
                   name="inspiration"
                   rows={3}
-                  placeholder="Share links to logos you admire and explain what you love about them"
+                  placeholder={ct(
+                    "logo-brief-form-section/hero:39",
+                    "Share links to logos you admire and explain what you love about them"
+                  )}
                   style={{
                     ...inputStyle,
                     height: "auto",
@@ -1133,13 +1109,14 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  REFERENCE MATERIALS
-                </label>
+                >{ct("logo-brief-form-section/hero:40", "REFERENCE MATERIALS")}</label>
                 <input
                   id="referenceText"
                   name="referenceText"
-                  placeholder="Upload brand guidelines, mood boards, or inspiration images"
+                  placeholder={ct(
+                    "logo-brief-form-section/hero:41",
+                    "Upload brand guidelines, mood boards, or inspiration images"
+                  )}
                   style={inputStyle}
                   type="text"
                   value={referenceText}
@@ -1211,17 +1188,11 @@ export function Hero() {
                           fontWeight: 800,
                           cursor: "pointer",
                         }}
-                      >
-                        UPLOAD FILE
-                      </label>
-                      <span style={{ marginLeft: 8, opacity: 0.85 }}>
-                        or drag and drop
-                      </span>
+                      >{ct("logo-brief-form-section/hero:42", "UPLOAD FILE")}</label>
+                      <span style={{ marginLeft: 8, opacity: 0.85 }}>{ct("logo-brief-form-section/hero:43", "or drag and drop")}</span>
                     </div>
 
-                    <div style={{ marginTop: 10, fontSize: 12, opacity: 0.85 }}>
-                      PNG, JPG, PDF UP TO 10MB EACH
-                    </div>
+                    <div style={{ marginTop: 10, fontSize: 12, opacity: 0.85 }}>{ct("logo-brief-form-section/hero:44", "PNG, JPG, PDF UP TO 10MB EACH")}</div>
                   </div>
                 </div>
               </div>
@@ -1246,9 +1217,7 @@ export function Hero() {
                       textTransform: "uppercase",
                     }}
                   >
-                    ✓ {uploads.length} File{uploads.length !== 1 ? "s" : ""}{" "}
-                    Selected
-                  </div>
+                    ✓ {uploads.length}{ct("logo-brief-form-section/hero:45", " File")}{uploads.length !== 1 ? ct("logo-brief-form-section/hero:46", "s") : ""}{" "}{ct("logo-brief-form-section/hero:47", "Selected")}</div>
                   <div style={{ fontSize: 12, opacity: 0.8 }}>
                     {uploads.map((file, idx) => (
                       <div
@@ -1266,8 +1235,7 @@ export function Hero() {
                       >
                         <span>{file.name}</span>
                         <span style={{ opacity: 0.6 }}>
-                          {(file.size / 1024).toFixed(1)} KB
-                        </span>
+                          {(file.size / 1024).toFixed(1)}{ct("logo-brief-form-section/hero:48", " KB")}</span>
                       </div>
                     ))}
                   </div>
@@ -1286,9 +1254,7 @@ export function Hero() {
                       cursor: "pointer",
                       textTransform: "uppercase",
                     }}
-                  >
-                    Clear All
-                  </button>
+                  >{ct("logo-brief-form-section/hero:49", "Clear All")}</button>
                 </div>
               )}
 
@@ -1320,9 +1286,7 @@ export function Hero() {
                     textTransform: "uppercase",
                     cursor: "pointer",
                   }}
-                >
-                  BACK
-                </button>
+                >{ct("logo-brief-form-section/hero:50", "BACK")}</button>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
@@ -1343,9 +1307,7 @@ export function Hero() {
                     boxShadow:
                       "inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.45)",
                   }}
-                >
-                  CONTINUE
-                </button>
+                >{ct("logo-brief-form-section/hero:51", "CONTINUE")}</button>
               </div>
             </form>
 
@@ -1391,7 +1353,9 @@ export function Hero() {
             }}
           >
             <div style={{ textAlign: "center", marginBottom: 18 }}>
-              <h3
+              <HeadingTag
+                ck="logo-brief-form-section/hero:52"
+                tag="h3"
                 className="logo-brief-title"
                 style={{
                   margin: 0,
@@ -1403,10 +1367,7 @@ export function Hero() {
                   lineHeight: 1.3,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                }}
-              >
-                Brand Essence
-              </h3>
+                }}>{ct("logo-brief-form-section/hero:53", "Brand Essence")}</HeadingTag>
               <p
                 className="logo-brief-subtitle"
                 style={{
@@ -1415,9 +1376,10 @@ export function Hero() {
                   fontSize: 14,
                   lineHeight: 1.5,
                 }}
-              >
-                The finishing touches that make it yours
-              </p>
+              >{ct(
+                "logo-brief-form-section/hero:54",
+                "The finishing touches that make it yours"
+              )}</p>
             </div>
 
             <form onSubmit={(e) => e.preventDefault()}>
@@ -1432,13 +1394,11 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  BRAND TAGLINE
-                </label>
+                >{ct("logo-brief-form-section/hero:55", "BRAND TAGLINE")}</label>
                 <input
                   id="tagline"
                   name="tagline"
-                  placeholder="Your memorable brand slogan"
+                  placeholder={ct("logo-brief-form-section/hero:56", "Your memorable brand slogan")}
                   style={inputStyle}
                   type="text"
                   value={brandTagline}
@@ -1457,13 +1417,14 @@ export function Hero() {
                     marginBottom: 8,
                     color: "#fff",
                   }}
-                >
-                  SPECIAL CONSIDERATIONS
-                </label>
+                >{ct("logo-brief-form-section/hero:57", "SPECIAL CONSIDERATIONS")}</label>
                 <input
                   id="specialNotes"
                   name="specialNotes"
-                  placeholder="Any specific requirements, cultural considerations, or unique elements we should know about"
+                  placeholder={ct(
+                    "logo-brief-form-section/hero:58",
+                    "Any specific requirements, cultural considerations, or unique elements we should know about"
+                  )}
                   style={inputStyle}
                   type="text"
                   value={specialNotes}
@@ -1498,9 +1459,7 @@ export function Hero() {
                     textTransform: "uppercase",
                     cursor: "pointer",
                   }}
-                >
-                  BACK
-                </button>
+                >{ct("logo-brief-form-section/hero:59", "BACK")}</button>
                 <button
                   type="submit"
                   onClick={handleSubmit}
@@ -1524,7 +1483,7 @@ export function Hero() {
                       "inset 0 1px 0 rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.45)",
                   }}
                 >
-                  {loading ? "SUBMITTING..." : "SUBMIT BRIEF"}
+                  {loading ? ct("logo-brief-form-section/hero:60", "SUBMITTING...") : ct("logo-brief-form-section/hero:61", "SUBMIT BRIEF")}
                 </button>
               </div>
 
@@ -1586,7 +1545,9 @@ export function Hero() {
               {/* Kicker (small intro line like the screenshot has above the grid) */}
 
               {/* Big stacked headline: “LET’S TALK / ABOUT YOUR / BRAND” */}
-              <h2
+              <HeadingTag
+                ck="logo-brief-form-section/hero:62"
+                tag="h2"
                 style={{
                   margin: "0 0 16px 0",
                   fontSize: "64px",
@@ -1596,16 +1557,11 @@ export function Hero() {
                   fontWeight: 900,
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-                }}
-              >
-                <span style={{ color: "#fff", display: "block" }}>
-                  Let’s Talk
-                </span>
-                <span style={{ color: blue, display: "block" }}>
-                  About Your
-                </span>
-                <span style={{ color: blue, display: "block" }}>Brand</span>
-              </h2>
+                }}>
+                <span style={{ color: "#fff", display: "block" }}>{ct("logo-brief-form-section/hero:63", "Let’s Talk")}</span>
+                <span style={{ color: blue, display: "block" }}>{ct("logo-brief-form-section/hero:64", "About Your")}</span>
+                <span style={{ color: blue, display: "block" }}>{ct("logo-brief-form-section/hero:65", "Brand")}</span>
+              </HeadingTag>
 
               {/* Paragraph like in screenshot */}
               <p
@@ -1618,12 +1574,10 @@ export function Hero() {
                   fontFamily:
                     "system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                We work with you to build powerful brands that are in line with
-                your vision and goals. Our team of creative designers and
-                strategists will respond to your questions and assist you in
-                discussing customized brand development options.
-              </p>
+              >{ct(
+                "logo-brief-form-section/hero:66",
+                "We work with you to build powerful brands that are in line with your vision and goals. Our team of creative designers and strategists will respond to your questions and assist you in discussing customized brand development options."
+              )}</p>
             </div>
 
             {/* RIGHT: FORM CARD */}
@@ -1676,13 +1630,11 @@ export function Hero() {
                         marginBottom: 8,
                         color: "#fff",
                       }}
-                    >
-                      FIRST NAME
-                    </label>
+                    >{ct("logo-brief-form-section/hero:67", "FIRST NAME")}</label>
                     <input
                       id="firstName"
                       name="firstName"
-                      placeholder="Your First Name"
+                      placeholder={ct("logo-brief-form-section/hero:68", "Your First Name")}
                       style={inputStyle}
                       type="text"
                       autoComplete="given-name"
@@ -1699,13 +1651,11 @@ export function Hero() {
                         marginBottom: 8,
                         color: "#fff",
                       }}
-                    >
-                      LAST NAME
-                    </label>
+                    >{ct("logo-brief-form-section/hero:69", "LAST NAME")}</label>
                     <input
                       id="lastName"
                       name="lastName"
-                      placeholder="Your Last Name"
+                      placeholder={ct("logo-brief-form-section/hero:70", "Your Last Name")}
                       style={inputStyle}
                       type="text"
                       autoComplete="family-name"
@@ -1725,13 +1675,11 @@ export function Hero() {
                       marginBottom: 8,
                       color: "#fff",
                     }}
-                  >
-                    EMAIL
-                  </label>
+                  >{ct("logo-brief-form-section/hero:71", "EMAIL")}</label>
                   <input
                     id="email"
                     name="email"
-                    placeholder="your.email@example.com"
+                    placeholder={ct("logo-brief-form-section/hero:72", "your.email@example.com")}
                     style={inputStyle}
                     type="email"
                     autoComplete="email"
@@ -1751,13 +1699,11 @@ export function Hero() {
                       marginBottom: 8,
                       color: "#fff",
                     }}
-                  >
-                    PHONE
-                  </label>
+                  >{ct("logo-brief-form-section/hero:73", "PHONE")}</label>
                   <input
                     id="phone"
                     name="phone"
-                    placeholder="+1 (555) 000-0000"
+                    placeholder={ct("logo-brief-form-section/hero:74", "+1 (555) 000-0000")}
                     style={inputStyle}
                     type="tel"
                     autoComplete="tel"
@@ -1776,13 +1722,14 @@ export function Hero() {
                       marginBottom: 8,
                       color: "#fff",
                     }}
-                  >
-                    YOUR MESSAGE
-                  </label>
+                  >{ct("logo-brief-form-section/hero:75", "YOUR MESSAGE")}</label>
                   <textarea
                     id="message"
                     name="message"
-                    placeholder="Tell us about your project or inquiry..."
+                    placeholder={ct(
+                      "logo-brief-form-section/hero:76",
+                      "Tell us about your project or inquiry..."
+                    )}
                     rows={4}
                     style={{
                       ...inputStyle,
@@ -1816,10 +1763,8 @@ export function Hero() {
                       textTransform: "uppercase",
                       cursor: "pointer",
                     }}
-                    aria-label="Send Message"
-                  >
-                    Send Message
-                  </button>
+                    aria-label={ct("logo-brief-form-section/hero:77", "Send Message")}
+                  >{ct("logo-brief-form-section/hero:78", "Send Message")}</button>
                 </div>
               </form>
             </div>
@@ -1843,7 +1788,7 @@ export function Hero() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Strategy Call"
+        packageName={ct("logo-brief-form-section/hero:79", "Strategy Call")}
       />
     </main>
   );

@@ -1,8 +1,11 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "Retail & eCommerce",
     "Healthcare & Wellness",
     "Education & eLearning",
@@ -12,6 +15,8 @@ export function AndroidDesign() {
     "Marketing & Advertising",
     "Professional Services",
   ];
+
+  const points = useContentList("video-editing-section/android-design:1", points__d);
 
   return (
     <section
@@ -25,8 +30,14 @@ export function AndroidDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/VIdeo Editing/bcee4c0e-50cd-4094-b89e-e5f2abd8f7f4.png"
-                alt="Video Editing for Different Industries"
+                src={ct(
+                  "video-editing-section/android-design:2",
+                  "/Website/VIdeo Editing/bcee4c0e-50cd-4094-b89e-e5f2abd8f7f4.png"
+                )}
+                alt={ct(
+                  "video-editing-section/android-design:3",
+                  "Video Editing for Different Industries"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -37,31 +48,28 @@ export function AndroidDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2">
-            <h2
+            <HeadingTag
+              ck="video-editing-section/android-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              VIDEO EDITING FOR{" "}
+              }}>{ct("video-editing-section/android-design:5", "VIDEO EDITING FOR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                DIFFERENT INDUSTRIES
-              </span>
-            </h2>
+              >{ct("video-editing-section/android-design:6", "DIFFERENT INDUSTRIES")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs provides video editing services in the USA for
-              businesses and organizations across different industries,
-              including:
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "video-editing-section/android-design:7",
+              "Webnex Designs provides video editing services in the USA for businesses and organizations across different industries, including:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5 mb-6">
@@ -89,10 +97,10 @@ export function AndroidDesign() {
             </div>
 
             {/* Closing */}
-            <p className="text-[#888] text-[16px] md:text-[18px] leading-[26px] max-w-[560px]">
-              Every project is edited to match the communication style and
-              content requirements of each industry.
-            </p>
+            <p className="text-[#888] text-[16px] md:text-[18px] leading-[26px] max-w-[560px]">{ct(
+              "video-editing-section/android-design:8",
+              "Every project is edited to match the communication style and content requirements of each industry."
+            )}</p>
           </div>
         </div>
       </div>

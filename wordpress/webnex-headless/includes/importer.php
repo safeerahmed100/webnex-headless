@@ -160,6 +160,9 @@ function webnex_run_import( $overwrite = false ) {
 		}
 	}
 
+	// Fill each page's "Page content" fields with the website's current text.
+	$report = array_merge( $report, webnex_import_page_content( $ids, $overwrite ) );
+
 	// Settings → Reading: static homepage and posts page.
 	if ( ! empty( $ids['/'] ) ) {
 		update_option( 'show_on_front', 'page' );
@@ -202,3 +205,59 @@ function webnex_handle_import() {
 	exit;
 }
 add_action( 'admin_post_webnex_import', 'webnex_handle_import' );
+
+
+/**
+ * Fills the "Page content" fields (and the Site-wide content page). Works in
+ * ~20-second batches; what is left is finished by "Continue import".
+ *
+ * @param array $ids  website path => page ID (pages created by the import).
+ */
+function webnex_import_page_content( $ids, $overwrite, $pending = null ) {
+	$schema = webnex_content_schema();
+	if ( empty( $schema['pages'] ) ) {
+		return array( array( 'Page content', 'skipped: the website has not been published with the new version yet (content-schema.json not found)' ) );
+	}
+	if ( null === $pending ) {
+		$pending = array( WEBNEX_SITE_CONTENT_PATH => webnex_ensure_site_content_page() );
+		foreach ( array_keys( $schema['pages'] ) as $path ) {
+			$page = isset( $ids[ $path ] ) ? get_post( $ids[ $path ] ) : webnex_find_page_for_path( $path );
+			if ( $page ) {
+				$pending[ $path ] = (int) $page->ID;
+			}
+		}
+	}
+	$start  = microtime( true );
+	$filled = 0;
+	foreach ( $pending as $path => $post_id ) {
+		if ( microtime( true ) - $start > 20 ) {
+			break;
+		}
+		if ( $post_id ) {
+			$filled += webnex_import_content_for_post( $post_id, $path, $overwrite );
+		}
+		unset( $pending[ $path ] );
+	}
+	update_option( 'webnex_import_pending', $pending ? array( 'pending' => $pending, 'overwrite' => (bool) $overwrite ) : '', false );
+	return array(
+		array(
+			'Page content',
+			$pending
+				? sprintf( '%d fields filled so far; %d pages left. Click "Continue import" below.', $filled, count( $pending ) )
+				: sprintf( '%d fields filled with the current website text', $filled ),
+		),
+	);
+}
+
+function webnex_handle_import_continue() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( 'You are not allowed to do this.' );
+	}
+	check_admin_referer( 'webnex_import' );
+	$state  = get_option( 'webnex_import_pending' );
+	$report = is_array( $state ) ? webnex_import_page_content( array(), ! empty( $state['overwrite'] ), $state['pending'] ) : array( array( 'Page content', 'nothing left to import' ) );
+	set_transient( 'webnex_import_report_' . get_current_user_id(), $report, 10 * MINUTE_IN_SECONDS );
+	wp_safe_redirect( admin_url( 'options-general.php?page=webnex-headless&webnex_imported=1' ) );
+	exit;
+}
+add_action( 'admin_post_webnex_import_continue', 'webnex_handle_import_continue' );

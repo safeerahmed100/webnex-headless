@@ -1,8 +1,9 @@
 "use client";
-
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const testimonials = [
   {
@@ -77,6 +78,7 @@ const staggerContainer = {
 };
 
 export function FAQ({ items } = {}) {
+  const ct = useCt();
   // FAQs from WordPress (see lib/wordpress.js getFaqs), else the built-in ones.
   const faqData = items && items.length ? items : defaultFaqData;
   const [openFAQ, setOpenFAQ] = useState(1); // First FAQ is open by default
@@ -109,9 +111,7 @@ export function FAQ({ items } = {}) {
                     fontSize: "35px",
                     fontWeight: 800,
                   }}
-                >
-                  FAQS
-                </div>
+                >{ct("contact-us-section/faq:1", "FAQS")}</div>
               </div>
               <div className="flex flex-start   flex-col">
                 <div className="text-left">
@@ -125,12 +125,13 @@ export function FAQ({ items } = {}) {
                       lineHeight: "120px",
                       alignItems: "flex-start",
                     }}
-                  >
-                    FREQUENTLY
-                  </span>
+                  >{ct("contact-us-section/faq:2", "FREQUENTLY")}</span>
                   <Image
-                    src="/Images/e35959d909724da0bff09bcff904cca216deb3db.gif"
-                    alt="Testimonials Animation"
+                    src={ct(
+                      "contact-us-section/faq:3",
+                      "/Images/e35959d909724da0bff09bcff904cca216deb3db.gif"
+                    )}
+                    alt={ct("contact-us-section/faq:4", "Testimonials Animation")}
                     width={180}
                     height={180}
                     className="w-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 mx-4"
@@ -157,9 +158,7 @@ export function FAQ({ items } = {}) {
                         lineHeight: "120px",
                         marginLeft: "120px",
                       }}
-                    >
-                      QUESTIONS
-                    </span>
+                    >{ct("contact-us-section/faq:5", "QUESTIONS")}</span>
 
                     {/* Decorative circles */}
                     <div
@@ -199,8 +198,11 @@ export function FAQ({ items } = {}) {
           >
             <div className="relative">
               <Image
-                src="/Images/astronaut-against-black-background-generative-ai.png"
-                alt="Client testimonial"
+                src={ct(
+                  "contact-us-section/faq:6",
+                  "/Images/astronaut-against-black-background-generative-ai.png"
+                )}
+                alt={ct("contact-us-section/faq:7", "Client testimonial")}
                 width={650}
                 height={600}
                 className="object-cover rounded-lg"
@@ -238,7 +240,9 @@ export function FAQ({ items } = {}) {
                   onClick={() => toggleFAQ(faq.id)}
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <h3
+                    <HeadingTag
+                      ck="contact-us-section/faq:8"
+                      tag="h3"
                       className="text-white flex-1 pr-4"
                       style={{
                         fontFamily: "Boldonse",
@@ -248,10 +252,9 @@ export function FAQ({ items } = {}) {
                         lineHeight: "41px",
                         letterSpacing: "0%",
                         verticalAlign: "middle",
-                      }}
-                    >
+                      }}>
                       {faq.question}
-                    </h3>
+                    </HeadingTag>
                     <motion.div
                       className="w-9 h-9 bg-blue-600 flex items-center justify-center flex-shrink-0"
                       style={{ borderRadius: "10px" }}
@@ -261,8 +264,8 @@ export function FAQ({ items } = {}) {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                     >
                       <Image
-                        src="/Images/arrowVector.svg"
-                        alt="Dropdown arrow"
+                        src={ct("contact-us-section/faq:9", "/Images/arrowVector.svg")}
+                        alt={ct("contact-us-section/faq:10", "Dropdown arrow")}
                         width={16}
                         height={16}
                       />

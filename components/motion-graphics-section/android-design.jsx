@@ -1,14 +1,19 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function AndroidDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     "Creating animations that match your brand style and communication goals",
     "Developing visuals that make information easier to understand",
     "Using thoughtful design, timing, and movement to support your message",
     "Maintaining consistency with your existing brand elements",
     "Creating content that fits different digital platforms and formats",
   ];
+
+  const points = useContentList("motion-graphics-section/android-design:1", points__d);
 
   return (
     <section
@@ -22,8 +27,14 @@ export function AndroidDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMotionGraphicsServices/motionGraphics-Bann.png"
-                alt="Why Choose Webnex Designs for Motion Graphics?"
+                src={ct(
+                  "motion-graphics-section/android-design:2",
+                  "/Website/WebnexDesignsMotionGraphicsServices/motionGraphics-Bann.png"
+                )}
+                alt={ct(
+                  "motion-graphics-section/android-design:3",
+                  "Why Choose Webnex Designs for Motion Graphics?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -34,37 +45,32 @@ export function AndroidDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="motion-graphics-section/android-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE{" "}
+              }}>{ct("motion-graphics-section/android-design:5", "WHY CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>{" "}
-              FOR MOTION GRAPHICS?
-            </h2>
+              >{ct("motion-graphics-section/android-design:6", "WEBNEX DESIGNS")}</span>{" "}{ct("motion-graphics-section/android-design:7", "FOR MOTION GRAPHICS?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs approaches motion graphics as a way to express
-              ideas through visual movement and creative storytelling. We focus
-              on creating animations that align with your brand identity and
-              maintain a clear visual direction.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "motion-graphics-section/android-design:8",
+              "Webnex Designs approaches motion graphics as a way to express ideas through visual movement and creative storytelling. We focus on creating animations that align with your brand identity and maintain a clear visual direction."
+            )}</p>
 
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">
-              Our motion graphics approach includes:
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] mb-4 font-semibold">{ct(
+              "motion-graphics-section/android-design:9",
+              "Our motion graphics approach includes:"
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -92,10 +98,10 @@ export function AndroidDesign() {
             </div>
 
             {/* Bottom Note */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">
-              We focus on building motion graphics that feel connected to your
-              brand and communicate ideas in a clear visual language.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">{ct(
+              "motion-graphics-section/android-design:10",
+              "We focus on building motion graphics that feel connected to your brand and communicate ideas in a clear visual language."
+            )}</p>
           </div>
         </div>
       </div>

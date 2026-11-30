@@ -2,8 +2,10 @@
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 /* ─── Data (original content preserved) ─────────────────── */
-const solutions = [
+const solutions__d = [
   {
     number: "01",
     title: "iOS App Design Services",
@@ -174,7 +176,7 @@ function TiltCard({ item, index }) {
           <div className="ds-step-num">{item.number}</div>
 
           {/* Title */}
-          <h3 className="ds-title">{item.title}</h3>
+          <HeadingTag ck="app-design-section/design-solutions:3" tag="h3" className="ds-title">{item.title}</HeadingTag>
 
           {/* Animated accent line */}
           <motion.div
@@ -206,23 +208,27 @@ function TiltCard({ item, index }) {
 
 /* ─── Animated headline ──────────────────────────────────── */
 function AnimatedHeadline({ inView }) {
-  const words = [
-    { text: "MOBILE", blue: false },
-    { text: "APP", blue: false },
-    { text: "DESIGN", blue: true },
-    { text: "SOLUTIONS", blue: true },
-    { text: "WE", blue: false },
-    { text: "OFFER", blue: false },
+  const ct = useCt();
+  const words__d = [
+    { text: ct("app-design-section/design-solutions:6", "MOBILE"), blue: false },
+    { text: ct("app-design-section/design-solutions:7", "APP"), blue: false },
+    { text: ct("app-design-section/design-solutions:8", "DESIGN"), blue: true },
+    { text: ct("app-design-section/design-solutions:9", "SOLUTIONS"), blue: true },
+    { text: ct("app-design-section/design-solutions:10", "WE"), blue: false },
+    { text: ct("app-design-section/design-solutions:11", "OFFER"), blue: false },
   ];
 
+  const words = useContentList("app-design-section/design-solutions:2", words__d);
+
   return (
-    <h2
+    <HeadingTag
+      ck="app-design-section/design-solutions:4"
+      tag="h2"
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily: "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(30px, 4.5vw, 60px)",
-      }}
-    >
+      }}>
       {words.map((w, i) => (
         <motion.span
           key={i}
@@ -238,12 +244,14 @@ function AnimatedHeadline({ inView }) {
           {w.text}
         </motion.span>
       ))}
-    </h2>
+    </HeadingTag>
   );
 }
 
 /* ─── Main Export ────────────────────────────────────────── */
 export function DesignSolutions() {
+  const ct = useCt();
+  const solutions = useContentList("app-design-section/design-solutions:1", solutions__d);
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -291,9 +299,10 @@ export function DesignSolutions() {
             initial={{ opacity: 0, y: 22 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.62, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Comprehensive design services tailored to bring your mobile app vision to life with precision and excellence.
-          </motion.p>
+          >{ct(
+            "app-design-section/design-solutions:5",
+            "Comprehensive design services tailored to bring your mobile app vision to life with precision and excellence."
+          )}</motion.p>
 
           <motion.div
             className="ds-header-rule"

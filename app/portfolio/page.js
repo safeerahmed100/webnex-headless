@@ -10,6 +10,9 @@ import { CTA } from "@/components/portfolio-section/cta";
 import { getSeoMetadata } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Portfolio | Webnex Designs",
   description:
@@ -26,19 +29,22 @@ export async function generateMetadata() {
 }
 
 export default async function PortfolioPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   return (
-    <div className="min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        <Projects />
-        <AppShowcase />
-        {/* <WebsiteShowcase /> */}
-        {/* <Testimonials /> */}
-        {/* <CTA /> */}
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          <Projects />
+          <AppShowcase />
+          {/* <WebsiteShowcase /> */}
+          {/* <Testimonials /> */}
+          {/* <CTA /> */}
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

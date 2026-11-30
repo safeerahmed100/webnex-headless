@@ -1,10 +1,12 @@
 "use client";
-
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function CTA() {
+  const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
@@ -22,8 +24,8 @@ export function CTA() {
         {/* Animated Background GIF - Smooth Radial Mask Blend */}
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
           <img
-            src="/Images/Slider-Liquid-Blob-Ani.gif"
-            alt="Animated background"
+            src={ct("contact-us-section/cta:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+            alt={ct("contact-us-section/cta:2", "Animated background")}
             className="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-screen"
             style={{
               width: "100%",
@@ -50,7 +52,10 @@ export function CTA() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             {/* Main Heading */}
-            <motion.h2
+            <HeadingTag
+              ck="contact-us-section/cta:3"
+              tag="h2"
+              animated
               className="text-white mt-0 mb-2 sm:mb-4 md:mb-6 mx-auto max-w-[1200px] text-center uppercase block w-full"
               style={{
                 fontFamily: "Boldonse, Arial, sans-serif",
@@ -68,10 +73,8 @@ export function CTA() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Let’s Grow <span className="text-[#2D7CFF]">Together</span>
-            </motion.h2>
+              transition={{ duration: 0.8, delay: 0.4 }}>{ct("contact-us-section/cta:4", "Let’s Grow ")}<span className="text-[#2D7CFF]">{ct("contact-us-section/cta:5", "Together")}</span>
+            </HeadingTag>
 
             {/* Subtitle */}
             <motion.p
@@ -86,13 +89,10 @@ export function CTA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Your success is our success at Webnex Designs Being a good brand
-              consulting agency, we are proud of changing visions into powerful
-              stories that customers would want to associate with. We base our
-              work on creativity, cooperation, and a common understanding of the
-              goal of helping brands grow further than they expected.
-            </motion.p>
+            >{ct(
+              "contact-us-section/cta:6",
+              "Your success is our success at Webnex Designs Being a good brand consulting agency, we are proud of changing visions into powerful stories that customers would want to associate with. We base our work on creativity, cooperation, and a common understanding of the goal of helping brands grow further than they expected."
+            )}</motion.p>
 
             <motion.p
               className="sec-desc-2 text-white text-xs sm:text-base md:text-lg lg:text-xl leading-normal sm:leading-relaxed mt-0 mb-3 sm:mb-5 md:mb-6 max-w-3xl mx-auto text-center font-normal w-full block"
@@ -106,10 +106,10 @@ export function CTA() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-            >
-              Need to bring your brand to a new level? Get in touch with us, and
-              we will begin creating something extraordinary.
-            </motion.p>
+            >{ct(
+              "contact-us-section/cta:7",
+              "Need to bring your brand to a new level? Get in touch with us, and we will begin creating something extraordinary."
+            )}</motion.p>
 
             {/* CTA Button */}
             <motion.div
@@ -177,9 +177,7 @@ export function CTA() {
                     transition: "color 0.7s ease",
                     fontFamily: "Boldonse, Inter, system-ui, sans-serif",
                   }}
-                >
-                  Schedule a Consultation
-                </span>
+                >{ct("contact-us-section/cta:8", "Schedule a Consultation")}</span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                   style={{
@@ -232,7 +230,7 @@ export function CTA() {
       <InquiryModal
         isOpen={isModalOpen}
         onClose={closeModal}
-        packageName="Contact Us Inquiry"
+        packageName={ct("contact-us-section/cta:9", "Contact Us Inquiry")}
       />
     </div>
   );

@@ -26,6 +26,9 @@ import { CTA } from "@/components/seo-section/cta";
 import { getSeoMetadata, getFaqs } from "@/lib/wordpress";
 import { SeoSchema } from "@/components/shared/seo-schema";
 
+import { ContentProvider } from "@/components/content/content-provider";
+import { getPageContentMap } from "@/lib/content";
+
 const fallbackMetadata = {
   title: "Affordable SEO Services in USA | Best SEO Services USA",
   description:
@@ -42,37 +45,40 @@ export async function generateMetadata() {
 }
 
 export default async function SEOPage() {
+  const content = await getPageContentMap(PAGE_PATH);
   const faqs = await getFaqs(PAGE_PATH);
 
   return (
-    <div className="min-h-screen">
-      <SeoSchema path={PAGE_PATH} />
-      <Header />
-      <main>
-        <Hero />
-        {/* <AgencyIntro /> */}
-        <PrototypeDesign />
-        <MobileUIUX />
-        <Features />
-        <AndroidDesign />
-        <BenefitsOfWorking />
-        <DevelopingDesigns />
-        <CustomUIUX />
-        <TrustedEcommerce />
-        {/* <ResponsiveUIUX /> */}
-        <MobileAppDesignTrends />
-        <ProcessWorkflow />
-        {/* <Projects /> */}
-        {/* <Pricing /> */}
-        <Experience />
-        {/* <StatsLogos /> */}
-        {/* <Testimonials /> */}
-        {/* <BrandPotential /> */}
-        <FAQ items={faqs} />
-        {/* <Blog /> */}
-        <CTA />
-      </main>
-      <Footer />
-    </div>
+    <ContentProvider content={content}>
+      <div className="min-h-screen">
+        <SeoSchema path={PAGE_PATH} />
+        <Header />
+        <main>
+          <Hero />
+          {/* <AgencyIntro /> */}
+          <PrototypeDesign />
+          <MobileUIUX />
+          <Features />
+          <AndroidDesign />
+          <BenefitsOfWorking />
+          <DevelopingDesigns />
+          <CustomUIUX />
+          <TrustedEcommerce />
+          {/* <ResponsiveUIUX /> */}
+          <MobileAppDesignTrends />
+          <ProcessWorkflow />
+          {/* <Projects /> */}
+          {/* <Pricing /> */}
+          <Experience />
+          {/* <StatsLogos /> */}
+          {/* <Testimonials /> */}
+          {/* <BrandPotential /> */}
+          <FAQ items={faqs} />
+          {/* <Blog /> */}
+          <CTA />
+        </main>
+        <Footer />
+      </div>
+    </ContentProvider>
   );
 }

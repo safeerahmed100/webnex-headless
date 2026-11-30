@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function TrustedEcommerce() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function TrustedEcommerce() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsE-Commerce/ce0c8910-6054-42fd-a629-8c1896f6d98d.png"
-                alt="Prototype Design"
+                src={ct(
+                  "illustration-section/trusted-ecommerce:1",
+                  "/Website/WebnexDesignsE-Commerce/ce0c8910-6054-42fd-a629-8c1896f6d98d.png"
+                )}
+                alt={ct("illustration-section/trusted-ecommerce:2", "Prototype Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -25,34 +31,31 @@ export function TrustedEcommerce() {
           </div>
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 order-2 lg:order-1">
-            <h2
+            <HeadingTag
+              ck="illustration-section/trusted-ecommerce:3"
+              tag="h2"
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Trusted{" "}
-              <span className="text-[#2D7CFF]">E-Commerce Website </span>{" "}
-              Developers
-            </h2>
+              }}>{ct("illustration-section/trusted-ecommerce:4", "Trusted")}{" "}
+              <span className="text-[#2D7CFF]">{ct("illustration-section/trusted-ecommerce:5", "E-Commerce Website ")}</span>{" "}{ct("illustration-section/trusted-ecommerce:6", "Developers")}</HeadingTag>
 
             {/* Description */}
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">
-              By choosing Webnex Design, you are selecting a team knowledgeable
-              of both business and technology.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "illustration-section/trusted-ecommerce:7",
+              "By choosing Webnex Design, you are selecting a team knowledgeable of both business and technology."
+            )}</p>
 
             {/* BENEFITS INCLUDE Label */}
-            <h3
+            <HeadingTag
+              ck="illustration-section/trusted-ecommerce:8"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Our developers bring:
-            </h3>
+              }}>{ct("illustration-section/trusted-ecommerce:9", "Our developers bring:")}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-3 mb-8">
@@ -71,9 +74,10 @@ export function TrustedEcommerce() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Expertise in Shopify, WooCommerce, and Magento.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct(
+                  "illustration-section/trusted-ecommerce:10",
+                  "Expertise in Shopify, WooCommerce, and Magento."
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -90,9 +94,10 @@ export function TrustedEcommerce() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Excellent project management and problem-solving abilities.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct(
+                  "illustration-section/trusted-ecommerce:11",
+                  "Excellent project management and problem-solving abilities."
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -109,9 +114,10 @@ export function TrustedEcommerce() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Handle challenging integrations firsthand.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct(
+                  "illustration-section/trusted-ecommerce:12",
+                  "Handle challenging integrations firsthand."
+                )}</span>
               </div>
               <div className="flex items-start gap-3">
                 <div className="mt-1 flex-shrink-0">
@@ -128,15 +134,16 @@ export function TrustedEcommerce() {
                     />
                   </svg>
                 </div>
-                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">
-                  Open correspondence and commitment to deadlines.
-                </span>
+                <span className="text-white text-[18px] md:text-[20px] leading-[24px] font-semibold">{ct(
+                  "illustration-section/trusted-ecommerce:13",
+                  "Open correspondence and commitment to deadlines."
+                )}</span>
               </div>
             </div>
-            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">
-              We create enduring relationships for long-term expansion, not just
-              websites.
-            </p>
+            <p className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6">{ct(
+              "illustration-section/trusted-ecommerce:14",
+              "We create enduring relationships for long-term expansion, not just websites."
+            )}</p>
           </div>
         </div>
       </div>

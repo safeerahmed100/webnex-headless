@@ -1,9 +1,10 @@
 "use client";
-
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+
+import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -20,6 +21,7 @@ const staggerContainer = {
 };
 
 export function AgencyIntro() {
+  const ct = useCt();
   const router = useRouter();
 
   return (
@@ -49,12 +51,10 @@ export function AgencyIntro() {
                   lineHeight: "1.2",
                   textTransform: "uppercase",
                 }}
-              >
-                WHO WE ARE?
-              </div>
+              >{ct("sections/agency-intro:1", "WHO WE ARE?")}</div>
               <Image
-                src="/Images/Space-Man-Final.png"
-                alt="Space Man"
+                src={ct("sections/agency-intro:2", "/Images/Space-Man-Final.png")}
+                alt={ct("sections/agency-intro:3", "Space Man")}
                 width={1200}
                 height={1200}
                 className="object-contain w-full h-auto max-w-[1200px] sm:max-w-[400px] md:max-w-[800px] lg:max-w-[1200px]"
@@ -73,7 +73,10 @@ export function AgencyIntro() {
               className="agency-intro-motion space-y-6 lg:space-y-8 w-full lg:w-auto order-2 lg:order-1 lg:text-left"
             >
               {/* Main Title - Matching the design exactly */}
-              <motion.h2
+              <HeadingTag
+                ck="sections/agency-intro:4"
+                tag="h2"
+                animated
                 variants={fadeInUp}
                 className="agency-intro-heading"
                 style={{
@@ -85,14 +88,11 @@ export function AgencyIntro() {
                   lineHeight: 1.2,
                   letterSpacing: "-0.02em",
                   margin: 0,
-                }}
-              >
-                <span style={{ color: "#fff" }}>Ideas That Work</span>
+                }}>
+                <span style={{ color: "#fff" }}>{ct("sections/agency-intro:5", "Ideas That Work")}</span>
                 <br />
-                <span style={{ color: "#3A82F7" }}>
-                  Design That Makes Sense
-                </span>
-              </motion.h2>
+                <span style={{ color: "#3A82F7" }}>{ct("sections/agency-intro:6", "Design That Makes Sense")}</span>
+              </HeadingTag>
 
               <motion.p
                 variants={fadeInUp}
@@ -102,12 +102,10 @@ export function AgencyIntro() {
                   fontSize: "clamp(18px, 2.5vw, 26px)",
                   lineHeight: "1.5",
                 }}
-              >
-                Webnex Designs is a digital marketing agency in the USA. We
-                build websites, create brand identities, run SEO, and manage
-                social media and marketing. We keep our process simple: good
-                design, honest communication, and work you can count on.
-              </motion.p>
+              >{ct(
+                "sections/agency-intro:7",
+                "Webnex Designs is a digital marketing agency in the USA. We build websites, create brand identities, run SEO, and manage social media and marketing. We keep our process simple: good design, honest communication, and work you can count on."
+              )}</motion.p>
 
               {/* CTA Button - Liquid Animation */}
               <motion.div
@@ -176,9 +174,7 @@ export function AgencyIntro() {
                       fontFamily: "Boldonse, sans-serif",
                       color: "#000000",
                     }}
-                  >
-                    Get Started
-                  </span>
+                  >{ct("sections/agency-intro:8", "Get Started")}</span>
                   <div
                     className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                     style={{

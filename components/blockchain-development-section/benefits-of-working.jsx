@@ -1,34 +1,69 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function BenefitsOfWorking() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      title: "Experienced Development Team",
+      title: ct(
+        "blockchain-development-section/benefits-of-working:8",
+        "Experienced Development Team"
+      ),
       description:
-        "Developers experienced in blockchain technologies, smart contracts, and decentralized applications.",
+        ct(
+          "blockchain-development-section/benefits-of-working:9",
+          "Developers experienced in blockchain technologies, smart contracts, and decentralized applications."
+        ),
     },
     {
-      title: "Flexible Development Solutions",
+      title: ct(
+        "blockchain-development-section/benefits-of-working:10",
+        "Flexible Development Solutions"
+      ),
       description:
-        "Blockchain projects planned around different business models and technical requirements.",
+        ct(
+          "blockchain-development-section/benefits-of-working:11",
+          "Blockchain projects planned around different business models and technical requirements."
+        ),
     },
     {
-      title: "Custom Blockchain Systems",
+      title: ct(
+        "blockchain-development-section/benefits-of-working:12",
+        "Custom Blockchain Systems"
+      ),
       description:
-        "Every blockchain environment is developed according to the project's functionality and objectives.",
+        ct(
+          "blockchain-development-section/benefits-of-working:13",
+          "Every blockchain environment is developed according to the project's functionality and objectives."
+        ),
     },
     {
-      title: "Security-Focused Development",
+      title: ct(
+        "blockchain-development-section/benefits-of-working:14",
+        "Security-Focused Development"
+      ),
       description:
-        "Solutions developed with attention to secure transactions, protected data, and reliable system performance.",
+        ct(
+          "blockchain-development-section/benefits-of-working:15",
+          "Solutions developed with attention to secure transactions, protected data, and reliable system performance."
+        ),
     },
     {
-      title: "Ongoing Technical Support",
+      title: ct(
+        "blockchain-development-section/benefits-of-working:16",
+        "Ongoing Technical Support"
+      ),
       description:
-        "Support continues after deployment through monitoring, updates, maintenance, and future improvements.",
+        ct(
+          "blockchain-development-section/benefits-of-working:17",
+          "Support continues after deployment through monitoring, updates, maintenance, and future improvements."
+        ),
     },
   ];
+
+  const points = useContentList("blockchain-development-section/benefits-of-working:1", points__d);
 
   return (
     <section
@@ -40,31 +75,31 @@ export function BenefitsOfWorking() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="blockchain-development-section/benefits-of-working:2"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY BUSINESSES CHOOSE{" "}
+              }}>{ct(
+              "blockchain-development-section/benefits-of-working:3",
+              "WHY BUSINESSES CHOOSE"
+            )}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>
-            </h2>
+              >{ct("blockchain-development-section/benefits-of-working:4", "WEBNEX DESIGNS")}</span>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Businesses work with Webnex Designs because we focus on creating
-              blockchain solutions that remain secure, organized, and practical
-              for long-term use.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "blockchain-development-section/benefits-of-working:5",
+              "Businesses work with Webnex Designs because we focus on creating blockchain solutions that remain secure, organized, and practical for long-term use."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -100,8 +135,14 @@ export function BenefitsOfWorking() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Blockchain Development/image_2024_07_25T20_08_09_432Z-1024x683.webp"
-                alt="Why Businesses Choose Webnex Designs"
+                src={ct(
+                  "blockchain-development-section/benefits-of-working:6",
+                  "/Website/Blockchain Development/image_2024_07_25T20_08_09_432Z-1024x683.webp"
+                )}
+                alt={ct(
+                  "blockchain-development-section/benefits-of-working:7",
+                  "Why Businesses Choose Webnex Designs"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"

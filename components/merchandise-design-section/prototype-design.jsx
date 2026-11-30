@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -14,8 +17,11 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/WebnexDesignsMerchandise/DALL_E.png"
-                alt="Merchandise Design"
+                src={ct(
+                  "merchandise-design-section/prototype-design:1",
+                  "/Website/WebnexDesignsMerchandise/DALL_E.png"
+                )}
+                alt={ct("merchandise-design-section/prototype-design:2", "Merchandise Design")}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -26,39 +32,40 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="merchandise-design-section/prototype-design:3"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE WEBNEX DESIGNS FOR{" "}
+              }}>{ct(
+              "merchandise-design-section/prototype-design:4",
+              "WHY CHOOSE WEBNEX DESIGNS FOR"
+            )}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                MERCHANDISE DESIGN
-              </span>
+              >{ct("merchandise-design-section/prototype-design:5", "MERCHANDISE DESIGN")}</span>
               ?
-            </h2>
+            </HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Merchandise design is about creating products that represent a
-              brand in a clear and consistent way. Webnex Designs provides
-              merchandise designing services in the USA with attention to brand
-              identity, product style, and design consistency across different
-              materials.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "merchandise-design-section/prototype-design:6",
+              "Merchandise design is about creating products that represent a brand in a clear and consistent way. Webnex Designs provides merchandise designing services in the USA with attention to brand identity, product style, and design consistency across different materials."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "Custom merchandise designs for different products.",
+                ct(
+                  "merchandise-design-section/prototype-design:7",
+                  "Custom merchandise designs for different products."
+                ),
                 "Consistent branding across apparel and promotional items.",
                 "Print-ready artwork with organized design files.",
                 "Designs prepared for different sizes and product formats.",

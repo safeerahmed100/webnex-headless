@@ -1,7 +1,10 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useCt } from "@/components/content/content-provider";
+
 export function MobileUIUX() {
+  const ct = useCt();
   return (
     <section
       className="bg-black text-white overflow-hidden"
@@ -12,48 +15,47 @@ export function MobileUIUX() {
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 items-center main-grid">
           {/* LEFT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content">
-            <h2
+            <HeadingTag
+              ck="copywriting-section/mobile-ui-ux:1"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE{" "}
+              }}>{ct("copywriting-section/mobile-ui-ux:2", "WHY CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                WEBNEX DESIGNS
-              </span>{" "}
-              FOR COPYWRITING?
-            </h2>
+              >{ct("copywriting-section/mobile-ui-ux:3", "WEBNEX DESIGNS")}</span>{" "}{ct("copywriting-section/mobile-ui-ux:4", "FOR COPYWRITING?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Webnex Designs creates copy that reflects your business, services,
-              and brand message. Our approach focuses on understanding your
-              goals, organizing information clearly, and creating content that
-              connects with your audience.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "copywriting-section/mobile-ui-ux:5",
+              "Webnex Designs creates copy that reflects your business, services, and brand message. Our approach focuses on understanding your goals, organizing information clearly, and creating content that connects with your audience."
+            )}</p>
 
-            <h3
+            <HeadingTag
+              ck="copywriting-section/mobile-ui-ux:6"
+              tag="h3"
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              Our copywriting services in the USA include:
-            </h3>
+              }}>{ct(
+              "copywriting-section/mobile-ui-ux:7",
+              "Our copywriting services in the USA include:"
+            )}</HeadingTag>
 
             {/* Feature List */}
             <div className="space-y-4 lg:space-y-5">
               {[
-                "Content created around your business needs",
+                ct(
+                  "copywriting-section/mobile-ui-ux:8",
+                  "Content created around your business needs"
+                ),
                 "Clear messaging that matches your brand voice",
                 "SEO-friendly content structure",
                 "Consistent writing across websites and digital platforms",
@@ -89,8 +91,14 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsCopywritingServices/1231231.png"
-                alt="Why Choose Webnex Designs for Copywriting?"
+                src={ct(
+                  "copywriting-section/mobile-ui-ux:9",
+                  "/Website/WebnexDesignsCopywritingServices/1231231.png"
+                )}
+                alt={ct(
+                  "copywriting-section/mobile-ui-ux:10",
+                  "Why Choose Webnex Designs for Copywriting?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 600px, 100vw"

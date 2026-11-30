@@ -1,25 +1,42 @@
 "use client";
 import Image from "next/image";
 
+import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
 export function PrototypeDesign() {
-  const points = [
+  const ct = useCt();
+  const points__d = [
     {
-      label: "Creative Gameplay",
-      text: "Game mechanics designed to create engaging and interactive experiences.",
+      label: ct("game-development-section/prototype-design:10", "Creative Gameplay"),
+      text: ct(
+        "game-development-section/prototype-design:11",
+        "Game mechanics designed to create engaging and interactive experiences."
+      ),
     },
     {
-      label: "Custom Development",
-      text: "Every game is developed to match the goals, style, and requirements of the project.",
+      label: ct("game-development-section/prototype-design:12", "Custom Development"),
+      text: ct(
+        "game-development-section/prototype-design:13",
+        "Every game is developed to match the goals, style, and requirements of the project."
+      ),
     },
     {
-      label: "Responsive Performance",
-      text: "Games optimized for smooth performance across supported platforms and devices.",
+      label: ct("game-development-section/prototype-design:14", "Responsive Performance"),
+      text: ct(
+        "game-development-section/prototype-design:15",
+        "Games optimized for smooth performance across supported platforms and devices."
+      ),
     },
     {
-      label: "Thoughtful Design",
-      text: "Characters, environments, and visual elements created with a consistent art direction.",
+      label: ct("game-development-section/prototype-design:16", "Thoughtful Design"),
+      text: ct(
+        "game-development-section/prototype-design:17",
+        "Characters, environments, and visual elements created with a consistent art direction."
+      ),
     },
   ];
+
+  const points = useContentList("game-development-section/prototype-design:1", points__d);
 
   return (
     <section
@@ -33,8 +50,14 @@ export function PrototypeDesign() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src="/Website/Game Development/key-feature-img-1.webp"
-                alt="Why Choose Our Game Development Services?"
+                src={ct(
+                  "game-development-section/prototype-design:2",
+                  "/Website/Game Development/key-feature-img-1.webp"
+                )}
+                alt={ct(
+                  "game-development-section/prototype-design:3",
+                  "Why Choose Our Game Development Services?"
+                )}
                 fill
                 priority
                 sizes="(min-width:1024px) 500px, 100vw"
@@ -45,33 +68,27 @@ export function PrototypeDesign() {
 
           {/* RIGHT: Headings + Copy */}
           <div className="lg:col-span-6 min-w-0 main-content order-2 lg:order-2">
-            <h2
+            <HeadingTag
+              ck="game-development-section/prototype-design:4"
+              tag="h2"
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
                   "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-              }}
-            >
-              WHY CHOOSE OUR{" "}
+              }}>{ct("game-development-section/prototype-design:5", "WHY CHOOSE OUR")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
                     "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
-              >
-                GAME DEVELOPMENT
-              </span>{" "}
-              SERVICES?
-            </h2>
+              >{ct("game-development-section/prototype-design:6", "GAME DEVELOPMENT")}</span>{" "}{ct("game-development-section/prototype-design:7", "SERVICES?")}</HeadingTag>
 
             {/* Description */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">
-              Game development services in the USA at Webnex Designs are built
-              around creativity, functionality, and a smooth player experience.
-              Every game is developed to match the project's vision, style, and
-              purpose while maintaining consistent design and performance.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mb-6">{ct(
+              "game-development-section/prototype-design:8",
+              "Game development services in the USA at Webnex Designs are built around creativity, functionality, and a smooth player experience. Every game is developed to match the project's vision, style, and purpose while maintaining consistent design and performance."
+            )}</p>
 
             {/* Feature List */}
             <div className="space-y-6 lg:space-y-8">
@@ -102,10 +119,10 @@ export function PrototypeDesign() {
             </div>
 
             {/* Bottom Note */}
-            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">
-              Planning, design, development, testing, and refinement are
-              connected throughout every stage of the project.
-            </p>
+            <p className="advantages-description text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[560px] mt-6">{ct(
+              "game-development-section/prototype-design:9",
+              "Planning, design, development, testing, and refinement are connected throughout every stage of the project."
+            )}</p>
           </div>
         </div>
       </div>
