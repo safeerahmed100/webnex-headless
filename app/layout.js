@@ -84,20 +84,7 @@ export default async function RootLayout({ children }) {
           }}
         />
 */}
-<meta name="google-site-verification" content="jDWG9wltWycNyKOT5EQjxxMyGpB0ovY1gq2WsrFs0Jg" />
 
-<Script
-  src="https://www.googletagmanager.com/gtag/js?id=G-8CE18KEH3R"
-  strategy="afterInteractive"
-/>
-  <Script id="google-analytics" strategy="afterInteractive">
-  {`
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8CE18KEH3R');
-  `}
-</Script>
   
       </head>
       <body
