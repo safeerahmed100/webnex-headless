@@ -54,7 +54,7 @@ function trackingId(value, pattern, fallback = "") {
 
 export default async function RootLayout({ children }) {
   const siteContent = await getSiteContentMap();
-  const gtmId = trackingId(siteContent?.["site/tracking:gtm"], /^GTM-[A-Z0-9]+$/, "GTM-5WWV7K22");
+  const gtmId = trackingId(siteContent?.["site/tracking:gtm"], /^GTM-[A-Z0-9]+$/);
   const gaId = trackingId(siteContent?.["site/tracking:ga4"], /^G-[A-Z0-9]+$/);
 
   return (
