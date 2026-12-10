@@ -63,6 +63,7 @@ export default async function RootLayout({ children }) {
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+{/*
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,6 +83,8 @@ export default async function RootLayout({ children }) {
             }),
           }}
         />
+*/}
+
       </head>
       <body
         className={`${boldonse.variable} ${inter.variable} font-sans antialiased overflow-x-hidden`}
