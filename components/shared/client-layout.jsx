@@ -23,25 +23,11 @@ export function ClientLayout({ children }) {
 
   const contactOptions__d = [
     {
-      id: "tollfree",
-      label: ct("shared/client-layout:5", "Toll-Free Support"),
-      value: "(888) 832-0605",
-      link: ct("shared/client-layout:6", "tel:+18888320605"),
-      type: "tel",
-    },
-    {
       id: "direct",
       label: ct("shared/client-layout:7", "Direct Line"),
       value: "(716) 274-3800",
       link: ct("shared/client-layout:8", "tel:+17162743800"),
       type: "tel",
-    },
-    {
-      id: "whatsapp",
-      label: ct("shared/client-layout:9", "WhatsApp Support"),
-      value: "+1 (716) 438-6732",
-      link: ct("shared/client-layout:10", "https://wa.me/17164386732"),
-      type: "whatsapp",
     },
     {
       id: "email",
