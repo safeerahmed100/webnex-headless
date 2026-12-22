@@ -38,9 +38,7 @@ jobs:
       USE_WORDPRESS_DEPLOY: ${{ secrets.WEBNEX_DEPLOY_KEY != '' }}
     steps:
       - name: Why this run started
-        run: echo "Reason — $REASON"
-        env: 
-            REASON: ${{ github.event.client_payload.reason || github.event_name }}
+        run: echo "Reason — ${{ github.event.client_payload.reason || github.event_name }}"
 
       - name: Get the code
         uses: actions/checkout@v7

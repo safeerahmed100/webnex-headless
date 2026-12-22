@@ -54,7 +54,7 @@ function trackingId(value, pattern, fallback = "") {
 
 export default async function RootLayout({ children }) {
   const siteContent = await getSiteContentMap();
-  const gtmId = trackingId(siteContent?.["site/tracking:gtm"], /^GTM-[A-Z0-9]+$/);
+  const gtmId = trackingId(siteContent?.["site/tracking:gtm"], /^GTM-[A-Z0-9]+$/, "GTM-5WWV7K22");
   const gaId = trackingId(siteContent?.["site/tracking:ga4"], /^G-[A-Z0-9]+$/);
 
   return (
@@ -63,7 +63,6 @@ export default async function RootLayout({ children }) {
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-{/*
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -83,9 +82,6 @@ export default async function RootLayout({ children }) {
             }),
           }}
         />
-*/}
-
-  
       </head>
       <body
         className={`${boldonse.variable} ${inter.variable} font-sans antialiased overflow-x-hidden`}
