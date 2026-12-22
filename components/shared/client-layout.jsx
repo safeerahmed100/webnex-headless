@@ -9,6 +9,8 @@ import { Phone, Mail, Copy, Check, X, ExternalLink } from "lucide-react";
 
 import { useContentList, useCt } from "@/components/content/content-provider";
 
+import { withSlash } from "@/lib/links";
+
 export function ClientLayout({ children }) {
   const ct = useCt();
   const [contentLoading, setContentLoading] = useState(false);
@@ -193,7 +195,7 @@ export function ClientLayout({ children }) {
                         }}
                       >
                         <a
-                          href={opt.link}
+                          href={withSlash(opt.link)}
                           style={{
                             fontSize: "13px",
                             color: "#FFFFFF",

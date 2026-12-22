@@ -6,6 +6,8 @@ import { HeadingTag, useContentList, useCt, useContentListGroup } from "@/compon
 
 import { MediaImage } from "@/components/shared/media";
 
+import { withSlash } from "@/lib/links";
+
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
   animate: { opacity: 1, y: 0 },
@@ -419,7 +421,7 @@ export function Projects() {
                   >
                     {project.isWebsite ? (
                       <motion.a
-                        href={project.url}
+                        href={withSlash(project.url)}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}

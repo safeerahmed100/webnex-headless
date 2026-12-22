@@ -32,6 +32,8 @@ import { usePathname } from "next/navigation";
 
 import { useContentList, useCt } from "@/components/content/content-provider";
 
+import { withSlash } from "@/lib/links";
+
 const navigation__d = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about-us" },
@@ -369,7 +371,7 @@ export function Header() {
                             onMouseLeave={() => setServicesDropdownOpen(false)}
                           >
                             <Link
-                              href={item.href}
+                              href={withSlash(item.href)}
                               onClick={(e) => handleNavClick(e, item.href)}
                               className="transition-all duration-300 group whitespace-nowrap flex items-center gap-1"
                               style={{
@@ -466,7 +468,7 @@ export function Header() {
                                       return (
                                         <Link
                                           key={subItem.name}
-                                          href={subItem.href}
+                                          href={withSlash(subItem.href)}
                                           className="group relative flex flex-col items-center text-center transition-all duration-300"
                                           style={{
                                             fontFamily: "Inter, sans-serif",
@@ -559,7 +561,7 @@ export function Header() {
                                       }}
                                     >{ct("shared/header:4", "Need something custom?")}</p>
                                     <Link
-                                      href={ct("shared/header:5", "/contact-us")}
+                                      href={withSlash(ct("shared/header:5", "/contact-us"))}
                                       className="group flex items-center gap-2 transition-all duration-300"
                                       style={{
                                         fontFamily: "Boldonse, sans-serif",
@@ -602,7 +604,7 @@ export function Header() {
                       return (
                         <Link
                           key={item.name}
-                          href={item.href}
+                          href={withSlash(item.href)}
                           onClick={(e) => handleNavClick(e, item.href)}
                           className="transition-all duration-300 group whitespace-nowrap"
                           style={{
@@ -925,7 +927,7 @@ export function Header() {
                                 return (
                                   <Link
                                     key={subItem.name}
-                                    href={subItem.href}
+                                    href={withSlash(subItem.href)}
                                     style={{
                                       display: "flex",
                                       alignItems: "center",
@@ -981,7 +983,7 @@ export function Header() {
                     return (
                       <Link
                         key={item.name}
-                        href={item.href}
+                        href={withSlash(item.href)}
                         onClick={(e) => {
                           handleNavClick(e, item.href);
                           setOpen(false);

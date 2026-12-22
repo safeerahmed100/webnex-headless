@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 
 import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
 
+import { withSlash } from "@/lib/links";
+
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
   animate: { opacity: 1, y: 0 },
@@ -476,7 +478,7 @@ export function Features() {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          router.push(service.link);
+                          router.push(withSlash(service.link));
                         }}
                         className="group inline-flex items-center transition-all duration-700 hover:scale-[1.05] focus:outline-none relative overflow-hidden"
                         style={{

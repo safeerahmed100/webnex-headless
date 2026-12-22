@@ -1,7 +1,8 @@
 "use client";
-
 import Link from "next/link";
 import { useState } from "react";
+
+import { withSlash } from "@/lib/links";
 
 const PAGE_SIZE = 12;
 
@@ -10,7 +11,7 @@ export function PostCard({ post }) {
   const href = `${post.path}/`;
   return (
     <article className="wn-blog-card">
-      <Link href={href} className="wn-blog-card-media" aria-label={post.title}>
+      <Link href={withSlash(href)} className="wn-blog-card-media" aria-label={post.title}>
         {post.image ? (
           // Images live on the WordPress server, so a plain <img> is used.
           // eslint-disable-next-line @next/next/no-img-element
@@ -27,10 +28,10 @@ export function PostCard({ post }) {
           {post.dateLabel ? <span>{post.dateLabel}</span> : null}
         </div>
         <h3 className="wn-blog-card-title">
-          <Link href={href}>{post.title}</Link>
+          <Link href={withSlash(href)}>{post.title}</Link>
         </h3>
         {post.excerpt ? <div className="wn-blog-excerpt">{post.excerpt}</div> : null}
-        <Link href={href} className="wn-blog-readmore">
+        <Link href={withSlash(href)} className="wn-blog-readmore">
           Read article <span aria-hidden>→</span>
         </Link>
       </div>

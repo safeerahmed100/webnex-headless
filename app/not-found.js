@@ -194,7 +194,7 @@ export default function NotFound() {
               Return Home
             </Link>
             <Link
-              href="/contact-us"
+              href="/contact-us/"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

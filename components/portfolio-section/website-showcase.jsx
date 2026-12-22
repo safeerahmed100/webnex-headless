@@ -6,6 +6,8 @@ import { websitePortfolioData as websitePortfolioData__d } from "@/lib/websitePo
 
 import { HeadingTag, useCt, useContentList } from "@/components/content/content-provider";
 
+import { withSlash } from "@/lib/links";
+
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
   animate: { opacity: 1, y: 0 },
@@ -170,7 +172,7 @@ export function WebsiteShowcase() {
                   }}
                 >
                   <motion.a
-                    href={website.url}
+                    href={withSlash(website.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -320,7 +322,7 @@ export function WebsiteShowcase() {
                   {selectedImage.url}
                 </p>
                 <motion.a
-                  href={selectedImage.url}
+                  href={withSlash(selectedImage.url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-[12px] font-semibold text-base"

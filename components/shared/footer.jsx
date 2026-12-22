@@ -15,6 +15,8 @@ import {
 
 import { useContentList, useCt } from "@/components/content/content-provider";
 
+import { withSlash } from "@/lib/links";
+
 const quickLinks__d = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about-us" },
@@ -98,7 +100,7 @@ export function Footer() {
                     {socialLinks.map((link) => (
                       <a
                         key={link.name}
-                        href={link.href}
+                        href={withSlash(link.href)}
                         className="hover:text-white transition-colors p-[40]"
                         style={{ color: "#3A82F7" }}
                       >
@@ -112,7 +114,9 @@ export function Footer() {
                 <div className="mt-[8px] flex flex-col gap-[4] items-center md:items-start w-full">
                   <div className="flex flex-wrap  justify-around md:justify-around gap-[4] w-full">
                     <a
-                      href={ct("shared/footer:7", "https://search.google.com/local/writereview?placeid=")}
+                      href={withSlash(
+                        ct("shared/footer:7", "https://search.google.com/local/writereview?placeid=")
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/20 transition-all duration-300"
@@ -144,7 +148,9 @@ export function Footer() {
                       <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">{ct("shared/footer:9", "Google")}</span>
                     </a>
                     <a
-                      href={ct("shared/footer:10", "https://www.trustpilot.com/review/webnexdesigns.com")}
+                      href={withSlash(
+                        ct("shared/footer:10", "https://www.trustpilot.com/review/webnexdesigns.com")
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/20 transition-all duration-300"
@@ -164,7 +170,7 @@ export function Footer() {
                       <span className="text-[13px] font-bold text-[#3A82F7] group-hover:text-white transition-colors tracking-wide font-sans">{ct("shared/footer:12", "Trustpilot")}</span>
                     </a>
                     <a
-                      href={ct("shared/footer:13", "https://clutch.co/profile/webnexdesigns")}
+                      href={withSlash(ct("shared/footer:13", "https://clutch.co/profile/webnexdesigns"))}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group inline-flex items-center gap-2.5 px-4.5 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/20 transition-all duration-300"
@@ -237,7 +243,7 @@ export function Footer() {
                         {quickLinks.map((link) => (
                           <li key={link.name} className="py-[5]">
                             <a
-                              href={link.href}
+                              href={withSlash(link.href)}
                               className="text-white hover:text-blue-500 transition-colors no-underline"
                               style={{
                                 color: "#FFFFFF",
@@ -266,7 +272,7 @@ export function Footer() {
                         {services.map((service) => (
                           <li key={service.name} className="py-[5]">
                             <a
-                              href={service.href}
+                              href={withSlash(service.href)}
                               className="text-white hover:text-blue-500 transition-colors no-underline"
                               style={{
                                 color: "#FFFFFF",
@@ -361,7 +367,7 @@ export function Footer() {
                               }}
                             />
                             <a
-                              href={ct("shared/footer:24", "tel:+(716) 274-3800")}
+                              href={withSlash(ct("shared/footer:24", "tel:+(716) 274-3800"))}
                               className="text-white hover:text-blue-500 transition-colors no-underline"
                               style={{
                                 color: "#FFFFFF",
@@ -383,7 +389,7 @@ export function Footer() {
                               }}
                             />
                             <a
-                              href={ct("shared/footer:26", "mailto:info@webnexdesigns.com")}
+                              href={withSlash(ct("shared/footer:26", "mailto:info@webnexdesigns.com"))}
                               className="text-white hover:text-blue-500 transition-colors no-underline"
                               style={{
                                 color: "#FFFFFF",
@@ -433,7 +439,7 @@ export function Footer() {
                     }}
                   >
                     <a
-                      href={ct("shared/footer:29", "/terms-and-conditions")}
+                      href={withSlash(ct("shared/footer:29", "/terms-and-conditions"))}
                       style={{
                         color: "inherit",
                         textDecoration: "none",
@@ -447,7 +453,7 @@ export function Footer() {
                     >{ct("shared/footer:30", "Terms & Conditions")}</a>{" "}
                     |{" "}
                     <a
-                      href={ct("shared/footer:31", "/privacy-policy")}
+                      href={withSlash(ct("shared/footer:31", "/privacy-policy"))}
                       style={{
                         color: "inherit",
                         textDecoration: "none",
@@ -461,7 +467,7 @@ export function Footer() {
                     >{ct("shared/footer:32", "Privacy Policy")}</a>{" "}
                     |{" "}
                     <a
-                      href={ct("shared/footer:33", "/cookies-policy")}
+                      href={withSlash(ct("shared/footer:33", "/cookies-policy"))}
                       style={{
                         color: "inherit",
                         textDecoration: "none",

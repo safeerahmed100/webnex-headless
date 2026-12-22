@@ -30,7 +30,7 @@ export function PromoBanner() {
 
   const handleClaimOffer = () => {
     handleClose();
-    router.push("/website-design-brief-form");
+    router.push("/website-design-brief-form/");
   };
 
   return (

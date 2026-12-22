@@ -63,7 +63,7 @@ export default function CookiesPolicyPage() {
             <p style={{ marginBottom: "32px" }}>
               This policy works together with our{" "}
               <a
-                href="/privacy-policy"
+                href="/privacy-policy/"
                 style={{ color: "#3A82F7", textDecoration: "underline" }}
               >
                 Privacy Policy

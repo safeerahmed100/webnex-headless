@@ -342,7 +342,7 @@ export function Projects() {
             }}
           >
             <button
-              onClick={() => router.push("/portfolio")}
+              onClick={() => router.push("/portfolio/")}
               className="group inline-flex items-center transition-all duration-700 hover:scale-[1.05] focus:outline-none relative overflow-hidden"
               style={{
                 height: "clamp(48px, 6vw, 58px)",

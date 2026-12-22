@@ -118,7 +118,7 @@ export function Hero() {
         {/* Gradient Button */}
         <div style={{ marginTop: "1.2rem" }}>
           <button
-            onClick={() => router.push("/contact-us")}
+            onClick={() => router.push("/contact-us/")}
             className="group inline-flex items-center transition-all duration-700 hover:scale-[1.05] focus:outline-none relative overflow-hidden"
             style={{
               height: "58px",

@@ -6,6 +6,8 @@ import { appPortfolioData as appPortfolioData__d } from "@/lib/appPortfolioData"
 
 import { HeadingTag, useCt, useContentList } from "@/components/content/content-provider";
 
+import { withSlash } from "@/lib/links";
+
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
   animate: { opacity: 1, y: 0 },
@@ -310,7 +312,7 @@ export function AppShowcase() {
                     >
                       {app.appStore && (
                         <motion.a
-                          href={app.appStore}
+                          href={withSlash(app.appStore)}
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{
@@ -343,7 +345,7 @@ export function AppShowcase() {
                       )}
                       {app.googlePlay && (
                         <motion.a
-                          href={app.googlePlay}
+                          href={withSlash(app.googlePlay)}
                           target="_blank"
                           rel="noopener noreferrer"
                           style={{
