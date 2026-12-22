@@ -5,11 +5,13 @@ import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { SITE_URL } from "@/lib/wordpress";
 
 const inter = localFont({
-  src: "../public/fonts/Inter-Variable.woff2",
+  src: "../public/fonts/Inter-Variable-latin.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-sans",
 });
 const boldonse = localFont({
-  src: "../public/fonts/Boldonse-Regular.ttf",
+  src: "../public/fonts/Boldonse-Regular-latin.woff2",
   variable: "--font-boldonse",
 });
 
@@ -54,7 +56,7 @@ function trackingId(value, pattern, fallback = "") {
 
 export default async function RootLayout({ children }) {
   const siteContent = await getSiteContentMap();
-  const gtmId = trackingId(siteContent?.["site/tracking:gtm"], /^GTM-[A-Z0-9]+$/, "GTM-5WWV7K22");
+  const gtmId = trackingId(siteContent?.["site/tracking:gtm"], /^GTM-[A-Z0-9]+$/);
   const gaId = trackingId(siteContent?.["site/tracking:ga4"], /^G-[A-Z0-9]+$/);
 
   return (
@@ -63,6 +65,7 @@ export default async function RootLayout({ children }) {
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+{/*
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,6 +85,9 @@ export default async function RootLayout({ children }) {
             }),
           }}
         />
+*/}
+
+  
       </head>
       <body
         className={`${boldonse.variable} ${inter.variable} font-sans antialiased overflow-x-hidden`}

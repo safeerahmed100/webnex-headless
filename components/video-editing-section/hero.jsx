@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { BackgroundMedia, MediaImage } from "@/components/shared/media";
 
 const heroMobileStyles = `
   @media (max-width: 768px) {
@@ -57,17 +57,14 @@ export function Hero() {
               style={{
                 width: "min(1200px, 100vw)",
                 height: "min(1200px, 150vw)",
-                backgroundImage:
-                  "url('/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif')",
-                backgroundRepeat: "no-repeat",
-                backgroundPosition: "center",
-                backgroundSize: "contain",
                 filter: "blur(55px) saturate(140%)",
                 opacity: 0.75,
                 transform: "translateY(-5%)",
-                mixBlendMode: "screen",
-              }}
-            />
+                mixBlendMode: "screen"
+              }}><BackgroundMedia
+                src="/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41-glow.mp4"
+                fit="contain"
+                position="center" /></div>
           </div>
 
           <HeadingTag
@@ -248,7 +245,7 @@ export function Hero() {
                 aspectRatio: "1/1",
               }}
             >
-              <Image
+              <MediaImage
                 src={ct(
                   "video-editing-section/hero:11",
                   "/Website/VIdeo Editing/marketing-video-maker.webp"
@@ -257,7 +254,7 @@ export function Hero() {
                 fill
                 priority
                 style={{ objectFit: "contain" }}
-              />
+                fetchPriority="high" />
             </div>
           </div>
         </section>

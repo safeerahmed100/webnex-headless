@@ -1,9 +1,9 @@
 "use client";
-import Image from "next/image";
 import React, { useState } from "react";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { BackgroundMedia, MediaImage } from "@/components/shared/media";
 
 export function Hero() {
   const ct = useCt();
@@ -80,17 +80,19 @@ export function Hero() {
             style={{
               width: "min(1200px, 100vw)",
               height: "min(1200px, 150vw)",
-              backgroundImage:
-                "url('/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif')",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              backgroundSize: "contain",
-              filter: "blur(55px) saturate(140%)", // reduced blur for visibility
-              opacity: 0.75, // slightly increased for clearer visibility
+
+              // reduced blur for visibility
+              filter: "blur(55px) saturate(140%)",
+
+              // slightly increased for clearer visibility
+              opacity: 0.75,
+
               transform: "translateY(-5%)",
-              mixBlendMode: "screen",
-            }}
-          />
+              mixBlendMode: "screen"
+            }}><BackgroundMedia
+              src="/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41-glow.mp4"
+              fit="contain"
+              position="center" /></div>
         </div>
 
         <HeadingTag
@@ -309,16 +311,16 @@ export function Hero() {
               aspectRatio: "1/1",
             }}
           >
-            <Image
+            <MediaImage
               src={ct(
                 "illustration-section/hero:10",
-                "/Website/WebnexDesignsillustration/designer-3d-flat-icon-with-sketchpad-colors-concept-creative-design-business-aesthetics.png"
+                "/Website/WebnexDesignsillustration/designer-3d-flat-icon-with-sketchpad-colors-concept-creative-design-business-aesthetics.webp"
               )}
               alt={ct("illustration-section/hero:11", "Neon animation")}
               fill
               priority
               className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-            />
+              fetchPriority="high" />
           </div>
         </div>
       </section>

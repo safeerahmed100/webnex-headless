@@ -93,17 +93,15 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "copywriting-section/mobile-ui-ux:9",
-                  "/Website/WebnexDesignsCopywritingServices/1231231.png"
+                  "/Website/WebnexDesignsCopywritingServices/1231231.webp"
                 )}
                 alt={ct(
                   "copywriting-section/mobile-ui-ux:10",
                   "Why Choose Webnex Designs for Copywriting?"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

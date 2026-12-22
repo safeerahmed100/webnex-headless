@@ -19,14 +19,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "ecommerce-section/prototype-design:1",
-                  "/Website/WebnexDesignsE-Commerce/ecommerce-website-development-services.png"
+                  "/Website/WebnexDesignsE-Commerce/ecommerce-website-development-services.webp"
                 )}
                 alt={ct("ecommerce-section/prototype-design:2", "E-Commerce Website Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

@@ -1,9 +1,9 @@
 "use client";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -21,7 +21,7 @@ const staggerContainer = {
 
 const projects = [
   {
-    src: "/Images/0a9f5b80bf65f680315638ff8c85607b-ezgif.gif",
+    src: "/Images/0a9f5b80bf65f680315638ff8c85607b-ezgif.mp4",
     alt: "Project 1 - Mobile App Design",
     width: 628,
     height: 498,
@@ -33,31 +33,31 @@ const projects = [
     height: 498,
   },
   {
-    src: "/Images/image_processing20210212-10212-3ez1a3.gif",
+    src: "/Images/image_processing20210212-10212-3ez1a3.mp4",
     alt: "Project 3 - E-commerce Platform",
     width: 414,
     height: 377,
   },
   {
-    src: "/Images/5470dc8892d35b47e56022b8ab8f5b70-ezgif2.gif",
+    src: "/Images/5470dc8892d35b47e56022b8ab8f5b70-ezgif2.mp4",
     alt: "Project 4 - Mobile Shopping App",
     width: 414,
     height: 377,
   },
   {
-    src: "/Images/2dbeec6888651fb932d47f4f43a5cd4459f9249b.gif.gif",
+    src: "/Images/2dbeec6888651fb932d47f4f43a5cd4459f9249b.gif.mp4",
     alt: "Project 5 - Dashboard Design",
     width: 414,
     height: 374,
   },
   {
-    src: "/Images/0e8a821e1af158a376e6dda473de56d124bd4f07.gif",
+    src: "/Images/0e8a821e1af158a376e6dda473de56d124bd4f07.mp4",
     alt: "Project 6 - Web Application",
     width: 630,
     height: 498,
   },
   {
-    src: "/Images/Rectangle23841.gif",
+    src: "/Images/Rectangle23841.mp4",
     alt: "Project 7 - Portfolio Website",
     width: 630,
     height: 498,
@@ -180,7 +180,7 @@ export function Projects() {
                 className="rounded-[14px] overflow-hidden bg-black"
                 style={{ margin: "8px" }}
               >
-                <Image
+                <MediaImage
                   src={projects[0].src}
                   alt={projects[0].alt}
                   width={628}
@@ -200,7 +200,7 @@ export function Projects() {
                 className="rounded-[14px] overflow-hidden bg-black"
                 style={{ margin: "8px" }}
               >
-                <Image
+                <MediaImage
                   src={projects[1].src}
                   alt={projects[1].alt}
                   width={626}
@@ -227,7 +227,7 @@ export function Projects() {
                 className="rounded-[14px] overflow-hidden bg-black"
                 style={{ margin: "8px" }}
               >
-                <Image
+                <MediaImage
                   src={projects[2].src}
                   alt={projects[2].alt}
                   width={414}
@@ -247,7 +247,7 @@ export function Projects() {
                 className="rounded-[14px] overflow-hidden bg-black"
                 style={{ margin: "8px" }}
               >
-                <Image
+                <MediaImage
                   src={projects[3].src}
                   alt={projects[3].alt}
                   width={414}
@@ -267,7 +267,7 @@ export function Projects() {
                 className="rounded-[14px] overflow-hidden bg-black"
                 style={{ margin: "8px" }}
               >
-                <Image
+                <MediaImage
                   src={projects[4].src}
                   alt={projects[4].alt}
                   width={414}
@@ -294,7 +294,7 @@ export function Projects() {
                 className="rounded-[14px] overflow-hidden bg-black"
                 style={{ margin: "8px" }}
               >
-                <Image
+                <MediaImage
                   src={projects[5].src}
                   alt={projects[5].alt}
                   width={630}
@@ -314,7 +314,7 @@ export function Projects() {
                 className="rounded-[14px] overflow-hidden bg-black"
                 style={{ margin: "8px" }}
               >
-                <Image
+                <MediaImage
                   src={projects[6].src}
                   alt={projects[6].alt}
                   width={630}

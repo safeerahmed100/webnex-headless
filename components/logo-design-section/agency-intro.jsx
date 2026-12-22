@@ -19,18 +19,16 @@ export function AgencyIntro() {
               <Image
                 src={ct(
                   "logo-design-section/agency-intro:1",
-                  "/Website/WebnexDesignsLogoDesignService/67568157-a8bb-44b3.png"
+                  "/Website/WebnexDesignsLogoDesignService/67568157-a8bb-44b3.webp"
                 )}
                 alt={ct(
                   "logo-design-section/agency-intro:2",
                   "Why Choose Webnex Designs for Logo Design?"
                 )}
                 fill
-                priority
                 unoptimized
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </div>
 

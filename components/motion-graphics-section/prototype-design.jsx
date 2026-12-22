@@ -29,14 +29,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "motion-graphics-section/prototype-design:2",
-                  "/Website/WebnexDesignsMotionGraphicsServices/adasd.png"
+                  "/Website/WebnexDesignsMotionGraphicsServices/adasd.webp"
                 )}
                 alt={ct("motion-graphics-section/prototype-design:3", "Why Motion Graphics Matter")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

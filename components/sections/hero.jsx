@@ -47,6 +47,8 @@ export function Hero() {
         muted
         loop
         playsInline
+        preload="auto"
+        poster="/heroBackgroundVideo-poster.webp"
         style={{
           position: "absolute",
           top: 0,
@@ -57,7 +59,7 @@ export function Hero() {
           zIndex: 0,
         }}
       >
-        <source src={ct("sections/hero:1", "/heroBackgroundVideo.mp4")} type="video/mp4" />
+        <source src={ct("sections/hero:1", "/heroBackgroundVideo-opt.mp4")} type="video/mp4" />
       </video>
 
       {/* Dark Overlay for text readability */}

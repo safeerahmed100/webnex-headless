@@ -128,14 +128,12 @@ export function BenefitsOfWorking() {
               <Image
                 src={ct(
                   "motion-graphics-section/benefits-of-working:10",
-                  "/Website/WebnexDesignsMotionGraphicsServices/1891ab36-6d5b-4cda-8304-15fb48ea.png"
+                  "/Website/WebnexDesignsMotionGraphicsServices/1891ab36-6d5b-4cda-8304-15fb48ea.webp"
                 )}
                 alt={ct("motion-graphics-section/benefits-of-working:11", "Industries We Serve")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

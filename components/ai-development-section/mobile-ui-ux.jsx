@@ -79,13 +79,11 @@ export function MobileUIUX() {
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src={ct("ai-development-section/mobile-ui-ux:6", "/Images/astraunat.png")}
+                src={ct("ai-development-section/mobile-ui-ux:6", "/Images/astraunat.webp")}
                 alt={ct("ai-development-section/mobile-ui-ux:7", "Why Webnex Designs?")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

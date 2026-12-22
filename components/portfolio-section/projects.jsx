@@ -1,10 +1,10 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import { useState, useMemo } from "react";
 import { websitePortfolioData as websitePortfolioData__d } from "@/lib/websitePortfolioData";
-
 import { HeadingTag, useContentList, useCt, useContentListGroup } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -42,36 +42,36 @@ const toWebsiteProject = (website) => ({
 const portfolioData__d = {
   web: websitePortfolioData__d.map(toWebsiteProject),
   app: [
-    { src: "/assets/portfolio/App/Maskgroup.png", alt: "App Project 1" },
-    { src: "/assets/portfolio/App/Maskgroup-1.png", alt: "App Project 2" },
-    { src: "/assets/portfolio/App/Maskgroup-2.png", alt: "App Project 3" },
-    { src: "/assets/portfolio/App/Maskgroup-3.png", alt: "App Project 4" },
-    { src: "/assets/portfolio/App/Maskgroup-4.png", alt: "App Project 5" },
-    { src: "/assets/portfolio/App/Maskgroup-5.png", alt: "App Project 6" },
-    { src: "/assets/portfolio/App/Maskgroup-6.png", alt: "App Project 7" },
-    { src: "/assets/portfolio/App/Maskgroup-7.png", alt: "App Project 8" },
+    { src: "/assets/portfolio/App/Maskgroup.webp", alt: "App Project 1" },
+    { src: "/assets/portfolio/App/Maskgroup-1.webp", alt: "App Project 2" },
+    { src: "/assets/portfolio/App/Maskgroup-2.webp", alt: "App Project 3" },
+    { src: "/assets/portfolio/App/Maskgroup-3.webp", alt: "App Project 4" },
+    { src: "/assets/portfolio/App/Maskgroup-4.webp", alt: "App Project 5" },
+    { src: "/assets/portfolio/App/Maskgroup-5.webp", alt: "App Project 6" },
+    { src: "/assets/portfolio/App/Maskgroup-6.webp", alt: "App Project 7" },
+    { src: "/assets/portfolio/App/Maskgroup-7.webp", alt: "App Project 8" },
   ],
   logo: [
-    { src: "/assets/portfolio/Logo/01.png", alt: "Logo Project 1" },
-    { src: "/assets/portfolio/Logo/02.png", alt: "Logo Project 2" },
-    { src: "/assets/portfolio/Logo/03.png", alt: "Logo Project 3" },
-    { src: "/assets/portfolio/Logo/04.png", alt: "Logo Project 4" },
-    { src: "/assets/portfolio/Logo/05.png", alt: "Logo Project 5" },
-    { src: "/assets/portfolio/Logo/06.gif", alt: "Logo Project 6" },
-    { src: "/assets/portfolio/Logo/07.png", alt: "Logo Project 7" },
-    { src: "/assets/portfolio/Logo/08.png", alt: "Logo Project 8" },
+    { src: "/assets/portfolio/Logo/01.webp", alt: "Logo Project 1" },
+    { src: "/assets/portfolio/Logo/02.webp", alt: "Logo Project 2" },
+    { src: "/assets/portfolio/Logo/03.webp", alt: "Logo Project 3" },
+    { src: "/assets/portfolio/Logo/04.webp", alt: "Logo Project 4" },
+    { src: "/assets/portfolio/Logo/05.webp", alt: "Logo Project 5" },
+    { src: "/assets/portfolio/Logo/06.mp4", alt: "Logo Project 6" },
+    { src: "/assets/portfolio/Logo/07.webp", alt: "Logo Project 7" },
+    { src: "/assets/portfolio/Logo/08.webp", alt: "Logo Project 8" },
   ],
   branding: [
     {
-      src: "/assets/portfolio/Branding/Grid-01.jpg",
+      src: "/assets/portfolio/Branding/Grid-01.webp",
       alt: "Branding Project 1",
     },
     {
-      src: "/assets/portfolio/Branding/Grid-02.jpg",
+      src: "/assets/portfolio/Branding/Grid-02.webp",
       alt: "Branding Project 2",
     },
     {
-      src: "/assets/portfolio/Branding/Grid-03.jpg",
+      src: "/assets/portfolio/Branding/Grid-03.webp",
       alt: "Branding Project 3",
     },
     {
@@ -90,69 +90,69 @@ const portfolioData__d = {
   ],
   animation: [
     {
-      src: "/assets/portfolio/animation/Maskgroup.gif",
+      src: "/assets/portfolio/animation/Maskgroup.mp4",
       alt: "Animation Project 1",
     },
     {
-      src: "/assets/portfolio/animation/Maskgroup-2.gif",
+      src: "/assets/portfolio/animation/Maskgroup-2.mp4",
       alt: "Animation Project 2",
     },
     {
-      src: "/assets/portfolio/animation/Maskgroup-3.gif",
+      src: "/assets/portfolio/animation/Maskgroup-3.mp4",
       alt: "Animation Project 3",
     },
     {
-      src: "/assets/portfolio/animation/Maskgroup-4.gif",
+      src: "/assets/portfolio/animation/Maskgroup-4.mp4",
       alt: "Animation Project 4",
     },
     {
-      src: "/assets/portfolio/animation/Maskgroup-5.gif",
+      src: "/assets/portfolio/animation/Maskgroup-5.mp4",
       alt: "Animation Project 5",
     },
     {
-      src: "/assets/portfolio/animation/Maskgroup-6.gif",
+      src: "/assets/portfolio/animation/Maskgroup-6.mp4",
       alt: "Animation Project 6",
     },
     {
-      src: "/assets/portfolio/animation/Maskgroup-7.gif",
+      src: "/assets/portfolio/animation/Maskgroup-7.mp4",
       alt: "Animation Project 7",
     },
     {
-      src: "/assets/portfolio/animation/Maskgroup-8.gif",
+      src: "/assets/portfolio/animation/Maskgroup-8.mp4",
       alt: "Animation Project 8",
     },
   ],
   merchandise: [
     {
-      src: "/assets/portfolio/marchandise/01.png",
+      src: "/assets/portfolio/marchandise/01.webp",
       alt: "Merchandise Project 1",
     },
     {
-      src: "/assets/portfolio/marchandise/02.png",
+      src: "/assets/portfolio/marchandise/02.webp",
       alt: "Merchandise Project 2",
     },
     {
-      src: "/assets/portfolio/marchandise/03.png",
+      src: "/assets/portfolio/marchandise/03.webp",
       alt: "Merchandise Project 3",
     },
     {
-      src: "/assets/portfolio/marchandise/04.png",
+      src: "/assets/portfolio/marchandise/04.webp",
       alt: "Merchandise Project 4",
     },
     {
-      src: "/assets/portfolio/marchandise/05.png",
+      src: "/assets/portfolio/marchandise/05.webp",
       alt: "Merchandise Project 5",
     },
     {
-      src: "/assets/portfolio/marchandise/06.png",
+      src: "/assets/portfolio/marchandise/06.webp",
       alt: "Merchandise Project 6",
     },
     {
-      src: "/assets/portfolio/marchandise/07.png",
+      src: "/assets/portfolio/marchandise/07.webp",
       alt: "Merchandise Project 7",
     },
     {
-      src: "/assets/portfolio/marchandise/08.png",
+      src: "/assets/portfolio/marchandise/08.webp",
       alt: "Merchandise Project 8",
     },
   ],
@@ -382,7 +382,7 @@ export function Projects() {
                   }}
                   whileHover={{ boxShadow: "0 20px 40px rgba(0,0,0,0.3)" }}
                 >
-                  <Image
+                  <MediaImage
                     src={project.src}
                     alt={project.alt}
                     width={350}
@@ -597,8 +597,8 @@ export function Projects() {
                   boxShadow: "0 25px 50px rgba(0, 0, 0, 0.25)",
                 }}
               >
-                <Image
-                  src={selectedImage?.src || ct("portfolio-section/projects:8", "/assets/portfolio/Web/01.png")}
+                <MediaImage
+                  src={selectedImage?.src || ct("portfolio-section/projects:8", "/assets/portfolio/Web/01.webp")}
                   alt={selectedImage?.alt || ct("portfolio-section/projects:9", "Test image")}
                   width={1200}
                   height={1200}

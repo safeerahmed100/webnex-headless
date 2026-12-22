@@ -53,13 +53,11 @@ export function AgencyIntro() {
                 }}
               >{ct("sections/agency-intro:1", "WHO WE ARE?")}</div>
               <Image
-                src={ct("sections/agency-intro:2", "/Images/Space-Man-Final.png")}
+                src={ct("sections/agency-intro:2", "/Images/Space-Man-Final.webp")}
                 alt={ct("sections/agency-intro:3", "Space Man")}
                 width={1200}
                 height={1200}
-                className="object-contain w-full h-auto max-w-[1200px] sm:max-w-[400px] md:max-w-[800px] lg:max-w-[1200px]"
-                priority
-              />
+                className="object-contain w-full h-auto max-w-[1200px] sm:max-w-[400px] md:max-w-[800px] lg:max-w-[1200px]" />
             </motion.div>
           </div>
 

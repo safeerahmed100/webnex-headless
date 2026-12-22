@@ -269,7 +269,7 @@ export function AgencyIntro() {
           {/* <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[400px] md:h-[500px]">
               <Image
-                src="/Website/WebnexDesignsillustration/Concept-Art-Low-Re1.png"
+                src="/Website/WebnexDesignsillustration/Concept-Art-Low-Re1.webp"
                 alt="Mobile App Design Mockups"
                 fill
                 priority

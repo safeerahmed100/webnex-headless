@@ -75,13 +75,11 @@ export function Footer() {
               <div className="flex-col">
                 <div>
                   <Image
-                    src={ct("shared/footer:4", "/Images/logo.png")}
+                    src={ct("shared/footer:4", "/Images/logo.webp")}
                     alt={ct("shared/footer:5", "WEBNEX DESIGNS")}
                     width={150}
                     height={40}
-                    className="h-[100px] lg:h-[120px] w-auto object-contain"
-                    priority
-                  />
+                    className="h-[100px] lg:h-[120px] w-auto object-contain" />
                 </div>
                 <div>
                   <div
@@ -349,28 +347,6 @@ export function Footer() {
                                 letterSpacing: "-0.02em",
                               }}
                             >{ct("shared/footer:21", "151 Broadway Suite 310, Providence, RI 02903")}</a>
-                          </li>
-                          <li
-                            className="py-[5] flex"
-                            style={{ gap: "12px", alignItems: "flex-start" }}
-                          >
-                            <Phone
-                              size={18}
-                              style={{
-                                color: "#3A82F7",
-                                flexShrink: 0,
-                                minWidth: "18px",
-                              }}
-                            />
-                            <a
-                              href={ct("shared/footer:22", "tel:+(888) 832-0605")}
-                              className="text-white hover:text-blue-500 transition-colors no-underline"
-                              style={{
-                                color: "#FFFFFF",
-                                lineHeight: "1.5",
-                                letterSpacing: "-0.02em",
-                              }}
-                            >{ct("shared/footer:23", "(888) 832-0605")}</a>
                           </li>
                           <li
                             className="py-[5] flex"

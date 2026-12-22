@@ -36,14 +36,12 @@ export function TrustedEcommerce() {
               <Image
                 src={ct(
                   "logo-design-section/trusted-ecommerce:2",
-                  "/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.png"
+                  "/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.webp"
                 )}
                 alt={ct("logo-design-section/trusted-ecommerce:3", "Logo Design Approach")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </motion.div>
 

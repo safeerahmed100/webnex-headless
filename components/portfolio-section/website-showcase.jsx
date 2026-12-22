@@ -294,9 +294,7 @@ export function WebsiteShowcase() {
                   width={1400}
                   height={900}
                   className="w-full h-auto object-cover"
-                  unoptimized
-                  priority
-                />
+                  unoptimized />
               </div>
 
               {/* Website Info */}

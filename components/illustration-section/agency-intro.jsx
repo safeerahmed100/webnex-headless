@@ -19,17 +19,15 @@ export function AgencyIntro() {
               <Image
                 src={ct(
                   "illustration-section/agency-intro:1",
-                  "/Website/WebnexDesignsillustration/Concept-Art-Low-Re1.png"
+                  "/Website/WebnexDesignsillustration/Concept-Art-Low-Re1.webp"
                 )}
                 alt={ct(
                   "illustration-section/agency-intro:2",
                   "Why Choose Webnex Designs for Illustration Services?"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </div>
 

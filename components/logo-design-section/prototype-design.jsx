@@ -62,14 +62,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "logo-design-section/prototype-design:6",
-                  "/Website/WebnexDesignsLogoDesignService/pensive-brunette-woman-shirt-sitting-floor-with-laptop-computer-looking-up-gra.png"
+                  "/Website/WebnexDesignsLogoDesignService/pensive-brunette-woman-shirt-sitting-floor-with-laptop-computer-looking-up-gra.webp"
                 )}
                 alt={ct("logo-design-section/prototype-design:7", "Logo Design Plans")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </motion.div>
         </div>

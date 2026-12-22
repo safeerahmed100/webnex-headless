@@ -88,14 +88,12 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "ecommerce-section/custom-ui-ux:8",
-                  "/Website/WebnexDesignsE-Commerce/Grou.png"
+                  "/Website/WebnexDesignsE-Commerce/Grou.webp"
                 )}
                 alt={ct("ecommerce-section/custom-ui-ux:9", "Shopify Development Services")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

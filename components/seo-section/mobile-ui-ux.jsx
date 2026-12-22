@@ -89,14 +89,12 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "seo-section/mobile-ui-ux:8",
-                  "/Website/WebnexDesignsSEOServices/seo_cove.png"
+                  "/Website/WebnexDesignsSEOServices/seo_cove.webp"
                 )}
                 alt={ct("seo-section/mobile-ui-ux:9", "Technical SEO Services")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

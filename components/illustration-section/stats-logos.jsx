@@ -1,8 +1,8 @@
 "use client";
 import { motion } from "framer-motion";
-import Image from "next/image";
-
 import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 const testimonials__d = [
   {
@@ -85,10 +85,10 @@ export function StatsLogos() {
                       alignItems: "flex-start",
                     }}
                   >{ct("illustration-section/stats-logos:3", "WHAT OUR")}</span>
-                  <Image
+                  <MediaImage
                     src={ct(
                       "illustration-section/stats-logos:4",
-                      "/Images/e35959d909724da0bff09bcff904cca216deb3db.gif"
+                      "/Images/e35959d909724da0bff09bcff904cca216deb3db.mp4"
                     )}
                     alt={ct("illustration-section/stats-logos:5", "Testimonials Animation")}
                     width={180}
@@ -156,10 +156,10 @@ export function StatsLogos() {
             transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
           >
             <div className="relative">
-              <Image
+              <MediaImage
                 src={ct(
                   "illustration-section/stats-logos:7",
-                  "/Images/1292607_Person_Woman_1080x1920-2.gif"
+                  "/Images/1292607_Person_Woman_1080x1920-2.mp4"
                 )}
                 alt={ct("illustration-section/stats-logos:8", "Client testimonial")}
                 width={480}
@@ -180,7 +180,7 @@ export function StatsLogos() {
           >
             {/* Quote Icon */}
             <div className="mb-8">
-              <Image
+              <MediaImage
                 src={ct("illustration-section/stats-logos:9", "/Images/Vector.svg")}
                 alt={ct("illustration-section/stats-logos:10", "Quote Icon")}
                 width={80}
@@ -281,10 +281,10 @@ export function StatsLogos() {
 
             {/* Decorative Elements */}
             <div className="mt-12 relative">
-              <Image
+              <MediaImage
                 src={ct(
                   "illustration-section/stats-logos:14",
-                  "/Images/3a9a566377c9d8b84c10c3a54e7aa65f4f4c5431.png"
+                  "/Images/3a9a566377c9d8b84c10c3a54e7aa65f4f4c5431.webp"
                 )}
                 alt={ct("illustration-section/stats-logos:15", "Decorative elements")}
                 width={480}

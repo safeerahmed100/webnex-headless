@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImg } from "@/components/shared/media";
 
 export function Testimonials() {
   const ct = useCt();
@@ -28,8 +28,8 @@ export function Testimonials() {
           className="absolute inset-0 bottom-[-400] right-[300]"
           style={{ opacity: 0.3, zIndex: -1 }}
         >
-          <img
-            src={ct("portfolio-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+          <MediaImg
+            src={ct("portfolio-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.mp4")}
             alt={ct("portfolio-section/testimonials:2", "Animated background")}
             className="w-full h-full"
             style={{
@@ -41,7 +41,8 @@ export function Testimonials() {
               display: "block",
               transform: "scaleX(1.5) scaleY(0.5)",
             }}
-          />
+            loading="lazy"
+            decoding="async" />
         </div>
 
         {/* Content Container */}

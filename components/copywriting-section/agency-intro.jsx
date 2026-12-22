@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 export function AgencyIntro() {
   const ct = useCt();
@@ -95,18 +95,16 @@ export function AgencyIntro() {
           {/* RIGHT: GIF Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[600px] h-[300px] sm:h-[400px] md:h-[500px]">
-              <Image
+              <MediaImage
                 src={ct(
                   "copywriting-section/agency-intro:9",
-                  "/Website/WebnexDesignsCopywritingServices/PinDown.gif"
+                  "/Website/WebnexDesignsCopywritingServices/PinDown.mp4"
                 )}
                 alt={ct("copywriting-section/agency-intro:10", "Why Good Copywriting Matters")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
                 className="object-contain"
-                unoptimized
-              />
+                unoptimized />
             </div>
           </div>
         </div>

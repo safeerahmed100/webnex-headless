@@ -5,6 +5,8 @@ import { InquiryModal } from "@/components/shared/inquiry-modal";
 
 import { HeadingTag, useCt } from "@/components/content/content-provider";
 
+import { MediaImg } from "@/components/shared/media";
+
 export function Testimonials() {
   const ct = useCt();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,8 +25,8 @@ export function Testimonials() {
       >
         {/* Animated Background GIF - Smooth Radial Mask Blend */}
         <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
-          <img
-            src={ct("about-us-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+          <MediaImg
+            src={ct("about-us-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.mp4")}
             alt={ct("about-us-section/testimonials:2", "Animated background")}
             className="absolute inset-0 w-full h-full object-cover object-center opacity-40 mix-blend-screen"
             style={{
@@ -38,7 +40,8 @@ export function Testimonials() {
               maskImage:
                 "radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 90%)",
             }}
-          />
+            loading="lazy"
+            decoding="async" />
         </div>
 
         {/* Content Container */}

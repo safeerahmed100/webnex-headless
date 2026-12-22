@@ -91,14 +91,12 @@ export function AndroidDesign() {
               <Image
                 src={ct(
                   "seo-section/android-design:13",
-                  "/Website/WebnexDesignsSEOServices/seo-agenc.png"
+                  "/Website/WebnexDesignsSEOServices/seo-agenc.webp"
                 )}
                 alt={ct("seo-section/android-design:14", "SEO Audit Services")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

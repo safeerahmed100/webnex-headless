@@ -205,14 +205,12 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "about-us-section/mobile-ui-ux:16",
-                  "/Website/WebnexDesignsAboutUs/question-mark-3d.png"
+                  "/Website/WebnexDesignsAboutUs/question-mark-3d.webp"
                 )}
                 alt={ct("about-us-section/mobile-ui-ux:17", "Mobile App UI/UX Design")}
                 fill
-                priority
                 sizes="(min-width:768px) 50vw, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </motion.div>
           </div>
         </div>

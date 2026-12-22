@@ -1,10 +1,10 @@
 "use client";
-import Image from "next/image";
 import React, { useState } from "react";
-
 import { InquiryModal } from "@/components/shared/inquiry-modal";
 
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { BackgroundMedia, MediaImage } from "@/components/shared/media";
 
 export function Hero() {
   const ct = useCt();
@@ -57,17 +57,19 @@ export function Hero() {
             style={{
               width: "min(1200px, 100vw)",
               height: "min(1200px, 150vw)",
-              backgroundImage:
-                "url('/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif')",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              backgroundSize: "contain",
-              filter: "blur(55px) saturate(140%)", // reduced blur for visibility
-              opacity: 0.75, // slightly increased for clearer visibility
+
+              // reduced blur for visibility
+              filter: "blur(55px) saturate(140%)",
+
+              // slightly increased for clearer visibility
+              opacity: 0.75,
+
               transform: "translateY(-5%)",
-              mixBlendMode: "screen",
-            }}
-          />
+              mixBlendMode: "screen"
+            }}><BackgroundMedia
+              src="/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41-glow.mp4"
+              fit="contain"
+              position="center" /></div>
         </div>
 
         <HeadingTag
@@ -286,13 +288,13 @@ export function Hero() {
               aspectRatio: "1/1",
             }}
           >
-            <Image
-              src={ct("seo-section/hero:10", "/Website/WebnexDesignsSEOServices/10.png")}
+            <MediaImage
+              src={ct("seo-section/hero:10", "/Website/WebnexDesignsSEOServices/10.webp")}
               alt={ct("seo-section/hero:11", "Neon animation")}
               fill
               priority
               style={{ objectFit: "contain" }}
-            />
+              fetchPriority="high" />
           </div>
         </div>
       </section>

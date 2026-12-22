@@ -41,17 +41,15 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "marketing-collateral-section/prototype-design:2",
-                  "/Website/WebnexDesignsMarketingCollateral/Branding-Materials-1920w.png"
+                  "/Website/WebnexDesignsMarketingCollateral/Branding-Materials-1920w.webp"
                 )}
                 alt={ct(
                   "marketing-collateral-section/prototype-design:3",
                   "Why Marketing Collateral Matters"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

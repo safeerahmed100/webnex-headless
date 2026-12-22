@@ -143,14 +143,12 @@ export function AndroidDesign() {
               <Image
                 src={ct(
                   "merchandise-design-section/android-design:13",
-                  "/Website/WebnexDesignsMerchandise/merchandise.png"
+                  "/Website/WebnexDesignsMerchandise/merchandise.webp"
                 )}
                 alt={ct("merchandise-design-section/android-design:14", "Android App Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

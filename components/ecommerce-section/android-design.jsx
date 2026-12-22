@@ -154,14 +154,12 @@ export function AndroidDesign() {
               <Image
                 src={ct(
                   "ecommerce-section/android-design:12",
-                  "/Website/WebnexDesignsAppDesignServices/glowing-blue-neon-android-logo-black-background.png"
+                  "/Website/WebnexDesignsAppDesignServices/glowing-blue-neon-android-logo-black-background.webp"
                 )}
                 alt={ct("ecommerce-section/android-design:13", "Android App Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

@@ -19,14 +19,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "about-us-section/prototype-design:1",
-                  "/Website/WebnexDesignsAboutUs/dart-board-3d-icon.png"
+                  "/Website/WebnexDesignsAboutUs/dart-board-3d-icon.webp"
                 )}
                 alt={ct("about-us-section/prototype-design:2", "Prototype Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
           {/* Text - shows second on mobile, second on lg+ */}

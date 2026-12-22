@@ -179,14 +179,12 @@ export function AndroidDesign() {
               <Image
                 src={ct(
                   "website-development-section/android-design:7",
-                  "/Website/WebnexDesignsWebsiteDevelopment/1891ab36-6d5b-4cda-8304.png"
+                  "/Website/WebnexDesignsWebsiteDevelopment/1891ab36-6d5b-4cda-8304.webp"
                 )}
                 alt={ct("website-development-section/android-design:8", "Android App Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

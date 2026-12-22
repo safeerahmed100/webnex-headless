@@ -93,17 +93,15 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "marketing-collateral-section/mobile-ui-ux:9",
-                  "/Website/WebnexDesignsMarketingCollateral/Group.png"
+                  "/Website/WebnexDesignsMarketingCollateral/Group.webp"
                 )}
                 alt={ct(
                   "marketing-collateral-section/mobile-ui-ux:10",
                   "Why Choose Webnex Designs for Marketing Collateral Design?"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

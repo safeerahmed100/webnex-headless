@@ -263,14 +263,12 @@ export function Newsletter() {
               style={{ animation: "nl-float 5s ease-in-out infinite" }}
             >
               <Image
-                src={ct("sections/newsletter:1", "/Images/123131313.png")}
+                src={ct("sections/newsletter:1", "/Images/123131313.webp")}
                 alt={ct("sections/newsletter:2", "Webnex Designs Newsletter")}
                 width={850}
                 height={850}
                 className="w-full h-auto object-contain"
-                style={{ maxWidth: "780px" }}
-                priority
-              />
+                style={{ maxWidth: "780px" }} />
             </div>
           </motion.div>
 

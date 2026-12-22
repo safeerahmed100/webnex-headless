@@ -19,14 +19,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "copywriting-section/prototype-design:1",
-                  "/Website/WebnexDesignsCopywritingServices/4b85fd95-d3eb-423e-9be8-9d4c78e4d874.png"
+                  "/Website/WebnexDesignsCopywritingServices/4b85fd95-d3eb-423e-9be8-9d4c78e4d874.webp"
                 )}
                 alt={ct("copywriting-section/prototype-design:2", "Website Copywriting Services")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

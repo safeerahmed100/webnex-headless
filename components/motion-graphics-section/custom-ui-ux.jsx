@@ -18,14 +18,12 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "motion-graphics-section/custom-ui-ux:1",
-                  "/Website/WebnexDesignsLogoDesignService/Grou.gif"
+                  "/Website/WebnexDesignsLogoDesignService/Grou.webp"
                 )}
                 alt={ct("motion-graphics-section/custom-ui-ux:2", "Custom UI/UX Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
           {/* LEFT: Headings + Copy */}

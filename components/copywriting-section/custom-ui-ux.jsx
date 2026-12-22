@@ -125,14 +125,12 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "copywriting-section/custom-ui-ux:18",
-                  "/Website/WebnexDesignsCopywritingServices/1891ab36-6d5b-4cda-8304-15fb48ea0879.png"
+                  "/Website/WebnexDesignsCopywritingServices/1891ab36-6d5b-4cda-8304-15fb48ea0879.webp"
                 )}
                 alt={ct("copywriting-section/custom-ui-ux:19", "Industries We Serve")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

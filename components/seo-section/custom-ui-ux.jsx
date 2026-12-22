@@ -96,14 +96,12 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "seo-section/custom-ui-ux:9",
-                  "/Website/WebnexDesignsSEOServices/magento_seo.png"
+                  "/Website/WebnexDesignsSEOServices/magento_seo.webp"
                 )}
                 alt={ct("seo-section/custom-ui-ux:10", "On-Page SEO Services")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

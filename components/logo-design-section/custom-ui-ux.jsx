@@ -104,15 +104,13 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "logo-design-section/custom-ui-ux:8",
-                  "/Website/WebnexDesignsLogoDesignService/Grou.gif"
+                  "/Website/WebnexDesignsLogoDesignService/Grou.webp"
                 )}
                 alt={ct("logo-design-section/custom-ui-ux:9", "Animated Logo Design Services")}
                 fill
-                priority
                 unoptimized
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </motion.div>
         </div>

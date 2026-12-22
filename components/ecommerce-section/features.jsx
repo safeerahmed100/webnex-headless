@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 export function Features() {
   const ct = useCt();
@@ -9,19 +9,17 @@ export function Features() {
     <section className="relative min-h-[80vh] text-white overflow-hidden">
       {/* Background GIF */}
       <div className="absolute inset-0 w-full h-full z-0">
-        <Image
+        <MediaImage
           src={ct(
             "ecommerce-section/features:1",
-            "/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif"
+            "/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.mp4"
           )}
           alt={ct("ecommerce-section/features:2", "Digital Marketing Background")}
           fill
           unoptimized
-          priority
           className="object-cover object-center w-full h-full"
           sizes="100vw"
-          style={{ objectFit: "cover" }}
-        />
+          style={{ objectFit: "cover" }} />
       </div>
 
       {/* Dark overlay - Multiple layers for better coverage */}

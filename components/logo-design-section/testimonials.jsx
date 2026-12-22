@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImg } from "@/components/shared/media";
 
 export function Testimonials() {
   const ct = useCt();
@@ -34,7 +34,7 @@ export function Testimonials() {
         transition={{ duration: 0.8, delay: 0.4 }}
       >
         <Image
-          src="/Images/123131313.png"
+          src="/Images/123131313.webp"
           alt="Professional woman on phone"
           width={400}
           height={600}
@@ -60,8 +60,8 @@ export function Testimonials() {
           className="logo-testimonials-bg absolute inset-0 bottom-[-400] right-[300]"
           style={{ opacity: 0.3, zIndex: -1 }}
         >
-          <img
-            src={ct("logo-design-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.gif")}
+          <MediaImg
+            src={ct("logo-design-section/testimonials:1", "/Images/Slider-Liquid-Blob-Ani.mp4")}
             alt={ct("logo-design-section/testimonials:2", "Animated background")}
             className="w-full h-full"
             style={{
@@ -74,7 +74,8 @@ export function Testimonials() {
               transform: "rotate(90deg)",
               transform: "scaleX(1.5) scaleY(0.5)",
             }}
-          />
+            loading="lazy"
+            decoding="async" />
         </div>
 
         {/* Content Container */}

@@ -277,17 +277,15 @@ export function MobileAppDesignTrends() {
               <Image
                 src={ct(
                   "logo-design-section/mobile-app-design-trends:17",
-                  "/Website/WebnexDesignsAppDesignServices/image.png"
+                  "/Website/WebnexDesignsAppDesignServices/image.webp"
                 )}
                 alt={ct(
                   "logo-design-section/mobile-app-design-trends:18",
                   "Mobile App Design Trends"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </div>
         </div>

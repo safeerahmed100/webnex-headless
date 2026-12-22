@@ -131,14 +131,12 @@ export function BenefitsOfWorking() {
               <Image
                 src={ct(
                   "seo-section/benefits-of-working:12",
-                  "/Website/WebnexDesignsSEOServices/homepage-her.png"
+                  "/Website/WebnexDesignsSEOServices/homepage-her.webp"
                 )}
                 alt={ct("seo-section/benefits-of-working:13", "Custom UI/UX Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

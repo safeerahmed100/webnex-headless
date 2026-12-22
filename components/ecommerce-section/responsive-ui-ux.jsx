@@ -38,14 +38,12 @@ export function ResponsiveUIUX() {
             <Image
               src={ct(
                 "ecommerce-section/responsive-ui-ux:5",
-                "/Website/WebnexDesignsAppDesignServices/original-2febba5ab18dd39abacb8c37d051a851.png"
+                "/Website/WebnexDesignsAppDesignServices/original-2febba5ab18dd39abacb8c37d051a851.webp"
               )}
               alt={ct("ecommerce-section/responsive-ui-ux:6", "Responsive UI/UX Design Services")}
               fill
-              priority
               sizes="(min-width:1024px) 1000px, 100vw"
-              className="object-contain"
-            />
+              className="object-contain" />
           </div>
         </div>
       </div>

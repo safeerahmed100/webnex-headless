@@ -331,7 +331,7 @@ export function Header() {
                     }}
                   >
                     <Image
-                      src={ct("shared/header:2", "/Images/logo.png")}
+                      src={ct("shared/header:2", "/Images/logo.webp")}
                       alt={ct("shared/header:3", "WEBNEX DESIGNS")}
                       width={150}
                       height={40}

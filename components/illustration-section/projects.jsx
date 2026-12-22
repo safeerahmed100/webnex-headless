@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 export function Projects() {
   const ct = useCt();
@@ -77,18 +77,16 @@ export function Projects() {
           {/* RIGHT: Image Section */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[520px] aspect-[16/12] md:aspect-[16/11] rounded-xl overflow-hidden bg-[#070b14]">
-              <Image
+              <MediaImage
                 src={ct(
                   "illustration-section/projects:6",
-                  "/Website/DigitalMarketingServices/1c05cc6bbebc3507f9969cf7abe4557a1.gif"
+                  "/Website/DigitalMarketingServices/1c05cc6bbebc3507f9969cf7abe4557a1.mp4"
                 )}
                 alt={ct("illustration-section/projects:7", "Digital glass sphere")}
                 fill
                 unoptimized
-                priority
                 className="object-cover md:object-contain"
-                sizes="(min-width:1024px) 520px, 100vw"
-              />
+                sizes="(min-width:1024px) 520px, 100vw" />
             </div>
           </div>
         </div>

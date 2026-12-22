@@ -29,17 +29,15 @@ export function AndroidDesign() {
               <Image
                 src={ct(
                   "motion-graphics-section/android-design:2",
-                  "/Website/WebnexDesignsMotionGraphicsServices/motionGraphics-Bann.png"
+                  "/Website/WebnexDesignsMotionGraphicsServices/motionGraphics-Bann.webp"
                 )}
                 alt={ct(
                   "motion-graphics-section/android-design:3",
                   "Why Choose Webnex Designs for Motion Graphics?"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

@@ -3,10 +3,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
 import { InquiryModal } from "@/components/shared/inquiry-modal";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 60 },
@@ -37,8 +37,8 @@ export function BrandPotential() {
 
         {/* Animated blob overlay */}
         <div className="absolute inset-0">
-          <Image
-            src={ct("sections/brand-potential:1", "/assets/Gif/GIF-ezgif.gif")}
+          <MediaImage
+            src={ct("sections/brand-potential:1", "/assets/Gif/GIF-ezgif.mp4")}
             alt={ct("sections/brand-potential:2", "blob")}
             width={909}
             height={1668}
@@ -98,7 +98,7 @@ export function BrandPotential() {
             className="relative"
           >
             <div className="relative">
-              <Image
+              <MediaImage
                 src={ct(
                   "sections/brand-potential:8",
                   "/assets/Gif/83e6f4689c1025201ce25e0a3225f72e 1.gif"

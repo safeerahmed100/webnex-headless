@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 export function AndroidDesign() {
   const ct = useCt();
@@ -238,17 +238,15 @@ export function AndroidDesign() {
           </div>
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-1 lg:order-2">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
-              <Image
+              <MediaImage
                 src={ct(
                   "contact-us-section/android-design:12",
-                  "/Website/WebnexDesignsAppDevelopment/c523a1f7ee3d1b.gif"
+                  "/Website/WebnexDesignsAppDevelopment/c523a1f7ee3d1b.mp4"
                 )}
                 alt={ct("contact-us-section/android-design:13", "Android App Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

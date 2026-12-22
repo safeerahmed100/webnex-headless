@@ -17,13 +17,11 @@ export function AgencyIntro() {
           <div className="lg:col-span-6 flex justify-center lg:justify-start">
             <div className="group relative w-full max-w-[500px] h-[400px] md:h-[450px]">
               <Image
-                src={ct("digital-marketing-section/agency-intro:1", "/Images/astraunat.png")}
+                src={ct("digital-marketing-section/agency-intro:1", "/Images/astraunat.webp")}
                 alt={ct("digital-marketing-section/agency-intro:2", "Why Webnex Designs?")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </div>
 

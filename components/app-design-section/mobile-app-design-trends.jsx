@@ -151,17 +151,15 @@ export function MobileAppDesignTrends() {
               <Image
                 src={ct(
                   "app-design-section/mobile-app-design-trends:16",
-                  "/Website/WebnexDesignsAppDesignServices/image.png"
+                  "/Website/WebnexDesignsAppDesignServices/image.webp"
                 )}
                 alt={ct(
                   "app-design-section/mobile-app-design-trends:17",
                   "Mobile App Design Standards"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

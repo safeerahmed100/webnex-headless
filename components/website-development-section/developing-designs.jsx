@@ -19,17 +19,15 @@ export function DevelopingDesigns() {
               <Image
                 src={ct(
                   "website-development-section/developing-designs:1",
-                  "/Website/WebnexDesignsSEOServices/Pngtre.png"
+                  "/Website/WebnexDesignsSEOServices/Pngtre.webp"
                 )}
                 alt={ct(
                   "website-development-section/developing-designs:2",
                   "Developing Designs That Work"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 400px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

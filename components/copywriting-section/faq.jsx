@@ -225,7 +225,7 @@ export function FAQ({ items } = {}) {
             <Image
               src={ct(
                 "copywriting-section/faq:4",
-                "/Images/astronaut-against-black-background-generative-ai.png"
+                "/Images/astronaut-against-black-background-generative-ai.webp"
               )}
               alt={ct("copywriting-section/faq:5", "FAQ astronaut")}
               width={650}
@@ -303,7 +303,8 @@ export function FAQ({ items } = {}) {
                           width: "12px",
                           height: "12px",
                         }}
-                      />
+                        loading="lazy"
+                        decoding="async" />
                     </motion.div>
                   </div>
                   <AnimatePresence>

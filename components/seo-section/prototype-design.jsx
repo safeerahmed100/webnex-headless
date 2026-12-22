@@ -82,14 +82,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "seo-section/prototype-design:6",
-                  "/Website/WebnexDesignsSEOServices/0beb61d7-b2e0.png"
+                  "/Website/WebnexDesignsSEOServices/0beb61d7-b2e0.webp"
                 )}
                 alt={ct("seo-section/prototype-design:7", "Why Webnex Designs for SEO?")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

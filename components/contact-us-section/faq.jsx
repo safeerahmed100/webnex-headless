@@ -1,9 +1,9 @@
 "use client";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
 import { useState } from "react";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 const testimonials = [
   {
@@ -126,10 +126,10 @@ export function FAQ({ items } = {}) {
                       alignItems: "flex-start",
                     }}
                   >{ct("contact-us-section/faq:2", "FREQUENTLY")}</span>
-                  <Image
+                  <MediaImage
                     src={ct(
                       "contact-us-section/faq:3",
-                      "/Images/e35959d909724da0bff09bcff904cca216deb3db.gif"
+                      "/Images/e35959d909724da0bff09bcff904cca216deb3db.mp4"
                     )}
                     alt={ct("contact-us-section/faq:4", "Testimonials Animation")}
                     width={180}
@@ -197,10 +197,10 @@ export function FAQ({ items } = {}) {
             transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
           >
             <div className="relative">
-              <Image
+              <MediaImage
                 src={ct(
                   "contact-us-section/faq:6",
-                  "/Images/astronaut-against-black-background-generative-ai.png"
+                  "/Images/astronaut-against-black-background-generative-ai.webp"
                 )}
                 alt={ct("contact-us-section/faq:7", "Client testimonial")}
                 width={650}
@@ -263,7 +263,7 @@ export function FAQ({ items } = {}) {
                       }}
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                     >
-                      <Image
+                      <MediaImage
                         src={ct("contact-us-section/faq:9", "/Images/arrowVector.svg")}
                         alt={ct("contact-us-section/faq:10", "Dropdown arrow")}
                         width={16}

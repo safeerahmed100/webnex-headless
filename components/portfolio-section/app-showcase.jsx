@@ -327,7 +327,7 @@ export function AppShowcase() {
                           <Image
                             src={ct(
                               "portfolio-section/app-showcase:6",
-                              "/assets/portfolio/AppDesign/AppStoreButton.png"
+                              "/assets/portfolio/AppDesign/AppStoreButton.webp"
                             )}
                             alt={ct("portfolio-section/app-showcase:7", "Apple App Store")}
                             width={160}
@@ -360,7 +360,7 @@ export function AppShowcase() {
                           <Image
                             src={ct(
                               "portfolio-section/app-showcase:8",
-                              "/assets/portfolio/AppDesign/PlayStoreButton.png"
+                              "/assets/portfolio/AppDesign/PlayStoreButton.webp"
                             )}
                             alt={ct("portfolio-section/app-showcase:9", "Google Play Store")}
                             width={160}

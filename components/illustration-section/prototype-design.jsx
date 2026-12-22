@@ -115,17 +115,15 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "illustration-section/prototype-design:15",
-                  "/Website/WebnexDesignsillustration/48430c73-6521-4509.png"
+                  "/Website/WebnexDesignsillustration/48430c73-6521-4509.webp"
                 )}
                 alt={ct(
                   "illustration-section/prototype-design:16",
                   "Why Work with Webnex Designs?"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

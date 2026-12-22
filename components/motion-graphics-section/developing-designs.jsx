@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 export function DevelopingDesigns() {
   const ct = useCt();
@@ -16,20 +16,18 @@ export function DevelopingDesigns() {
           {/* LEFT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-start order-2 lg:order-1">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
-              <Image
+              <MediaImage
                 src={ct(
                   "motion-graphics-section/developing-designs:1",
-                  "/Website/WebnexDesignsAppDesignServices/354979522c01244af92ca7b0f9a57b24.gif"
+                  "/Website/WebnexDesignsAppDesignServices/354979522c01244af92ca7b0f9a57b24.mp4"
                 )}
                 alt={ct(
                   "motion-graphics-section/developing-designs:2",
                   "Developing Designs That Work"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 400px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

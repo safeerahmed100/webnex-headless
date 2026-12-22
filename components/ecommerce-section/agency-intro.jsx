@@ -19,14 +19,12 @@ export function AgencyIntro() {
               <Image
                 src={ct(
                   "ecommerce-section/agency-intro:1",
-                  "/Website/WebnexDesignsE-Commerce/SAAS-banner-11-min-1.png"
+                  "/Website/WebnexDesignsE-Commerce/SAAS-banner-11-min-1.webp"
                 )}
                 alt={ct("ecommerce-section/agency-intro:2", "E-Commerce Services Mockups")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </div>
 

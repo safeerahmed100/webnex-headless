@@ -73,14 +73,12 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "logo-design-section/mobile-ui-ux:2",
-                  "/Website/WebnexDesignsLogoDesignService/1891ab36-6d5b-4cda-8304-15fb48ea0879.png"
+                  "/Website/WebnexDesignsLogoDesignService/1891ab36-6d5b-4cda-8304-15fb48ea0879.webp"
                 )}
                 alt={ct("logo-design-section/mobile-ui-ux:3", "Industries We Serve - Logo Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </motion.div>
 

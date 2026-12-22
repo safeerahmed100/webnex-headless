@@ -19,14 +19,12 @@ export function TrustedEcommerce() {
               <Image
                 src={ct(
                   "marketing-collateral-section/trusted-ecommerce:1",
-                  "/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.png"
+                  "/Website/WebnexDesignsLogoDesignService/b8aba4ee-c595-477c-8fb0-f8e763922dc1.webp"
                 )}
                 alt={ct("marketing-collateral-section/trusted-ecommerce:2", "Prototype Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
           {/* RIGHT: Headings + Copy */}

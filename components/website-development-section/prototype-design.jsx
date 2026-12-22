@@ -105,14 +105,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "website-development-section/prototype-design:1",
-                  "/Website/WebnexDesignsWebsiteDevelopment/portrait-young-office.png"
+                  "/Website/WebnexDesignsWebsiteDevelopment/portrait-young-office.webp"
                 )}
                 alt={ct("website-development-section/prototype-design:2", "Prototype Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
           {/* RIGHT: Headings + Copy */}

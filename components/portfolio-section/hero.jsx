@@ -1,10 +1,10 @@
 "use client";
-import Image from "next/image";
 import React from "react";
-
-
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+
+
+import { BackgroundMedia } from "@/components/shared/media";
 
 
 
@@ -54,17 +54,14 @@ export function Hero() {
             style={{
               width: "min(1200px, 100vw)",
               height: "min(1200px, 150vw)",
-              backgroundImage:
-                "url('/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41.gif')",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              backgroundSize: "contain",
               filter: "blur(55px) saturate(140%)",
               opacity: 0.75,
               transform: "translateY(-5%)",
-              mixBlendMode: "screen",
-            }}
-          />
+              mixBlendMode: "screen"
+            }}><BackgroundMedia
+              src="/Website/DigitalMarketingServices/d8e6eb6b345ada088e2448947c483ab41-glow.mp4"
+              fit="contain"
+              position="center" /></div>
         </div>
 
         <HeadingTag

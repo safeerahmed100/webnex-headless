@@ -1,7 +1,7 @@
 "use client";
-import Image from "next/image";
-
 import { HeadingTag, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 export function CustomUIUX() {
   const ct = useCt();
@@ -133,17 +133,15 @@ export function CustomUIUX() {
           {/* RIGHT: Image */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[500px] h-[400px] md:h-[450px]">
-              <Image
+              <MediaImage
                 src={ct(
                   "app-design-section/custom-ui-ux:11",
-                  "/Website/WebnexDesignsAppDesignServices/PinDown.gif"
+                  "/Website/WebnexDesignsAppDesignServices/PinDown.mp4"
                 )}
                 alt={ct("app-design-section/custom-ui-ux:12", "Custom UI/UX Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

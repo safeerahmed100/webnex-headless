@@ -103,10 +103,8 @@ export function AndroidDesign() {
                   "Blockchain Development for Different Industries"
                 )}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

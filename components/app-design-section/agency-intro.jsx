@@ -19,14 +19,12 @@ export function AgencyIntro() {
               <Image
                 src={ct(
                   "app-design-section/agency-intro:1",
-                  "/Website/WebnexDesignsAppDesignServices/1000001849.png"
+                  "/Website/WebnexDesignsAppDesignServices/1000001849.webp"
                 )}
                 alt={ct("app-design-section/agency-intro:2", "Mobile App Design Mockups")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
 

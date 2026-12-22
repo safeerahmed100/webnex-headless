@@ -1,20 +1,20 @@
 "use client";
 import { motion } from "framer-motion";
-import Image from "next/image";
-
 import { HeadingTag, useContentList, useCt } from "@/components/content/content-provider";
+
+import { MediaImage } from "@/components/shared/media";
 
 const blogData__d = [
   {
     id: 1,
-    image: "/Images/view-futuristic-bedroom-with-furniture.png",
+    image: "/Images/view-futuristic-bedroom-with-furniture.webp",
     category: "Design",
     date: "25 Aug 2025",
     title: "How to furnish and decorate a creative agency",
   },
   {
     id: 2,
-    image: "/Images/3d-character-emerging-from-smartphone.png",
+    image: "/Images/3d-character-emerging-from-smartphone.webp",
     category: "Design",
     date: "25 Aug 2025",
     title: "The top Digital Marketing strategies for business growth",
@@ -22,7 +22,7 @@ const blogData__d = [
   {
     id: 3,
     image:
-      "/Images/young-adults-cityscape-use-technology-daily-generated-by-ai.png",
+      "/Images/young-adults-cityscape-use-technology-daily-generated-by-ai.webp",
     category: "Design",
     date: "25 Aug 2025",
     title: "Simple tips for effective social media marketing",
@@ -121,10 +121,10 @@ export function Blog() {
                         }
                       }
                     >
-                      <Image
+                      <MediaImage
                         src={ct(
                           "about-us-section/blog:5",
-                          "/Images/8c513b84357f558462b4cb0564410fcc7008a96d.gif"
+                          "/Images/8c513b84357f558462b4cb0564410fcc7008a96d.mp4"
                         )}
                         alt={ct("about-us-section/blog:6", "Blog Animation")}
                         width={280}
@@ -165,7 +165,7 @@ export function Blog() {
                 className="relative overflow-hidden mb-6"
                 style={{ borderRadius: "40px" }}
               >
-                <Image
+                <MediaImage
                   src={blog.image}
                   alt={blog.title}
                   width={450}

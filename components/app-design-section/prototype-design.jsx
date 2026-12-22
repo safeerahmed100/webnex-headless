@@ -19,14 +19,12 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "app-design-section/prototype-design:1",
-                  "/Website/WebnexDesignsAppDesignServices/reference-zonky-app-mockup.png"
+                  "/Website/WebnexDesignsAppDesignServices/reference-zonky-app-mockup.webp"
                 )}
                 alt={ct("app-design-section/prototype-design:2", "Prototype Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
           {/* RIGHT: Headings + Copy */}

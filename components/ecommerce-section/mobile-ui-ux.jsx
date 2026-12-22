@@ -90,14 +90,12 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "ecommerce-section/mobile-ui-ux:8",
-                  "/Website/WebnexDesignsE-Commerce/Section-2-Image-1.png"
+                  "/Website/WebnexDesignsE-Commerce/Section-2-Image-1.webp"
                 )}
                 alt={ct("ecommerce-section/mobile-ui-ux:9", "Custom E-Commerce Solutions")}
                 fill
-                priority
                 sizes="(min-width:1024px) 600px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

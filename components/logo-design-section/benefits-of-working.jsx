@@ -182,14 +182,12 @@ export function BenefitsOfWorking() {
               <Image
                 src={ct(
                   "logo-design-section/benefits-of-working:10",
-                  "/Website/WebnexDesignsE-Commerce/ff1b460e-0be0-4754-a059-fbb4f55964e7.png"
+                  "/Website/WebnexDesignsE-Commerce/ff1b460e-0be0-4754-a059-fbb4f55964e7.webp"
                 )}
                 alt={ct("logo-design-section/benefits-of-working:11", "Custom UI/UX Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>

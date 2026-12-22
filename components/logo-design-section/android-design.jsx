@@ -154,14 +154,12 @@ export function AndroidDesign() {
               <Image
                 src={ct(
                   "logo-design-section/android-design:12",
-                  "/Website/WebnexDesignsAppDesignServices/glowing-blue-neon-android-logo-black-background.png"
+                  "/Website/WebnexDesignsAppDesignServices/glowing-blue-neon-android-logo-black-background.webp"
                 )}
                 alt={ct("logo-design-section/android-design:13", "Android App Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105"
-              />
+                className="object-contain transition-transform duration-700 ease-out group-hover:scale-105 hover:scale-105" />
             </div>
           </div>
         </div>

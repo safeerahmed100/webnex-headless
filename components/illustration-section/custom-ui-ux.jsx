@@ -155,14 +155,12 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "illustration-section/custom-ui-ux:12",
-                  "/Website/WebnexDesignsE-Commerce/Grou.png"
+                  "/Website/WebnexDesignsE-Commerce/Grou.webp"
                 )}
                 alt={ct("illustration-section/custom-ui-ux:13", "Custom UI/UX Design")}
                 fill
-                priority
                 sizes="(min-width:1024px) 500px, 100vw"
-                className="object-contain"
-              />
+                className="object-contain" />
             </div>
           </div>
         </div>
