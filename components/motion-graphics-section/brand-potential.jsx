@@ -101,7 +101,7 @@ export function BrandPotential() {
               <MediaImage
                 src={ct(
                   "motion-graphics-section/brand-potential:8",
-                  "/assets/Gif/83e6f4689c1025201ce25e0a3225f72e 1.gif"
+                  "/assets/Gif/83e6f4689c1025201ce25e0a3225f72e 1.mp4"
                 )}
                 alt={ct("motion-graphics-section/brand-potential:9", "Brand Potential")}
                 width={711}

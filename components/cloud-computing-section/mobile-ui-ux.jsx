@@ -81,7 +81,7 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "cloud-computing-section/mobile-ui-ux:6",
-                  "/Website/Cloud Computing/marquee-blade-image-cloud-computing-1440x1440-1.webp"
+                  "/Website/Cloud Computing/marquee-blade-image-cloud-computing-1440x1440-1-opt.webp"
                 )}
                 alt={ct("cloud-computing-section/mobile-ui-ux:7", "Why Webnex Designs?")}
                 fill

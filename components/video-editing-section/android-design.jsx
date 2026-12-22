@@ -32,7 +32,7 @@ export function AndroidDesign() {
               <Image
                 src={ct(
                   "video-editing-section/android-design:2",
-                  "/Website/VIdeo Editing/bcee4c0e-50cd-4094-b89e-e5f2abd8f7f4.png"
+                  "/Website/VIdeo Editing/bcee4c0e-50cd-4094-b89e-e5f2abd8f7f4.webp"
                 )}
                 alt={ct(
                   "video-editing-section/android-design:3",

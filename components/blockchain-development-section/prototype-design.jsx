@@ -76,7 +76,7 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "blockchain-development-section/prototype-design:2",
-                  "/Website/Blockchain Development/blockchain-development.png"
+                  "/Website/Blockchain Development/blockchain-development.webp"
                 )}
                 alt={ct(
                   "blockchain-development-section/prototype-design:3",

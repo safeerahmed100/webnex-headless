@@ -248,7 +248,7 @@ export function Hero() {
               <MediaImage
                 src={ct(
                   "branding-services-section/hero:11",
-                  "/Website/Branding services/branding-agency-services.png"
+                  "/Website/Branding services/branding-agency-services.webp"
                 )}
                 alt={ct("branding-services-section/hero:12", "Branding Services")}
                 fill

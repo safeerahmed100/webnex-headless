@@ -18,7 +18,7 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "marketing-collateral-section/custom-ui-ux:1",
-                  "/Website/WebnexDesignsLogoDesignService/Grou.webp"
+                  "/Website/WebnexDesignsLogoDesignService/Grou-sm.webp"
                 )}
                 alt={ct("marketing-collateral-section/custom-ui-ux:2", "Custom UI/UX Design")}
                 fill

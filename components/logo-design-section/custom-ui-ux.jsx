@@ -104,7 +104,7 @@ export function CustomUIUX() {
               <Image
                 src={ct(
                   "logo-design-section/custom-ui-ux:8",
-                  "/Website/WebnexDesignsLogoDesignService/Grou.webp"
+                  "/Website/WebnexDesignsLogoDesignService/Grou-sm.webp"
                 )}
                 alt={ct("logo-design-section/custom-ui-ux:9", "Animated Logo Design Services")}
                 fill

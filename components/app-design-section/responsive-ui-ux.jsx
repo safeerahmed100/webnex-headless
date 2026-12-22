@@ -38,7 +38,7 @@ export function ResponsiveUIUX() {
             <Image
               src={ct(
                 "app-design-section/responsive-ui-ux:5",
-                "/Website/WebnexDesignsAppDesignServices/original-2febba5ab18dd39abacb8c37d051a851.webp"
+                "/Website/WebnexDesignsAppDesignServices/original-2febba5ab18dd39abacb8c37d051a851-opt.webp"
               )}
               alt={ct(
                 "app-design-section/responsive-ui-ux:6",

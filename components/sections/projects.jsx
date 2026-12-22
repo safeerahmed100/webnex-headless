@@ -27,7 +27,7 @@ const projects = [
     height: 498,
   },
   {
-    src: "/Images/original-73a7611169b84477d1028ab65347fd08-ezgif 1.gif",
+    src: "/Images/original-73a7611169b84477d1028ab65347fd08-ezgif 1.mp4",
     alt: "Project 2 - Chat Application",
     width: 626,
     height: 498,

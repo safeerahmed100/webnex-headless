@@ -282,7 +282,7 @@ export function Hero() {
             <MediaImage
               src={ct(
                 "digital-marketing-section/hero:9",
-                "/Images/df9cd2f0bd768bcf38b928de679dafb514ecd48a.mp4"
+                "/Images/df9cd2f0bd768bcf38b928de679dafb514ecd48a-sm.mp4"
               )}
               alt={ct("digital-marketing-section/hero:10", "Neon animation")}
               fill

@@ -64,7 +64,7 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "video-editing-section/prototype-design:2",
-                  "/Website/VIdeo Editing/social-influencer.png"
+                  "/Website/VIdeo Editing/social-influencer.webp"
                 )}
                 alt={ct(
                   "video-editing-section/prototype-design:3",

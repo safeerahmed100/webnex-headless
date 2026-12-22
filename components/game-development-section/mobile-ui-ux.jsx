@@ -81,7 +81,7 @@ export function MobileUIUX() {
               <Image
                 src={ct(
                   "game-development-section/mobile-ui-ux:6",
-                  "/Website/Game Development/3d-game-art-services.png"
+                  "/Website/Game Development/3d-game-art-services.webp"
                 )}
                 alt={ct("game-development-section/mobile-ui-ux:7", "Why Webnex Designs?")}
                 fill

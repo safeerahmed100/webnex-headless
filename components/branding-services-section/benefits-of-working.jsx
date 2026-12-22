@@ -134,7 +134,7 @@ export function BenefitsOfWorking() {
               <Image
                 src={ct(
                   "branding-services-section/benefits-of-working:6",
-                  "/Website/Branding services/company-branding-in-lagos-abuja-nigeria-africa.png"
+                  "/Website/Branding services/company-branding-in-lagos-abuja-nigeria-africa.webp"
                 )}
                 alt={ct(
                   "branding-services-section/benefits-of-working:7",

@@ -122,7 +122,7 @@ export function BenefitsOfWorking() {
               <Image
                 src={ct(
                   "cloud-computing-section/benefits-of-working:6",
-                  "/Website/Cloud Computing/form-image-agentforce-marketing-category-768x432-1.png"
+                  "/Website/Cloud Computing/form-image-agentforce-marketing-category-768x432-1.webp"
                 )}
                 alt={ct(
                   "cloud-computing-section/benefits-of-working:7",

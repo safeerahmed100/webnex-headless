@@ -248,7 +248,7 @@ export function Hero() {
               <MediaImage
                 src={ct(
                   "video-editing-section/hero:11",
-                  "/Website/VIdeo Editing/marketing-video-maker.webp"
+                  "/Website/VIdeo Editing/marketing-video-maker-opt.webp"
                 )}
                 alt={ct("video-editing-section/hero:12", "Video Editing Services")}
                 fill

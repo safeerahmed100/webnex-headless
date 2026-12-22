@@ -122,7 +122,7 @@ export function BenefitsOfWorking() {
               <Image
                 src={ct(
                   "video-editing-section/benefits-of-working:6",
-                  "/Website/VIdeo Editing/7da78658-e7c9-4324-b13d-24fb4ebc0756.png"
+                  "/Website/VIdeo Editing/7da78658-e7c9-4324-b13d-24fb4ebc0756.webp"
                 )}
                 alt={ct(
                   "video-editing-section/benefits-of-working:7",

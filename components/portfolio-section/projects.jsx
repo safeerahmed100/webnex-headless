@@ -75,15 +75,15 @@ const portfolioData__d = {
       alt: "Branding Project 3",
     },
     {
-      src: "/assets/portfolio/Branding/Grid-04.jpg",
+      src: "/assets/portfolio/Branding/Grid-04.webp",
       alt: "Branding Project 4",
     },
     {
-      src: "/assets/portfolio/Branding/Grid-05.jpg",
+      src: "/assets/portfolio/Branding/Grid-05.webp",
       alt: "Branding Project 5",
     },
     {
-      src: "/assets/portfolio/Branding/Grid-06.jpg",
+      src: "/assets/portfolio/Branding/Grid-06.webp",
       alt: "Branding Project 6",
     },
    

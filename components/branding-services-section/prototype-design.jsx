@@ -76,7 +76,7 @@ export function PrototypeDesign() {
               <Image
                 src={ct(
                   "branding-services-section/prototype-design:2",
-                  "/Website/Branding services/Logo-Design.png"
+                  "/Website/Branding services/Logo-Design.webp"
                 )}
                 alt={ct(
                   "branding-services-section/prototype-design:3",
