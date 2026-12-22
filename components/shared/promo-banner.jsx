@@ -18,7 +18,7 @@ export function PromoBanner() {
       // Delay entrance slightly for smoother UX after preloader
       const timer = setTimeout(() => {
         setIsOpen(true);
-      }, 1500);
+      }, 8000);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -76,7 +76,8 @@ export function PromoBanner() {
               background: "rgba(10, 10, 20, 0.95)",
               borderRadius: "28px",
               border: "1px solid rgba(58, 130, 247, 0.3)",
-              boxShadow: "0 25px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(58, 130, 247, 0.2)",
+              boxShadow:
+                "0 25px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(58, 130, 247, 0.2)",
               padding: "clamp(24px, 5vw, 40px)",
               color: "#FFFFFF",
               fontFamily: "'Inter', sans-serif",
@@ -91,7 +92,8 @@ export function PromoBanner() {
                 left: 0,
                 right: 0,
                 height: "4px",
-                background: "linear-gradient(90deg, #3A82F7 0%, #B60CF2 50%, #3A82F7 100%)",
+                background:
+                  "linear-gradient(90deg, #3A82F7 0%, #B60CF2 50%, #3A82F7 100%)",
               }}
             />
 
@@ -104,7 +106,8 @@ export function PromoBanner() {
                 width: "220px",
                 height: "220px",
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, rgba(58, 130, 247, 0.2) 0%, rgba(182, 12, 242, 0.2) 100%)",
+                background:
+                  "linear-gradient(135deg, rgba(58, 130, 247, 0.2) 0%, rgba(182, 12, 242, 0.2) 100%)",
                 filter: "blur(50px)",
                 pointerEvents: "none",
               }}
@@ -151,7 +154,8 @@ export function PromoBanner() {
                 gap: "8px",
                 padding: "6px 14px",
                 borderRadius: "20px",
-                background: "linear-gradient(135deg, rgba(58, 130, 247, 0.15) 0%, rgba(182, 12, 242, 0.15) 100%)",
+                background:
+                  "linear-gradient(135deg, rgba(58, 130, 247, 0.15) 0%, rgba(182, 12, 242, 0.15) 100%)",
                 border: "1px solid rgba(58, 130, 247, 0.3)",
                 marginBottom: "20px",
               }}
@@ -166,7 +170,9 @@ export function PromoBanner() {
                   color: "#3A82F7",
                   fontFamily: "Boldonse, Inter, sans-serif",
                 }}
-              >{ct("shared/promo-banner:2", "Exclusive Welcome Deal")}</span>
+              >
+                {ct("shared/promo-banner:2", "Exclusive Welcome Deal")}
+              </span>
             </div>
 
             {/* Headline Title */}
@@ -182,14 +188,20 @@ export function PromoBanner() {
                 marginBottom: "14px",
                 textTransform: "uppercase",
                 letterSpacing: "-0.01em",
-              }}>{ct("shared/promo-banner:4", "High-End Website ")}<br />
+              }}
+            >
+              {ct("shared/promo-banner:4", "High-End Website ")}
+              <br />
               <span
                 style={{
-                  background: "linear-gradient(135deg, #3A82F7 0%, #B60CF2 100%)",
+                  background:
+                    "linear-gradient(135deg, #3A82F7 0%, #B60CF2 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
-              >{ct("shared/promo-banner:5", "For Only $499")}</span>
+              >
+                {ct("shared/promo-banner:5", "For Only $499")}
+              </span>
             </HeadingTag>
 
             {/* Subtitle / Description */}
@@ -200,10 +212,12 @@ export function PromoBanner() {
                 lineHeight: "1.6",
                 marginBottom: "24px",
               }}
-            >{ct(
-              "shared/promo-banner:6",
-              "Launch your business with a premium, high-converting digital presence complete with custom branding & modern responsive development."
-            )}</p>
+            >
+              {ct(
+                "shared/promo-banner:6",
+                "Launch your business with a premium, high-converting digital presence complete with custom branding & modern responsive development.",
+              )}
+            </p>
 
             {/* Included Features List */}
             <div
@@ -219,14 +233,29 @@ export function PromoBanner() {
               }}
             >
               {[
-                ct("shared/promo-banner:7", "High-End Custom Website Design & Development"),
+                ct(
+                  "shared/promo-banner:7",
+                  "High-End Custom Website Design & Development",
+                ),
                 "Complete Branding (Logo, Typography & Palette)",
                 "Fully Responsive & Mobile Optimized",
                 "SEO-Ready Structure & High Speed Loading",
               ].map((item, idx) => (
-                <div key={idx} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                  <CheckCircle2 size={16} style={{ color: "#3A82F7", flexShrink: 0 }} />
-                  <span style={{ fontSize: "13px", color: "rgba(255, 255, 255, 0.9)", fontWeight: 500 }}>
+                <div
+                  key={idx}
+                  style={{ display: "flex", alignItems: "center", gap: "10px" }}
+                >
+                  <CheckCircle2
+                    size={16}
+                    style={{ color: "#3A82F7", flexShrink: 0 }}
+                  />
+                  <span
+                    style={{
+                      fontSize: "13px",
+                      color: "rgba(255, 255, 255, 0.9)",
+                      fontWeight: 500,
+                    }}
+                  >
                     {item}
                   </span>
                 </div>
@@ -234,7 +263,14 @@ export function PromoBanner() {
             </div>
 
             {/* CTA Action Buttons */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "12px",
+                alignItems: "center",
+              }}
+            >
               <button
                 onClick={handleClaimOffer}
                 className="group inline-flex items-center transition-all duration-700 hover:scale-[1.05] focus:outline-none relative overflow-hidden"
@@ -262,13 +298,13 @@ export function PromoBanner() {
                   if (arrowDiv) {
                     arrowDiv.style.backgroundPosition = "100% 100%";
                   }
-                  const textSpan =
-                    e.currentTarget.querySelector(".cta-text");
+                  const textSpan = e.currentTarget.querySelector(".cta-text");
                   if (textSpan) {
                     textSpan.style.color = "#FFFFFF";
                   }
-                  const arrowPath =
-                    e.currentTarget.querySelector(".arrow-container path");
+                  const arrowPath = e.currentTarget.querySelector(
+                    ".arrow-container path",
+                  );
                   if (arrowPath) {
                     arrowPath.style.stroke = "#3444DA";
                   }
@@ -280,13 +316,13 @@ export function PromoBanner() {
                   if (arrowDiv) {
                     arrowDiv.style.backgroundPosition = "0% 0%";
                   }
-                  const textSpan =
-                    e.currentTarget.querySelector(".cta-text");
+                  const textSpan = e.currentTarget.querySelector(".cta-text");
                   if (textSpan) {
                     textSpan.style.color = "#000000";
                   }
-                  const arrowPath =
-                    e.currentTarget.querySelector(".arrow-container path");
+                  const arrowPath = e.currentTarget.querySelector(
+                    ".arrow-container path",
+                  );
                   if (arrowPath) {
                     arrowPath.style.stroke = "#FFFFFF";
                   }
@@ -301,7 +337,9 @@ export function PromoBanner() {
                     color: "#000000",
                     fontFamily: "Boldonse, Inter, sans-serif",
                   }}
-                >{ct("shared/promo-banner:8", "Claim $499 Offer")}</span>
+                >
+                  {ct("shared/promo-banner:8", "Claim $499 Offer")}
+                </span>
                 <div
                   className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180"
                   style={{
@@ -364,14 +402,18 @@ export function PromoBanner() {
                   transition: "all 0.3s ease",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.4)";
+                  e.currentTarget.style.borderColor =
+                    "rgba(255, 255, 255, 0.4)";
                   e.currentTarget.style.color = "#FFFFFF";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
+                  e.currentTarget.style.borderColor =
+                    "rgba(255, 255, 255, 0.15)";
                   e.currentTarget.style.color = "rgba(255, 255, 255, 0.7)";
                 }}
-              >{ct("shared/promo-banner:9", "Maybe Later")}</button>
+              >
+                {ct("shared/promo-banner:9", "Maybe Later")}
+              </button>
             </div>
           </motion.div>
         </div>

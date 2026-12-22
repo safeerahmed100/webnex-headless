@@ -21,8 +21,19 @@ export function isVideo(src) {
 
 // Image-only props that a <video> must not receive.
 const IMAGE_ONLY = new Set([
-  "priority", "quality", "sizes", "placeholder", "blurDataURL", "unoptimized", "loader",
-  "loading", "decoding", "fetchPriority", "srcSet", "onLoadingComplete", "overrideSrc",
+  "priority",
+  "quality",
+  "sizes",
+  "placeholder",
+  "blurDataURL",
+  "unoptimized",
+  "loader",
+  "loading",
+  "decoding",
+  "fetchPriority",
+  "srcSet",
+  "onLoadingComplete",
+  "overrideSrc",
 ]);
 
 function LoopVideo({ src, alt, fill, eager, style, ...props }) {
@@ -43,7 +54,7 @@ function LoopVideo({ src, alt, fill, eager, style, ...props }) {
           observer.disconnect();
         }
       },
-      { rootMargin: "400px 0px" }
+      { rootMargin: "400px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -62,7 +73,9 @@ function LoopVideo({ src, alt, fill, eager, style, ...props }) {
   for (const [key, value] of Object.entries(props)) {
     if (!IMAGE_ONLY.has(key)) videoProps[key] = value;
   }
-  const fillStyle = fill ? { position: "absolute", inset: 0, width: "100%", height: "100%" } : null;
+  const fillStyle = fill
+    ? { position: "absolute", inset: 0, width: "100%", height: "100%" }
+    : null;
 
   return (
     <video
@@ -85,14 +98,21 @@ function LoopVideo({ src, alt, fill, eager, style, ...props }) {
 
 /** Drop-in for next/image <Image>. */
 export function MediaImage(props) {
-  if (isVideo(props.src)) return <LoopVideo {...props} eager={props.priority} />;
+  if (isVideo(props.src))
+    return <LoopVideo {...props} eager={props.priority} />;
   // eslint-disable-next-line jsx-a11y/alt-text
   return <Image {...props} />;
 }
 
 /** Drop-in for a plain <img>. */
 export function MediaImg(props) {
-  if (isVideo(props.src)) return <LoopVideo {...props} eager={props.fetchPriority === "high" || props.loading === "eager"} />;
+  if (isVideo(props.src))
+    return (
+      <LoopVideo
+        {...props}
+        eager={props.fetchPriority === "high" || props.loading === "eager"}
+      />
+    );
   // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
   return <img {...props} />;
 }
@@ -102,12 +122,33 @@ export function MediaImg(props) {
  * size, blur, opacity…) with the video, like background-size contain/cover.
  */
 export function BackgroundMedia({ src, fit = "cover", position = "center" }) {
-  const style = { display: "block", width: "100%", height: "100%", objectFit: fit, objectPosition: position };
-  if (isVideo(src)) return <LoopVideo src={src} style={style} eager />;
+  const style = {
+    display: "block",
+    width: "100%",
+    height: "100%",
+    objectFit: fit,
+    objectPosition: position,
+  };
+  if (isVideo(src))
+    return (
+      <LoopVideo
+        src={src}
+        style={style}
+        poster={src.replace(/\.mp4$/i, "-poster.webp")}
+        eager
+      />
+    );
   return (
     <div
       aria-hidden
-      style={{ width: "100%", height: "100%", backgroundImage: `url('${src}')`, backgroundRepeat: "no-repeat", backgroundPosition: position, backgroundSize: fit }}
+      style={{
+        width: "100%",
+        height: "100%",
+        backgroundImage: `url('${src}')`,
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: position,
+        backgroundSize: fit,
+      }}
     />
   );
 }

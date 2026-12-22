@@ -7,7 +7,7 @@ import { InquiryModal } from "@/components/shared/inquiry-modal";
 import { HeadingTag, useCt } from "@/components/content/content-provider";
 
 const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
+  initial: { opacity: 1, y: 0 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.8, ease: "easeOut" },
 };
@@ -59,7 +59,10 @@ export function Hero() {
           zIndex: 0,
         }}
       >
-        <source src={ct("sections/hero:1", "/heroBackgroundVideo-opt.mp4")} type="video/mp4" />
+        <source
+          src={ct("sections/hero:1", "/heroBackgroundVideo-opt.mp4")}
+          type="video/mp4"
+        />
       </video>
 
       {/* Dark Overlay for text readability */}
@@ -134,7 +137,8 @@ export function Hero() {
               justifyContent: "center",
               margin: 0,
               gap: "clamp(8px, 1.5vw, 16px)",
-            }}>
+            }}
+          >
             <div
               className="hero-text-line"
               style={{
@@ -146,7 +150,8 @@ export function Hero() {
                 lineHeight: 1.1,
                 letterSpacing: "-0.02em",
               }}
-            >{ct("sections/hero:3", "Welcome")}{" "}
+            >
+              {ct("sections/hero:3", "Welcome")}{" "}
             </div>
             <div
               className="hero-text-line"
@@ -163,8 +168,12 @@ export function Hero() {
                 gap: "clamp(12px, 2.5vw, 28px)",
               }}
             >
-              <span style={{ color: "#FFFFFF" }}>{ct("sections/hero:4", "to ")}</span>
-              <span style={{ color: "#3A82F7" }}>{ct("sections/hero:5", "Webnex")}</span>
+              <span style={{ color: "#FFFFFF" }}>
+                {ct("sections/hero:4", "to ")}
+              </span>
+              <span style={{ color: "#3A82F7" }}>
+                {ct("sections/hero:5", "Webnex")}
+              </span>
             </div>
             <div
               className="hero-text-line"
@@ -178,7 +187,9 @@ export function Hero() {
                 letterSpacing: "-0.02em",
               }}
             >
-              {" "}{ct("sections/hero:6", "Designs")}</div>
+              {" "}
+              {ct("sections/hero:6", "Designs")}
+            </div>
           </HeadingTag>
 
           {/* Subheading */}
@@ -195,10 +206,13 @@ export function Hero() {
               margin: "0 auto",
               fontFamily: "Inter, sans-serif",
               fontWeight: 300,
-            }}>{ct(
-            "sections/hero:8",
-            "Where ideas meet thoughtful design and digital creativity."
-          )}</HeadingTag>
+            }}
+          >
+            {ct(
+              "sections/hero:8",
+              "Where ideas meet thoughtful design and digital creativity.",
+            )}
+          </HeadingTag>
 
           {/* CTA Button - Centered */}
           <motion.div
@@ -264,7 +278,9 @@ export function Hero() {
                   color: "#000000",
                   fontFamily: "Boldonse, Inter, sans-serif",
                 }}
-              >{ct("sections/hero:9", "Get Started")}</span>
+              >
+                {ct("sections/hero:9", "Get Started")}
+              </span>
               <div
                 className="arrow-container relative z-10 overflow-hidden rounded-full transition-all duration-700 group-hover:rotate-180 "
                 style={{

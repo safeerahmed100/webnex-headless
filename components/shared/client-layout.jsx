@@ -11,7 +11,7 @@ import { useContentList, useCt } from "@/components/content/content-provider";
 
 export function ClientLayout({ children }) {
   const ct = useCt();
-  const [contentLoading, setContentLoading] = useState(true);
+  const [contentLoading, setContentLoading] = useState(false);
   const [isWidgetOpen, setIsWidgetOpen] = useState(false);
   const [copiedText, setCopiedText] = useState("");
 
@@ -38,7 +38,10 @@ export function ClientLayout({ children }) {
     },
   ];
 
-  const contactOptions = useContentList("shared/client-layout:1", contactOptions__d);
+  const contactOptions = useContentList(
+    "shared/client-layout:1",
+    contactOptions__d,
+  );
 
   return (
     <>
@@ -58,7 +61,7 @@ export function ClientLayout({ children }) {
       </AnimatePresence>
       <motion.div
         key={contentLoading ? "content-behind-preloader" : "content"}
-        initial={{ opacity: 0 }}
+        initial={{ opacity: false }}
         animate={{ opacity: contentLoading ? 0 : 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
         style={{ position: "relative", minHeight: "100vh" }}
@@ -131,7 +134,9 @@ export function ClientLayout({ children }) {
                       letterSpacing: "0.5px",
                       textTransform: "uppercase",
                     }}
-                  >{ct("shared/client-layout:2", "Get In Touch")}</span>
+                  >
+                    {ct("shared/client-layout:2", "Get In Touch")}
+                  </span>
                   <button
                     onClick={() => setIsWidgetOpen(false)}
                     style={{
@@ -232,7 +237,8 @@ export function ClientLayout({ children }) {
                           ) : (
                             <Copy size={13} />
                           )}
-                          {copiedText === opt.id && ct("shared/client-layout:3", "Copied")}
+                          {copiedText === opt.id &&
+                            ct("shared/client-layout:3", "Copied")}
                         </button>
                       </div>
                     </div>
@@ -261,8 +267,7 @@ export function ClientLayout({ children }) {
               transition: "all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.transform =
-                "scale(1.08) translateY(-3px)";
+              e.currentTarget.style.transform = "scale(1.08) translateY(-3px)";
               e.currentTarget.style.boxShadow =
                 "0 12px 35px rgba(58, 130, 247, 0.6)";
             }}
@@ -305,7 +310,9 @@ export function ClientLayout({ children }) {
                   boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
                   transition: "all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
                 }}
-              >{ct("shared/client-layout:4", "Contact Us")}</div>
+              >
+                {ct("shared/client-layout:4", "Contact Us")}
+              </div>
             )}
           </button>
         </div>
