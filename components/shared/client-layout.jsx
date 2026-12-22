@@ -63,7 +63,7 @@ export function ClientLayout({ children }) {
       </AnimatePresence>
       <motion.div
         key={contentLoading ? "content-behind-preloader" : "content"}
-        initial={{ opacity: false }}
+        initial={false}
         animate={{ opacity: contentLoading ? 0 : 1 }}
         transition={{ duration: 1, ease: "easeOut" }}
         style={{ position: "relative", minHeight: "100vh" }}
