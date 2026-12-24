@@ -88,7 +88,7 @@ export function StatsLogos() {
             ck="logo-design-section/stats-logos:2"
             tag="h2"
             style={{
-              fontFamily: "Boldonse, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
               fontSize: "52px",
               fontWeight: 400,
               color: "#FFFFFF",
@@ -244,7 +244,7 @@ export function StatsLogos() {
                     >
                       <p
                         style={{
-                          fontFamily: "Boldonse, sans-serif",
+                          fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                           fontSize: "16px",
                           fontWeight: 600,
                           color: "#FFFFFF",

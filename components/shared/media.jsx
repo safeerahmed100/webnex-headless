@@ -90,7 +90,6 @@ function LoopVideo({ src, alt, fill, eager, style, ...props }) {
       preload={active ? "auto" : "none"}
       aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}
-      role={alt ? "img" : undefined}
       style={fillStyle || style ? { ...fillStyle, ...style } : undefined}
     />
   );

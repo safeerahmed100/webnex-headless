@@ -241,7 +241,7 @@ export function Features() {
                     className="features-label uppercase tracking-wider"
                     style={{
                       color: "#3A82F7",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "clamp(18px, 4vw, 35px)",
                       fontWeight: 800,
                     }}
@@ -254,7 +254,7 @@ export function Features() {
                       className="features-discover uppercase"
                       style={{
                         color: "#FFFFFF",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         fontWeight: 800,
                       }}
                     >
@@ -268,7 +268,7 @@ export function Features() {
                         className="features-services uppercase"
                         style={{
                           color: "#3A82F7",
-                          fontFamily: "Boldonse, sans-serif",
+                          fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                           fontWeight: 800,
                         }}
                       >{ct("sections/features:5", "SERVICES")}</span>
@@ -337,7 +337,7 @@ export function Features() {
                       className="features-service-title uppercase"
                       style={{
                         color: "#FFFFFF",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         fontSize: "clamp(14px, 3vw, 28px)",
                         fontWeight: 400,
                         lineHeight: "1.2",
@@ -532,7 +532,7 @@ export function Features() {
                             fontWeight: 600,
                             lineHeight: "20px",
                             color: "#000000",
-                            fontFamily: "Boldonse, Inter, sans-serif",
+                            fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                           }}
                         >{ct("sections/features:7", "Explore")}</span>
                         <div

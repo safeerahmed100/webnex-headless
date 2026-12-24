@@ -40,13 +40,13 @@ export function AgencyIntro() {
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("logo-design-section/agency-intro:4", "WHY CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("logo-design-section/agency-intro:5", "WEBNEX DESIGNS")}</span>{" "}{ct("logo-design-section/agency-intro:6", "INC. FOR LOGO DESIGN?")}</HeadingTag>
 

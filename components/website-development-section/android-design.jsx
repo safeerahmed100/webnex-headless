@@ -121,7 +121,7 @@ export function AndroidDesign() {
               className="industries-heading uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span className="text-[#2D7CFF]">{ct("website-development-section/android-design:2", "Industries")}</span>{" "}
               <span className="text-[#fff]">{ct("website-development-section/android-design:3", " We Serve")}</span>

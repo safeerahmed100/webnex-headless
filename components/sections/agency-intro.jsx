@@ -45,7 +45,7 @@ export function AgencyIntro() {
               <div
                 style={{
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   fontSize: "clamp(24px, 5vw, 40px)",
                   fontWeight: 800,
                   lineHeight: "1.2",
@@ -79,7 +79,7 @@ export function AgencyIntro() {
                 className="agency-intro-heading"
                 style={{
                   color: "#E0EEEE",
-                  fontFamily: "Boldonse, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   fontSize: "clamp(26px, 4vw, 52px)",
                   fontWeight: 400,
                   textTransform: "uppercase",
@@ -169,7 +169,7 @@ export function AgencyIntro() {
                       fontSize: "clamp(14px, 2.5vw, 18px)",
                       fontWeight: 600,
                       lineHeight: "clamp(18px, 3vw, 22px)",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       color: "#000000",
                     }}
                   >{ct("sections/agency-intro:8", "Get Started")}</span>

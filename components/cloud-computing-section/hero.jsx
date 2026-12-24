@@ -91,7 +91,7 @@ export function Hero() {
               color: blue,
               marginTop: "0.4rem",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
@@ -137,7 +137,7 @@ export function Hero() {
                 transition:
                   "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
               onClick={openModal}
             >
@@ -211,7 +211,7 @@ export function Hero() {
                 lineHeight: 1.4,
                 margin: 0,
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span style={{ color: blue }}>{ct("cloud-computing-section/hero:6", "Cloud Computing Services ")}</span>{ct("cloud-computing-section/hero:7", "in the USA")}</HeadingTag>
             <p

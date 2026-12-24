@@ -18,7 +18,7 @@ export function Hero() {
           "radial-gradient(1000px 600px at 50% -10%, #16162f 0%, #0b0b1a 35%, #000 75%)",
         color: "#fff",
         overflow: "hidden",
-        fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+        fontFamily: `Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
       }}
     >
       {/* Load Boldonse */}
@@ -75,7 +75,7 @@ export function Hero() {
             letterSpacing: ".4px",
             lineHeight: 1.5,
             fontFamily:
-              "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             margin: 0,
             fontSize: "clamp(32px, 5vw, 64px)",
           }}
@@ -95,7 +95,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             fontFamily:
-              "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
             fontSize: "clamp(26px, 4vw, 52px)",
           }}>{ct("about-us-section/hero:2", "ABOUT US")}</HeadingTag>
@@ -137,7 +137,7 @@ export function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundPosition = "100% 100%";
@@ -236,13 +236,13 @@ export function Hero() {
               fontSize: "clamp(28px, 4vw, 48px)",
               margin: 0,
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}>
             <span
               style={{
                 color: " #fff",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >{ct("about-us-section/hero:6", "About")}{" "}
             </span>
@@ -250,7 +250,7 @@ export function Hero() {
               style={{
                 color: blue,
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >{ct("about-us-section/hero:7", "Webnex Designs")}</span>
           </HeadingTag>
@@ -262,7 +262,7 @@ export function Hero() {
               maxWidth: 760,
               marginTop: "1rem",
               fontWeight: 700,
-              fontFamily: "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             Write Sales With Copywriting Specialists

@@ -225,7 +225,7 @@ export default function Hero() {
           "radial-gradient(1000px 600px at 50% -10%, #16162f 0%, #0b0b1a 35%, #000 75%)",
         color: "#fff",
         overflow: "hidden",
-        fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+        fontFamily: `Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
       }}
     >
       {/* Load Boldonse */}
@@ -281,7 +281,7 @@ export default function Hero() {
             color: blue,
             marginTop: "0.4rem",
             fontFamily:
-              "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
           }}>{ct("mobile-app-brief-form-section/hero:2", "Mobile App Brief")}</HeadingTag>
 
@@ -307,7 +307,7 @@ export default function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundPosition = "100% 100%";
@@ -449,7 +449,7 @@ export default function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -520,7 +520,7 @@ export default function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -563,7 +563,7 @@ export default function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("mobile-app-brief-form-section/hero:9", "Company Foundation")}</HeadingTag>
               <p
                 className="website-brief-subtitle"
@@ -814,7 +814,7 @@ export default function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("mobile-app-brief-form-section/hero:25", "APP REQUIREMENTS")}</HeadingTag>
               <p
                 className="website-brief-subtitle"

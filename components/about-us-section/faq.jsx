@@ -172,7 +172,7 @@ export function FAQ({ items } = {}) {
         <div style={{ textAlign: "center", marginBottom: "40px" }}>
           <p
             style={{
-              fontFamily: "Boldonse, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
               fontSize: "clamp(14px, 1.5vw, 20px)",
               fontWeight: 400,
               color: "#FFFFFF",
@@ -185,7 +185,7 @@ export function FAQ({ items } = {}) {
             ck="about-us-section/faq:2"
             tag="h2"
             style={{
-              fontFamily: "Boldonse, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
               fontSize: "clamp(26px, 4vw, 52px)",
               fontWeight: 400,
               color: "#3A82F7",

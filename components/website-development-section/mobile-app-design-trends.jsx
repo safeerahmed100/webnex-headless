@@ -23,7 +23,7 @@ export function MobileAppDesignTrends() {
                 className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>
                 {" "}
                 <span className="text-[#2D7CFF]">{ct("website-development-section/mobile-app-design-trends:2", "Best SEO ")}</span>{" "}
@@ -46,7 +46,7 @@ export function MobileAppDesignTrends() {
                 className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>
                 {" "}
                 <span className="text-[#2D7CFF]">{ct(

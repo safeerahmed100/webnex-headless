@@ -189,7 +189,7 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
               tag="h2"
               style={{
                 color: "#3A82F7",
-                fontFamily: "Boldonse, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                 fontSize: "clamp(24px, 4vw, 32px)",
                 fontWeight: 700,
                 textTransform: "uppercase",
@@ -237,7 +237,7 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                 <span
                   style={{
                     color: "#3A82F7",
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontWeight: 700,
                   }}
                 >
@@ -436,7 +436,7 @@ export function InquiryModal({ isOpen, onClose, packageName, packagePrice }) {
                   border: "none",
                   borderRadius: 10,
                   color: "#fff",
-                  fontFamily: "Boldonse, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   fontSize: 16,
                   fontWeight: 700,
                   textTransform: "uppercase",

@@ -8,7 +8,7 @@ export function Experience() {
         <HeadingTag
           ck="ai-development-section/experience:1"
           tag="h2"
-          className="text-4xl md:text-6xl font-bold uppercase mb-6 font-['Boldonse']">{ct("ai-development-section/experience:2", "YEARS OF ")}<span className="text-[#2D7CFF]">{ct("ai-development-section/experience:3", "AI EXPERTISE")}</span>
+          className="text-4xl md:text-6xl font-bold uppercase mb-6 font-['Boldonse', BoldonseMatch, BoldonseMatchRoboto,BoldonseMatch,BoldonseMatchRoboto]">{ct("ai-development-section/experience:2", "YEARS OF ")}<span className="text-[#2D7CFF]">{ct("ai-development-section/experience:3", "AI EXPERTISE")}</span>
         </HeadingTag>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto mt-12">
           <div className="bg-[#0A0A0A] p-8 rounded-2xl border border-[#1A1A1A]"><HeadingTag

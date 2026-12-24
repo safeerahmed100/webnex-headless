@@ -322,7 +322,7 @@ function AnimatedHeadline({ inView }) {
       className="uppercase leading-[1.1] mb-5"
       style={{
         fontFamily:
-          "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+          "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
         fontSize: "clamp(32px, 5vw, 64px)",
       }}>
       {words.map((w, i) => (
@@ -692,7 +692,7 @@ export function Features() {
 
         /* Step watermark */
         .dm-step-num {
-          font-family: Boldonse, system-ui, sans-serif;
+          font-family: Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif;
           font-size: 56px;
           font-weight: 900;
           color: rgba(255, 255, 255, 0.04);
@@ -709,7 +709,7 @@ export function Features() {
         /* Title */
         .dm-title {
           font-family:
-            Boldonse,
+            Boldonse, BoldonseMatch, BoldonseMatchRoboto,
             system-ui,
             -apple-system,
             Segoe UI,

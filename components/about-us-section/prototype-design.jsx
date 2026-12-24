@@ -36,7 +36,7 @@ export function PrototypeDesign() {
               className="about-us-section-title"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span className="text-[#fff]">{ct("about-us-section/prototype-design:4", "Our ")}</span>{" "}
               <span className="text-[#2D7CFF]">{ct("about-us-section/prototype-design:5", "Mission &")}</span>{" "}
@@ -70,7 +70,7 @@ export function PrototypeDesign() {
                   ck="about-us-section/prototype-design:11"
                   tag="h4"
                   style={{
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "20px",
                     color: "#2D7CFF",
                     fontWeight: "700",
@@ -98,7 +98,7 @@ export function PrototypeDesign() {
                   ck="about-us-section/prototype-design:14"
                   tag="h4"
                   style={{
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "20px",
                     color: "#2D7CFF",
                     fontWeight: "700",
@@ -126,7 +126,7 @@ export function PrototypeDesign() {
                   ck="about-us-section/prototype-design:17"
                   tag="h4"
                   style={{
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "20px",
                     color: "#2D7CFF",
                     fontWeight: "700",
@@ -166,7 +166,7 @@ export function PrototypeDesign() {
               className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6 "
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               We streamline SEO, make it powerful, and put it in line with

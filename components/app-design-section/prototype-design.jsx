@@ -35,7 +35,7 @@ export function PrototypeDesign() {
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span className="text-[#2D7CFF]">{ct("app-design-section/prototype-design:4", "PROTOTYPE")}</span>{ct("app-design-section/prototype-design:5", " DESIGN SERVICES")}</HeadingTag>
 
@@ -52,7 +52,7 @@ export function PrototypeDesign() {
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("app-design-section/prototype-design:8", "BENEFITS INCLUDE:")}</HeadingTag>
 
             {/* Feature List */}

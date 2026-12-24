@@ -43,7 +43,7 @@ export function Features() {
             className="uppercase text-[38px] md:text-[58px] leading-[1] tracking-tight"
             style={{
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             OUR
@@ -52,7 +52,7 @@ export function Features() {
             className="uppercase text-[38px] md:text-[58px] leading-[1] tracking-tight text-[#2D7CFF]"
             style={{
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             <span className="text-[white]">{ct("about-us-section/features:3", "Our ")}</span>
@@ -79,7 +79,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("about-us-section/features:7", "iOS Mobile App Development")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "about-us-section/features:8",
@@ -94,7 +94,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("about-us-section/features:10", "Android App Development")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "about-us-section/features:11",
@@ -109,7 +109,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("about-us-section/features:13", "Cross-Platform Development")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "about-us-section/features:14",
@@ -124,7 +124,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("about-us-section/features:16", "Enterprise Mobile Apps")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "about-us-section/features:17",
@@ -139,7 +139,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("about-us-section/features:19", "UI/UX Design for Apps")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "about-us-section/features:20",
@@ -151,7 +151,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               Visual Content Creation Services

@@ -118,7 +118,7 @@ export default async function BlogPostPage({ params }) {
           </div>
           <h1
             style={{
-              fontFamily: "Boldonse, system-ui, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
               fontSize: "clamp(28px, 4.5vw, 46px)",
               lineHeight: 1.35,
               fontWeight: 900,

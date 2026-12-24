@@ -193,7 +193,7 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
         tag="h3"
         style={{
           color: "#FFFFFF",
-          fontFamily: "Boldonse, sans-serif",
+          fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
           fontSize: "clamp(13px, 1.15vw, 17px)",
           fontWeight: 400,
           marginBottom: "6px",
@@ -236,7 +236,7 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           <span style={{
             color: "#3A82F7",
-            fontFamily: "Boldonse, sans-serif",
+            fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
             fontSize: "clamp(22px, 2.4vw, 34px)",
             fontWeight: 400,
             lineHeight: 1,
@@ -281,7 +281,7 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
                 if (typeof feature === "string" && feature.startsWith("heading:")) {
                   return (
                     <li key={i} style={{
-                      color: "rgba(255,255,255,0.9)", fontFamily: "Boldonse, sans-serif",
+                      color: "rgba(255,255,255,0.9)", fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "11px", padding: "0.7rem 0 0.2rem",
                       borderBottom: "1px solid rgba(255,255,255,0.08)",
                       marginBottom: "3px",
@@ -401,7 +401,7 @@ function PricingCard({ pkg, index, isMobile, onGetStarted, billingCycle, activeS
           style={{
             fontSize: "clamp(12px, 1.1vw, 14px)",
             fontWeight: 700,
-            fontFamily: "Boldonse, sans-serif",
+            fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
             color: "#000000",
             paddingLeft: "8px",
           }}
@@ -542,7 +542,7 @@ export function Pricing() {
                 ck="sections/pricing:7"
                 tag="h2"
                 style={{
-                  fontFamily: "Boldonse, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   fontSize: "clamp(32px, 5vw, 64px)",
                   fontWeight: 400,
                   color: "#FFFFFF",
@@ -681,14 +681,14 @@ export function Pricing() {
           {/* ── Mobile nav ───────────────────────────── */}
           {isMobile && (
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:"16px", padding:"0 4px" }}>
-              <motion.button whileTap={{ scale: 0.9 }} onClick={() => setCurrentCardIndex(p => p > 0 ? p - 1 : currentPlans.length - 1)}
+              <motion.button aria-label="Previous package" whileTap={{ scale: 0.9 }} onClick={() => setCurrentCardIndex(p => p > 0 ? p - 1 : currentPlans.length - 1)}
                 style={{ width:40, height:40, borderRadius:"50%", background:"rgba(58,130,247,0.15)", border:"1px solid rgba(58,130,247,0.4)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="#3A82F7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </motion.button>
               <span style={{ color:"rgba(255,255,255,0.6)", fontSize:"13px", fontFamily:"Inter, sans-serif" }}>
                 {currentCardIndex + 1} / {currentPlans.length}
               </span>
-              <motion.button whileTap={{ scale: 0.9 }} onClick={() => setCurrentCardIndex(p => p < currentPlans.length - 1 ? p + 1 : 0)}
+              <motion.button aria-label="Next package" whileTap={{ scale: 0.9 }} onClick={() => setCurrentCardIndex(p => p < currentPlans.length - 1 ? p + 1 : 0)}
                 style={{ width:40, height:40, borderRadius:"50%", background:"rgba(58,130,247,0.15)", border:"1px solid rgba(58,130,247,0.4)", cursor:"pointer", display:"flex", alignItems:"center", justifyContent:"center" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="#3A82F7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </motion.button>

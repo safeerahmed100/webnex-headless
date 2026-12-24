@@ -108,7 +108,7 @@ export function ServicesRibbon() {
             >
               <span
                 style={{
-                  fontFamily: "Boldonse, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   fontSize: "clamp(22px, 3.8vw, 48px)",
                   fontWeight: 500,
                   color: textColor,

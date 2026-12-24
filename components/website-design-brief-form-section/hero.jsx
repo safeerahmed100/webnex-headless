@@ -352,7 +352,7 @@ export function Hero() {
           "radial-gradient(1000px 600px at 50% -10%, #16162f 0%, #0b0b1a 35%, #000 75%)",
         color: "#fff",
         overflow: "hidden",
-        fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+        fontFamily: `Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
       }}
     >
       {/* Load Boldonse */}
@@ -415,7 +415,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             fontFamily:
-              "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
           }}>{ct("website-design-brief-form-section/hero:10", "Website Design Brief")}</HeadingTag>
 
@@ -441,7 +441,7 @@ export function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundPosition = "100% 100%";
@@ -588,7 +588,7 @@ export function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -647,7 +647,7 @@ export function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -723,7 +723,7 @@ export function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -831,7 +831,7 @@ export function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -901,7 +901,7 @@ export function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -976,7 +976,7 @@ export function Hero() {
               style={{
                 textAlign: "center",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               <div
@@ -1019,7 +1019,7 @@ export function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("website-design-brief-form-section/hero:25", "Company Information")}</HeadingTag>
               <p style={{ margin: "6px 0 0", color: "#cfcfcf", fontSize: 14 }}>{ct("website-design-brief-form-section/hero:26", "Tell us about your business")}</p>
             </div>
@@ -1271,7 +1271,7 @@ export function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("website-design-brief-form-section/hero:43", "PROJECT OVERVIEW")}</HeadingTag>
               <p style={{ margin: "6px 0 0", color: "#cfcfcf", fontSize: 14 }}>{ct(
                 "website-design-brief-form-section/hero:44",
@@ -1453,7 +1453,7 @@ export function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("website-design-brief-form-section/hero:54", "DESIGN PREFERENCES")}</HeadingTag>
               <p style={{ margin: "6px 0 0", color: "#cfcfcf", fontSize: 14 }}>{ct(
                 "website-design-brief-form-section/hero:55",
@@ -1784,7 +1784,7 @@ export function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("website-design-brief-form-section/hero:69", "WEBSITE STRUCTURE")}</HeadingTag>
               <p style={{ margin: "6px 0 0", color: "#cfcfcf", fontSize: 14 }}>{ct(
                 "website-design-brief-form-section/hero:70",
@@ -1971,7 +1971,7 @@ export function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("website-design-brief-form-section/hero:79", "TECHNICAL REQUIREMENTS")}</HeadingTag>
               <p style={{ margin: "6px 0 0", color: "#cfcfcf", fontSize: 14 }}>{ct(
                 "website-design-brief-form-section/hero:80",
@@ -2217,7 +2217,7 @@ export function Hero() {
                   color: blue,
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct("website-design-brief-form-section/hero:90", "PROJECT DETAILS")}</HeadingTag>
               <p
                 style={{
@@ -2640,7 +2640,7 @@ export function Hero() {
                   letterSpacing: ".4px",
                   fontWeight: 900,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>
                 <span style={{ color: "#fff", display: "block" }}>{ct("website-design-brief-form-section/hero:114", "Let’s Talk")}</span>
                 <span style={{ color: blue, display: "block" }}>{ct("website-design-brief-form-section/hero:115", "About Your")}</span>
@@ -2905,7 +2905,7 @@ const headingStyle = (blue) => ({
   fontWeight: 900,
   color: blue,
   fontFamily:
-    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
 });
 
 const bodyStyle = {

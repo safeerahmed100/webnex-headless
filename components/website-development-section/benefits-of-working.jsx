@@ -103,7 +103,7 @@ export function BenefitsOfWorking() {
               className="benefits-heading uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span className="text-[#fff]">{ct(
                 "website-development-section/benefits-of-working:2",

@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
               letterSpacing: "0.4px",
               marginBottom: "40px",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             Privacy Policy
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 Our Privacy Commitments
@@ -191,7 +191,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 Personal Data We Collect
@@ -342,7 +342,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 How We Use Your Information
@@ -423,7 +423,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 Cookies
@@ -460,7 +460,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 Legal Rights & Ownership
@@ -501,7 +501,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 Children&apos;s Privacy
@@ -525,7 +525,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 Changes to This Privacy Policy
@@ -546,7 +546,7 @@ export default function PrivacyPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 Contact Information

@@ -49,7 +49,7 @@ export function Experience() {
               className="text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-wider mb-6 text-white"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("game-development-section/experience:3", "YEARS OF ")}<span className="text-[#2D7CFF]">{ct("game-development-section/experience:4", "EXPERIENCE")}</span>
             </HeadingTag>
             <p className="text-[#888888] text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">{ct(

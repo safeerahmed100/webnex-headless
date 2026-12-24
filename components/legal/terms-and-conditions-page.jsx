@@ -31,7 +31,7 @@ export default function TermsAndConditionsPage() {
               letterSpacing: "0.4px",
               marginBottom: "40px",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             Terms & Conditions
@@ -56,7 +56,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 1. Acceptance of Terms
@@ -76,7 +76,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 2. Services
@@ -96,7 +96,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 3. Payment Terms
@@ -116,7 +116,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 4. Intellectual Property
@@ -136,7 +136,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 5. Client Responsibilities
@@ -156,7 +156,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 6. Revisions
@@ -175,7 +175,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 7. Limitation of Liability
@@ -195,7 +195,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 8. Confidentiality
@@ -215,7 +215,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 9. Termination
@@ -235,7 +235,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 10. Governing Law
@@ -253,7 +253,7 @@ export default function TermsAndConditionsPage() {
                   fontWeight: 700,
                   marginBottom: "16px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 11. Contact Information

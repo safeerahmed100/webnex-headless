@@ -35,7 +35,7 @@ export function TrustedEcommerce() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("marketing-collateral-section/trusted-ecommerce:4", "Why Do You Hire a")}{" "}
               <span className="text-[#2D7CFF]">{ct("marketing-collateral-section/trusted-ecommerce:5", "Designer ")}</span>{ct("marketing-collateral-section/trusted-ecommerce:6", " for a")}<span className="text-[#2D7CFF]">{ct("marketing-collateral-section/trusted-ecommerce:7", "Logo? ")}</span>
             </HeadingTag>
@@ -51,7 +51,7 @@ export function TrustedEcommerce() {
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               Our developers bring:

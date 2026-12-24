@@ -36,7 +36,7 @@ export function PrototypeDesign() {
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct(
               "merchandise-design-section/prototype-design:4",
               "WHY CHOOSE WEBNEX DESIGNS FOR"
@@ -45,7 +45,7 @@ export function PrototypeDesign() {
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("merchandise-design-section/prototype-design:5", "MERCHANDISE DESIGN")}</span>
               ?

@@ -35,7 +35,7 @@ export function TrustedEcommerce() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("about-us-section/trusted-ecommerce:4", "Best ")}<span className="text-[#2D7CFF]">{ct("about-us-section/trusted-ecommerce:5", "SEO ")}</span>{ct("about-us-section/trusted-ecommerce:6", " Services for")}{" "}
               <span className="text-[#2D7CFF]">{ct("about-us-section/trusted-ecommerce:7", "Small Business ")}</span>
             </HeadingTag>
@@ -51,7 +51,7 @@ export function TrustedEcommerce() {
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >{ct("about-us-section/trusted-ecommerce:9", "We focus on:")}</p>
 
@@ -149,7 +149,7 @@ export function TrustedEcommerce() {
               className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >{ct(
               "about-us-section/trusted-ecommerce:14",

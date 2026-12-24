@@ -62,7 +62,7 @@ export function CTA() {
               className="text-white uppercase font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight mb-2 sm:mb-4 max-w-4xl mx-auto text-center"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 lineHeight: 1.1,
                 paddingTop: 0,
                 opacity: 1,
@@ -173,7 +173,7 @@ export function CTA() {
                     lineHeight: "clamp(16px, 2.8vw, 22px)",
                     color: "#000000",
                     transition: "color 0.7s ease",
-                    fontFamily: "Boldonse, Inter, system-ui, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, sans-serif",
                   }}
                 >{ct("marketing-collateral-section/cta:8", "Schedule a Consultation")}</span>
                 <div

@@ -11,7 +11,7 @@ export function Experience() {
         <HeadingTag
           ck="cloud-computing-section/experience:1"
           tag="h2"
-          className="text-4xl md:text-6xl font-bold uppercase mb-6 font-['Boldonse']">{ct("cloud-computing-section/experience:2", "YEARS OF ")}<span className="text-[#2D7CFF]">{ct("cloud-computing-section/experience:3", "CLOUD EXPERTISE")}</span>
+          className="text-4xl md:text-6xl font-bold uppercase mb-6 font-['Boldonse', BoldonseMatch, BoldonseMatchRoboto,BoldonseMatch,BoldonseMatchRoboto]">{ct("cloud-computing-section/experience:2", "YEARS OF ")}<span className="text-[#2D7CFF]">{ct("cloud-computing-section/experience:3", "CLOUD EXPERTISE")}</span>
         </HeadingTag>
         <p className="text-[#888888] text-lg max-w-3xl mx-auto mb-12">{ct(
           "cloud-computing-section/experience:4",

@@ -74,7 +74,7 @@ export default async function BlogPage() {
             <div className="wn-blog-eyebrow">Blog &amp; Articles</div>
             <h1
               style={{
-                fontFamily: "Boldonse, system-ui, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
                 fontSize: "clamp(34px, 6vw, 64px)",
                 lineHeight: 1.2,
                 fontWeight: 900,

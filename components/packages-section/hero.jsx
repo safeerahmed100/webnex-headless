@@ -21,7 +21,7 @@ export function Hero() {
           "radial-gradient(1000px 600px at 50% -10%, #16162f 0%, #0b0b1a 35%, #000 75%)",
         color: "#fff",
         overflow: "hidden",
-        fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+        fontFamily: `Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
       }}
     >
       {/* ==== Top Center Section ==== */}
@@ -75,7 +75,7 @@ export function Hero() {
             lineHeight: 1.5,
             fontSize: "50px",
             fontFamily:
-              "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             margin: 0,
           }}>{ct("packages-section/hero:2", "Our Packages")}</HeadingTag>
 

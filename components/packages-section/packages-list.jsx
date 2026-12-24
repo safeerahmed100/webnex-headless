@@ -344,7 +344,7 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
                   tag="h3"
                   style={{
                     color: "#FFFFFF",
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "28px",
                     fontWeight: 400,
                     marginBottom: "0.5rem",
@@ -408,7 +408,7 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
                       <div
                         style={{
                           color: "#3A82F7",
-                          fontFamily: "Boldonse, sans-serif",
+                          fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                           fontSize: "42px",
                           fontWeight: 400,
                           marginBottom: "0.5rem",
@@ -471,7 +471,7 @@ export function PackagesList({ activeCategory, setActiveCategory }) {
                           key={i}
                           style={{
                             color: "#FFFFFF",
-                            fontFamily: "Boldonse, sans-serif",
+                            fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                             fontSize: "16px",
                             padding: "1rem 0 0.25rem 0",
                             borderBottom: "1px solid rgba(255, 255, 255, 0.1)",

@@ -59,13 +59,13 @@ export function TrustedEcommerce() {
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("logo-design-section/trusted-ecommerce:5", "LOGO DESIGN")}</span>{" "}{ct("logo-design-section/trusted-ecommerce:6", "APPROACH")}</HeadingTag>
 
@@ -81,7 +81,7 @@ export function TrustedEcommerce() {
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4 text-[#fff]"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("logo-design-section/trusted-ecommerce:9", "Logo design includes:")}</HeadingTag>
 
             {/* Feature List */}

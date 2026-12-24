@@ -49,13 +49,13 @@ export function AndroidDesign() {
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("motion-graphics-section/android-design:5", "WHY CHOOSE")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("motion-graphics-section/android-design:6", "WEBNEX DESIGNS")}</span>{" "}{ct("motion-graphics-section/android-design:7", "FOR MOTION GRAPHICS?")}</HeadingTag>
 

@@ -308,7 +308,7 @@ export function Newsletter() {
               tag="h2"
               className="uppercase mb-3"
               style={{
-                fontFamily: "Boldonse, system-ui, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
                 fontSize: "clamp(28px, 4.5vw, 56px)",
                 fontWeight: 400,
                 color: "#FFFFFF",
@@ -416,7 +416,7 @@ export function Newsletter() {
                       fontWeight: 600,
                       lineHeight: "20px",
                       color: "#000000",
-                      fontFamily: "Boldonse, Inter, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                     }}
                   >
                     {status === "loading"

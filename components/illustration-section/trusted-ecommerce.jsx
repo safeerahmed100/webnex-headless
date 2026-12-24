@@ -35,7 +35,7 @@ export function TrustedEcommerce() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("illustration-section/trusted-ecommerce:4", "Trusted")}{" "}
               <span className="text-[#2D7CFF]">{ct("illustration-section/trusted-ecommerce:5", "E-Commerce Website ")}</span>{" "}{ct("illustration-section/trusted-ecommerce:6", "Developers")}</HeadingTag>
 
@@ -52,7 +52,7 @@ export function TrustedEcommerce() {
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("illustration-section/trusted-ecommerce:9", "Our developers bring:")}</HeadingTag>
 
             {/* Feature List */}

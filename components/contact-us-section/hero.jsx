@@ -107,7 +107,7 @@ export function Hero() {
           "radial-gradient(1000px 600px at 50% -10%, #16162f 0%, #0b0b1a 35%, #000 75%)",
         color: "#fff",
         overflow: "hidden",
-        fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+        fontFamily: `Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
       }}
     >
       {/* Load Boldonse */}
@@ -169,7 +169,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             fontFamily:
-              "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
           }}>{ct("contact-us-section/hero:2", "Contact Us")}</HeadingTag>
 
@@ -194,7 +194,7 @@ export function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundPosition = "100% 100%";
@@ -302,7 +302,7 @@ export function Hero() {
               letterSpacing: ".4px",
               fontWeight: 900,
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}>
             <span
               style={{ color: "#fff", display: "block", marginBottom: "10px" }}
@@ -606,7 +606,7 @@ const headingStyle = (blue) => ({
   fontWeight: 900,
   color: blue,
   fontFamily:
-    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
 });
 
 const bodyStyle = {

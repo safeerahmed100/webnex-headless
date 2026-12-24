@@ -21,7 +21,7 @@ export function Hero() {
         color: "#fff",
         overflow: "hidden",
         fontFamily:
-          "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+          "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
       }}
     >
       {/* Load Boldonse */}
@@ -119,7 +119,7 @@ export function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onClick={openModal}
             onMouseEnter={(e) => {
@@ -220,7 +220,7 @@ export function Hero() {
               lineHeight: 1.2,
               margin: 0,
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}>{ct("digital-marketing-section/hero:6", "Digital Marketing Services")}</HeadingTag>
 
           <p

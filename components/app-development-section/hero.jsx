@@ -22,7 +22,7 @@ export function Hero() {
           "radial-gradient(1000px 600px at 50% -10%, #16162f 0%, #0b0b1a 35%, #000 75%)",
         color: "#fff",
         overflow: "hidden",
-        fontFamily: `Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
+        fontFamily: `Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif`,
       }}
     >
       {/* Load Boldonse */}
@@ -83,7 +83,7 @@ export function Hero() {
             color: blue,
             marginTop: "0.4rem",
             fontFamily:
-              "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+              "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             marginBottom: "0.3rem",
           }}>{ct("app-development-section/hero:2", "App Development Services")}</HeadingTag>
         {/* Upper section description */}
@@ -124,7 +124,7 @@ export function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundPosition = "100% 100%";
@@ -225,7 +225,7 @@ export function Hero() {
               color: "#fff",
               margin: "0 0 0.5rem 0",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}>{ct("app-development-section/hero:6", "Mobile App Development ")}<span style={{ color: blue }}>{ct("app-development-section/hero:7", "Services")}</span>
           </HeadingTag>
           {/* <h3
@@ -237,7 +237,7 @@ export function Hero() {
               lineHeight: 1.2,
               margin: 0,
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             <span style={{ color: blue }}>App Development</span> Services

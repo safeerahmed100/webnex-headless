@@ -107,7 +107,7 @@ const timelineCSS = `
     color: #2D7CFF;
   }
   .seo-pw-title {
-    font-family: Boldonse, Inter, system-ui, sans-serif;
+    font-family: Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, sans-serif;
     font-size: clamp(36px, 5.5vw, 72px);
     font-weight: 400;
     text-transform: uppercase;
@@ -225,7 +225,7 @@ const timelineCSS = `
     background: #0a0a14;
     position: relative;
     z-index: 2;
-    font-family: Boldonse, sans-serif;
+    font-family: Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif;
     font-size: 14px;
     font-weight: 700;
     transition: all 0.4s ease;
@@ -257,7 +257,7 @@ const timelineCSS = `
     letter-spacing: 0.2em;
     font-weight: 700;
     margin-bottom: 14px;
-    font-family: Boldonse, sans-serif;
+    font-family: Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif;
   }
   .seo-pw-card-tag-dot {
     width: 5px;
@@ -265,7 +265,7 @@ const timelineCSS = `
     border-radius: 50%;
   }
   .seo-pw-card-title {
-    font-family: Boldonse, Inter, system-ui, sans-serif;
+    font-family: Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, sans-serif;
     font-size: clamp(24px, 3vw, 32px);
     font-weight: 700;
     color: #fff;

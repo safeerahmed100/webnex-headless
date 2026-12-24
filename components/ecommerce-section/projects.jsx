@@ -19,7 +19,7 @@ export function Projects() {
               className="uppercase leading-[0.5] text-[40px] md:text-[64px] tracking-tight"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("ecommerce-section/projects:2", "ADVANTAGES OF HIRING")}</HeadingTag>
             <HeadingTag
               ck="ecommerce-section/projects:3"
@@ -27,7 +27,7 @@ export function Projects() {
               className="uppercase leading-[0.9] text-[40px] md:text-[64px] tracking-tight text-[#2D7CFF] mb-6 md:mb-8"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("ecommerce-section/projects:4", "WEBNEX DESIGNS")}</HeadingTag>
 
             {/* Bullet List */}

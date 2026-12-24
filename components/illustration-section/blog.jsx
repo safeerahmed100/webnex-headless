@@ -67,7 +67,7 @@ export function Blog() {
                   className="uppercase tracking-wider"
                   style={{
                     color: "#3444DA",
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "35px",
                     fontWeight: 800,
                   }}
@@ -79,7 +79,7 @@ export function Blog() {
                     className="uppercase"
                     style={{
                       color: "#FFFFFF",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "clamp(30px, 12vw, 80px)",
                       fontWeight: 800,
                       marginLeft: "150px",
@@ -98,7 +98,7 @@ export function Blog() {
                       style={{
                         color: "rgba(58, 130, 247, 1)",
 
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         fontSize: "clamp(40px, 12vw, 80px)",
                         fontWeight: 800,
                         lineHeight: "20px",
@@ -113,7 +113,7 @@ export function Blog() {
                       style={
                         {
                           // color: "rgba(182, 12, 242, 1)",
-                          // fontFamily: "Boldonse, sans-serif",
+                          // fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                           // fontSize: "clamp(40px, 12vw, 80px)",
                           // fontWeight: 800,
                           // lineHeight: "20px",
@@ -181,7 +181,7 @@ export function Blog() {
                   className="text-sm"
                   style={{
                     color: "#FFFFFF",
-                    // fontFamily: "Boldonse, sans-serif",
+                    // fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   }}
                 >
                   {blog.category}
@@ -191,7 +191,7 @@ export function Blog() {
                   className="text-sm"
                   style={{
                     color: "#FFFFFF",
-                    // fontFamily: "Boldonse, sans-serif",
+                    // fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   }}
                 >
                   {blog.date}
@@ -205,7 +205,7 @@ export function Blog() {
                 className="text-xl md:text-2xl font-bold leading-tight group-hover:text-[#3444DA] transition-colors duration-300"
                 style={{
                   color: "#FFFFFF",
-                  fontFamily: "Boldonse, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   fontWeight: 800,
                 }}>
                 {blog.title}

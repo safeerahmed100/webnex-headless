@@ -378,7 +378,7 @@ export function Header() {
                                 color: isActive
                                   ? "#3A82F7"
                                   : "rgba(255, 255, 255, 0.9)",
-                                fontFamily: "Boldonse, Inter, sans-serif",
+                                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                                 fontSize: "14px",
                                 fontWeight: isActive ? "700" : "500",
                                 letterSpacing: "0.3px",
@@ -520,7 +520,7 @@ export function Header() {
                                             className="transition-all duration-300"
                                             style={{
                                               fontFamily:
-                                                "Boldonse , Inter, sans-serif",
+                                                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                                               fontSize: "12px",
                                               fontWeight: "500",
                                               lineHeight: "1.3",
@@ -564,7 +564,7 @@ export function Header() {
                                       href={withSlash(ct("shared/header:5", "/contact-us"))}
                                       className="group flex items-center gap-2 transition-all duration-300"
                                       style={{
-                                        fontFamily: "Boldonse, sans-serif",
+                                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                                         fontSize: "13px",
                                         fontWeight: "600",
                                         textDecoration: "none",
@@ -621,7 +621,7 @@ export function Header() {
                               ? "rgba(58, 130, 247, 0.15)"
                               : "transparent",
                             textDecoration: "none",
-                            fontFamily: "Boldonse, sans-serif",
+                            fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                           }}
                           onMouseEnter={(e) => {
                             if (!isActive) {
@@ -705,7 +705,7 @@ export function Header() {
                         fontWeight: 600,
                         lineHeight: "20px",
                         color: "#000000",
-                        fontFamily: "Boldonse,Inter, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto,Inter, sans-serif",
                       }}
                     >{ct("shared/header:7", "Get Started")}</span>
                     <div
@@ -893,7 +893,7 @@ export function Header() {
                               border: "none",
                               cursor: "pointer",
                               transition: "all 0.2s ease",
-                              fontFamily: "Boldonse, sans-serif",
+                              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                             }}
                           >
                             <span>{item.name}</span>
@@ -940,7 +940,7 @@ export function Header() {
                                       fontSize: "10px",
                                       fontWeight: "300",
                                       // lineHeight: "1.5",
-                                      fontFamily: "Boldonse, Inter, sans-serif",
+                                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                                       transition: "all 0.2s ease",
                                     }}
                                     onClick={() => setOpen(false)}
@@ -1005,7 +1005,7 @@ export function Header() {
                           textDecoration: "none",
                           transition: "all 0.2s ease",
                           // fontFamily: "Inter, sans-serif",
-                          fontFamily: "Boldonse, sans-serif",
+                          fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         }}
                       >
                         <span>{item.name}</span>
@@ -1092,7 +1092,7 @@ export function Header() {
                         fontWeight: 600,
                         lineHeight: "20px",
                         color: "#000000",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       }}
                     >{ct("shared/header:9", "Get Started")}</span>
                     <div

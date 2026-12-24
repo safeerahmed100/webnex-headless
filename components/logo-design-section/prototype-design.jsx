@@ -28,13 +28,13 @@ export function PrototypeDesign() {
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("logo-design-section/prototype-design:2", "LOGO DESIGN")}</span>{" "}{ct("logo-design-section/prototype-design:3", "PLANS")}</HeadingTag>
 

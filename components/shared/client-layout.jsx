@@ -252,6 +252,8 @@ export function ClientLayout({ children }) {
 
           <button
             onClick={() => setIsWidgetOpen(!isWidgetOpen)}
+            aria-label={isWidgetOpen ? "Close contact options" : "Contact us"}
+            aria-expanded={isWidgetOpen}
             className="floating-call-btn group"
             style={{
               width: "clamp(48px, 5vw, 56px)",

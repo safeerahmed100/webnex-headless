@@ -22,14 +22,14 @@ export function AgencyIntro() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               {" "}{ct("website-development-section/agency-intro:2", "The reason why our")}{" "}
               <span
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("website-development-section/agency-intro:3", "logo design")}{" "}
               </span>
@@ -37,7 +37,7 @@ export function AgencyIntro() {
                 className="text-[#fff]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("website-development-section/agency-intro:4", "services are")}{" "}
               </span>
@@ -45,7 +45,7 @@ export function AgencyIntro() {
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("website-development-section/agency-intro:5", "unique")}{" "}
               </span>
@@ -53,7 +53,7 @@ export function AgencyIntro() {
                 className="text-[#fff]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >
                 Development?
@@ -74,7 +74,7 @@ export function AgencyIntro() {
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               Here's what sets us apart:
@@ -269,7 +269,7 @@ export function AgencyIntro() {
                 style={{
                   fontWeight: 400,
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}>{ct(
                 "website-development-section/agency-intro:19",
                 "Your logo design by Webnex Design isn’t merely a design; it’s an investment in brand equity."

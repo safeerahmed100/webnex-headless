@@ -17,7 +17,7 @@ export function ProcessWorkflow() {
             className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
             style={{
               fontFamily:
-                "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}>
             <span className="text-white">{ct("contact-us-section/process-workflow:2", "Our ")}</span>{" "}
             <span className="text-[#2D7CFF]">{ct("contact-us-section/process-workflow:3", " Mobile App Development ")}</span>
@@ -111,7 +111,7 @@ export function ProcessWorkflow() {
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
-                      "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                      "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                   }}>{ct("contact-us-section/process-workflow:7", "Discovery & Planning")}</HeadingTag>
                 <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
                   "contact-us-section/process-workflow:8",
@@ -132,7 +132,7 @@ export function ProcessWorkflow() {
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
-                      "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                      "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                   }}>{ct("contact-us-section/process-workflow:10", "Wireframing & Design")}</HeadingTag>
                 <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
                   "contact-us-section/process-workflow:11",
@@ -153,7 +153,7 @@ export function ProcessWorkflow() {
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
-                      "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                      "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                   }}>{ct("contact-us-section/process-workflow:13", "Development")}</HeadingTag>
                 <p className="text-[#D3D3D3] text-[18px] lg:text-[20px]  leading-[20px] text-center">{ct(
                   "contact-us-section/process-workflow:14",
@@ -185,7 +185,7 @@ export function ProcessWorkflow() {
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
-                      "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                      "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                   }}>{ct("contact-us-section/process-workflow:16", "Launch & Support")}</HeadingTag>
                 <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
                   "contact-us-section/process-workflow:17",
@@ -204,7 +204,7 @@ export function ProcessWorkflow() {
                   className="text-white text-[20px] lg:text-[22px] font-bold mb-3 text-center"
                   style={{
                     fontFamily:
-                      "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                      "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                   }}>{ct("contact-us-section/process-workflow:19", "Testing")}</HeadingTag>
                 <p className="text-[#D3D3D3] text-[18px] lg:text-[20px] leading-[20px] text-center">{ct(
                   "contact-us-section/process-workflow:20",
@@ -222,7 +222,7 @@ export function ProcessWorkflow() {
             className="text-[#fff] text-[18px] md:text-[20px] leading-[24px] max-w-[960px] font-semibold"
             style={{
               fontFamily:
-                "Boldonse, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             This open-ended process makes you engaged throughout all phases and

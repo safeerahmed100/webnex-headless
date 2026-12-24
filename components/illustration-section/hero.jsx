@@ -21,7 +21,7 @@ export function Hero() {
         color: "#fff",
         overflow: "hidden",
         fontFamily:
-          "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+          "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
       }}
     >
       <style jsx>{`
@@ -143,7 +143,7 @@ export function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundPosition = "100% 100%";
@@ -244,13 +244,13 @@ export function Hero() {
               lineHeight: 1.5,
               margin: 0,
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >{ct("illustration-section/hero:6", "Illustration")}<br />
             </span>{ct("illustration-section/hero:7", "Services")}</HeadingTag>

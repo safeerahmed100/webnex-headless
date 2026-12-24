@@ -79,7 +79,7 @@ export function Hero() {
               color: blue,
               marginTop: "0.4rem",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               marginBottom: "0.3rem",
               position: "relative",
               zIndex: 2,
@@ -120,7 +120,7 @@ export function Hero() {
                   "linear-gradient(45deg, #FFFFFF 0%, #FFFFFF 50%, #3444DA 50%, #3444DA 100%)",
                 backgroundSize: "300% 300%",
                 backgroundPosition: "0% 0%",
-                fontFamily: "Boldonse, system-ui, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
               }}
               onClick={() => setIsModalOpen(true)}
             >
@@ -189,7 +189,7 @@ export function Hero() {
                 textTransform: "uppercase",
                 lineHeight: 1.4,
                 margin: 0,
-                fontFamily: "Boldonse, system-ui, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
               }}>
               <span style={{ color: blue }}>{ct("video-editing-section/hero:6", "Video Editing Services ")}</span>{ct("video-editing-section/hero:7", "in the USA")}</HeadingTag>
             <p

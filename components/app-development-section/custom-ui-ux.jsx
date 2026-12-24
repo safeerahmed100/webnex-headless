@@ -21,7 +21,7 @@ export function CustomUIUX() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span className="text-[#2D7CFF]">{ct("app-development-section/custom-ui-ux:2", "On-Page SEO ")}</span>{ct("app-development-section/custom-ui-ux:3", " Services")}</HeadingTag>
 
@@ -34,7 +34,7 @@ export function CustomUIUX() {
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >{ct("app-development-section/custom-ui-ux:5", "We take care of:")}</p>
 

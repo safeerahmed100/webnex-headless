@@ -121,7 +121,7 @@ export function PrototypeDesign() {
               className="prototype-heading uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("website-development-section/prototype-design:4", "Why Choose ")}<br className="hidden md:inline" />
               <span className="text-[#2D7CFF]">{ct(
                 "website-development-section/prototype-design:5",
@@ -189,7 +189,7 @@ export function PrototypeDesign() {
                     className="prototype-bullet-title text-white text-[16px] md:text-[18px]"
                     style={{
                       fontWeight: 700,
-                      fontFamily: "Boldonse, system-ui, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
                   >{ct("website-development-section/prototype-design:8", "Clear Structure")}</span>
@@ -240,7 +240,7 @@ export function PrototypeDesign() {
                     className="prototype-bullet-title text-white text-[16px] md:text-[18px]"
                     style={{
                       fontWeight: 700,
-                      fontFamily: "Boldonse, system-ui, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
                   >{ct("website-development-section/prototype-design:10", "Responsive Design")}</span>
@@ -291,7 +291,7 @@ export function PrototypeDesign() {
                     className="prototype-bullet-title text-white text-[16px] md:text-[18px]"
                     style={{
                       fontWeight: 700,
-                      fontFamily: "Boldonse, system-ui, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
                   >{ct("website-development-section/prototype-design:12", "Custom Design")}</span>
@@ -342,7 +342,7 @@ export function PrototypeDesign() {
                     className="prototype-bullet-title text-white text-[16px] md:text-[18px]"
                     style={{
                       fontWeight: 700,
-                      fontFamily: "Boldonse, system-ui, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
                   >{ct("website-development-section/prototype-design:14", "Simple Management")}</span>
@@ -393,7 +393,7 @@ export function PrototypeDesign() {
                     className="prototype-bullet-title text-white text-[16px] md:text-[18px]"
                     style={{
                       fontWeight: 700,
-                      fontFamily: "Boldonse, system-ui, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, sans-serif",
                       letterSpacing: "0.5px",
                     }}
                   >{ct("website-development-section/prototype-design:16", "Consistent Experience")}</span>

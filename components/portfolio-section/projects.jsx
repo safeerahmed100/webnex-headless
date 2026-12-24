@@ -271,7 +271,7 @@ export function Projects() {
                 className="rounded-full uppercase font-semibold mb-2 "
                 style={{
                   color: "rgba(58, 130, 247, 1)",
-                  fontFamily: "Boldonse, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                   fontSize: "22.17px",
                   fontWeight: 400,
                   lineHeight: "31.04px",
@@ -291,7 +291,7 @@ export function Projects() {
                   className="portfolio-projects-title uppercase text-center"
                   style={{
                     color: "#FFFFFF",
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "75px",
                     fontWeight: 400,
                     lineHeight: "105px",
@@ -302,7 +302,7 @@ export function Projects() {
                   className="portfolio-projects-title-blue uppercase text-center"
                   style={{
                     color: "#3A82F7",
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "75px",
                     fontWeight: 400,
                     lineHeight: "105px",

@@ -76,7 +76,7 @@ export function WebsiteShowcase() {
               tag="h2"
               className="uppercase font-bold mb-6"
               style={{
-                fontFamily: "Boldonse, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                 fontSize: "clamp(36px, 8vw, 56px)",
                 color: "#FFFFFF",
                 lineHeight: "1.2",
@@ -306,7 +306,7 @@ export function WebsiteShowcase() {
                   tag="h3"
                   className="text-3xl md:text-4xl font-bold mb-3"
                   style={{
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     color: "#FFFFFF",
                     letterSpacing: "-0.8px",
                   }}>

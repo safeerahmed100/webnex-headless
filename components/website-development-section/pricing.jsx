@@ -165,7 +165,7 @@ export function Pricing() {
                     className="uppercase tracking-wider"
                     style={{
                       color: "#3A82F7",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "35px",
                       fontWeight: 800,
                     }}
@@ -177,7 +177,7 @@ export function Pricing() {
                       className="uppercase"
                       style={{
                         color: "#FFFFFF",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         fontSize: "clamp(30px, 12vw, 80px)",
                         fontWeight: 800,
                         lineHeight: "120px",
@@ -191,7 +191,7 @@ export function Pricing() {
                         className="uppercase"
                         style={{
                           color: "#3A82F7",
-                          fontFamily: "Boldonse, sans-serif",
+                          fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                           fontSize: "clamp(40px, 12vw, 80px)",
                           fontWeight: 800,
                           lineHeight: "120px",
@@ -340,7 +340,7 @@ export function Pricing() {
                     tag="h3"
                     style={{
                       color: "#FFFFFF",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "28px",
                       fontWeight: 400,
                       marginBottom: "0.5rem",
@@ -369,7 +369,7 @@ export function Pricing() {
                     <div
                       style={{
                         color: "#3A82F7",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         fontSize: "42px",
                         fontWeight: 400,
                         marginBottom: "0.5rem",

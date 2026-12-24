@@ -21,7 +21,7 @@ export function CustomUIUX() {
               className="uppercase leading-[1.1] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span className="text-[#2D7CFF]">{ct("app-design-section/custom-ui-ux:2", "CUSTOM UI/UX")}</span>{ct("app-design-section/custom-ui-ux:3", " DESIGN SOLUTIONS")}</HeadingTag>
 
@@ -38,7 +38,7 @@ export function CustomUIUX() {
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("app-design-section/custom-ui-ux:6", "OUR DESIGNS ARE IDEAL FOR:")}</HeadingTag>
 
             {/* Feature List */}

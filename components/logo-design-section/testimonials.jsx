@@ -95,7 +95,7 @@ export function Testimonials() {
               animated
               className="text-white mb-6 mx-auto flex max-w-[1200px] flex-wrap"
               style={{
-                fontFamily: "Boldonse, Arial, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Arial, sans-serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "clamp(36px, 5vw, 57.88px)",
@@ -128,7 +128,7 @@ export function Testimonials() {
             <motion.p
               className="text-white text-base md:text-lg lg:text-xl leading-relaxed mb-8 max-w-lg mx-auto text-center"
               style={{
-                fontFamily: "Boldonse,Inter, system-ui, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto,Inter, system-ui, sans-serif",
                 opacity: 0.9,
               }}
               initial={{ opacity: 0, y: 20 }}

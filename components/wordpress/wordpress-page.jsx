@@ -30,7 +30,7 @@ export function WordPressPage({ title, html, updated }) {
               letterSpacing: "0.4px",
               marginBottom: updated ? "16px" : "40px",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             {title}

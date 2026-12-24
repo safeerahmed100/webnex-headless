@@ -104,7 +104,7 @@ export function Testimonials() {
         <div style={{ textAlign: "center", marginBottom: "40px" }}>
           <p
             style={{
-              fontFamily: "Boldonse, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
               fontSize: "clamp(14px, 1.5vw, 20px)",
               fontWeight: 400,
               color: "#FFFFFF",
@@ -117,7 +117,7 @@ export function Testimonials() {
             ck="game-development-section/testimonials:3"
             tag="h2"
             style={{
-              fontFamily: "Boldonse, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
               fontSize: "clamp(26px, 4vw, 52px)",
               fontWeight: 400,
               color: "#3A82F7",
@@ -259,7 +259,7 @@ export function Testimonials() {
                 >
                   <p
                     style={{
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "14px",
                       color: "#FFFFFF",
                       marginBottom: "4px",

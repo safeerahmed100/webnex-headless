@@ -21,7 +21,7 @@ export function BenefitsOfWorking() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px]"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               {" "}{ct(
               "marketing-collateral-section/benefits-of-working:2",
@@ -39,7 +39,7 @@ export function BenefitsOfWorking() {
               className="uppercase text-[24px] md:text-[28px] xl:text-[34px] "
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               Business assistance is given by us:

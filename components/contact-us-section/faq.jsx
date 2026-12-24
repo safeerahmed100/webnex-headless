@@ -107,7 +107,7 @@ export function FAQ({ items } = {}) {
                   className="uppercase tracking-wider"
                   style={{
                     color: "#3444DA",
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     fontSize: "35px",
                     fontWeight: 800,
                   }}
@@ -119,7 +119,7 @@ export function FAQ({ items } = {}) {
                     className="uppercase"
                     style={{
                       color: "#FFFFFF",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "clamp(30px, 12vw, 80px)",
                       fontWeight: 800,
                       lineHeight: "120px",
@@ -152,7 +152,7 @@ export function FAQ({ items } = {}) {
                       className="uppercase"
                       style={{
                         color: "#3444DA",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         fontSize: "clamp(40px, 12vw, 80px)",
                         fontWeight: 800,
                         lineHeight: "120px",
@@ -245,7 +245,7 @@ export function FAQ({ items } = {}) {
                       tag="h3"
                       className="text-white flex-1 pr-4"
                       style={{
-                        fontFamily: "Boldonse",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto", BoldonseMatch, BoldonseMatchRoboto,
                         fontWeight: 400,
                         fontStyle: "normal",
                         fontSize: "16px",

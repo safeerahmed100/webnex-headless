@@ -86,7 +86,7 @@ export function AppShowcase() {
             tag="h2"
             className="uppercase font-bold mb-6"
             style={{
-              fontFamily: "Boldonse, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
               fontSize: "clamp(36px, 8vw, 56px)",
               color: "#FFFFFF",
               lineHeight: "1.2",
@@ -255,7 +255,7 @@ export function AppShowcase() {
                     tag="h3"
                     className="uppercase font-bold leading-tight flex flex-wrap my-[10px]"
                     style={{
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "clamp(24px, 5vw, 34px)",
                       fontWeight: 700,
                       color: "#1A1A1A",

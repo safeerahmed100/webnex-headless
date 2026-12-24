@@ -23,7 +23,7 @@ export function AndroidDesign() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-6"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               <span className="text-[#fff]">{ct("about-us-section/android-design:2", " Where")}</span>
               <span className="text-[#2D7CFF]">{ct("about-us-section/android-design:3", " We Work ")}</span>{" "}
@@ -40,7 +40,7 @@ export function AndroidDesign() {
               className="uppercase text-[18px] md:text-[20px] font-bold mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               Some of the industries that we have been able to work with
@@ -228,7 +228,7 @@ export function AndroidDesign() {
                 className=" leading-[1.5] tracking-[-0.9px] text-[15px] md:text-[18px] xl:text-[24px] mb-4"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct(
                 "about-us-section/android-design:11",

@@ -21,7 +21,7 @@ export function Hero() {
         color: "#fff",
         overflow: "hidden",
         fontFamily:
-          "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+          "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
       }}
     >
       {/* Load Boldonse */}
@@ -120,7 +120,7 @@ export function Hero() {
               transition:
                 "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.backgroundPosition = "100% 100%";
@@ -220,13 +220,13 @@ export function Hero() {
               color: "#fff",
               margin: 0,
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}>
             <span
               style={{
                 color: blue,
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >{ct("ecommerce-section/hero:6", "E-Commerce")}{" "}
             </span>{ct("ecommerce-section/hero:7", "Services")}</HeadingTag>

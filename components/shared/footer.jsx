@@ -101,6 +101,7 @@ export function Footer() {
                       <a
                         key={link.name}
                         href={withSlash(link.href)}
+                        aria-label={link.name}
                         className="hover:text-white transition-colors p-[40]"
                         style={{ color: "#3A82F7" }}
                       >
@@ -205,7 +206,7 @@ export function Footer() {
                   <span
                     className="text-white text-sm mt-[4] uppercase flex-wrap"
                     style={{
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "clamp(32px, 5vw, 64px)",
                       fontWeight: 400,
                       lineHeight: "1.5",
@@ -216,7 +217,7 @@ export function Footer() {
                   <span
                     className="text-white text-sm mt-4 uppercase flex-wrap"
                     style={{
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "clamp(32px, 5vw, 64px)",
                       fontWeight: 400,
                       lineHeight: "1.5",
@@ -229,16 +230,16 @@ export function Footer() {
                   <div className="flex flex-1 flex-row  w-full ">
                     <div className="flex-1 flex-col justify-center items-center">
                       <ul className="list-none p-[30] m-0">
-                        <span
+                        <li><span
                           className="text-white text-sm mt-4  flex-wrap"
                           style={{
-                            fontFamily: "Boldonse, sans-serif",
+                            fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                             fontSize: "18px",
                             // fontWeight: 400,
                             lineHeight: "1.5",
                             letterSpacing: "-0.02em",
                           }}
-                        >{ct("shared/footer:18", "Quick Links")}</span>
+                        >{ct("shared/footer:18", "Quick Links")}</span></li>
 
                         {quickLinks.map((link) => (
                           <li key={link.name} className="py-[5]">
@@ -259,16 +260,16 @@ export function Footer() {
                     </div>
                     <div className="flex-1 flex-col">
                       <ul className="list-none p-0 m-0 p-[30]">
-                        <span
+                        <li><span
                           className="text-white text-sm mt-4 flex-wrap"
                           style={{
-                            fontFamily: "Boldonse, sans-serif",
+                            fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                             fontSize: "18px",
                             // fontWeight: 400,
                             lineHeight: "1.5",
                             letterSpacing: "-0.02em",
                           }}
-                        >{ct("shared/footer:19", "Services")}</span>
+                        >{ct("shared/footer:19", "Services")}</span></li>
                         {services.map((service) => (
                           <li key={service.name} className="py-[5]">
                             <a
@@ -298,16 +299,16 @@ export function Footer() {
                           {/* Icon column - empty space for alignment */}
                         </div>
                         <ul className="list-none p-0 m-0 p-[30] location-list">
-                          <span
+                          <li><span
                             className="text-white text-sm mt-4  flex-wrap"
                             style={{
-                              fontFamily: "Boldonse, sans-serif",
+                              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                               fontSize: "18px",
                               // fontWeight: 400,
                               lineHeight: "1.5",
                               letterSpacing: "-0.02em",
                             }}
-                          >{ct("shared/footer:20", "Location")}</span>
+                          >{ct("shared/footer:20", "Location")}</span></li>
                           {/* <li
                             className="py-[5] flex"
                             style={{ gap: "12px", alignItems: "flex-start" }}
@@ -422,7 +423,7 @@ export function Footer() {
                   style={{
                     lineHeight: "1.5",
                     fontSize: "11px",
-                    fontFamily: "Boldonse, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                     letterSpacing: "-0.02em",
                   }}
                 >{ct("shared/footer:28", "© 2026 Webnex Designs. All rights reserved.")}</div>
@@ -434,7 +435,7 @@ export function Footer() {
                     style={{
                       lineHeight: "1.5",
                       fontSize: "11px",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       letterSpacing: "-0.02em",
                     }}
                   >
@@ -444,7 +445,7 @@ export function Footer() {
                         color: "inherit",
                         textDecoration: "none",
                         fontSize: "11px",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         letterSpacing: "-0.02em",
                         transition: "color 0.2s ease",
                       }}
@@ -458,7 +459,7 @@ export function Footer() {
                         color: "inherit",
                         textDecoration: "none",
                         fontSize: "11px",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         letterSpacing: "-0.02em",
                         transition: "color 0.2s ease",
                       }}
@@ -472,7 +473,7 @@ export function Footer() {
                         color: "inherit",
                         textDecoration: "none",
                         fontSize: "11px",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         letterSpacing: "-0.02em",
                         transition: "color 0.2s ease",
                       }}

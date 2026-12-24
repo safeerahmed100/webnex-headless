@@ -217,7 +217,7 @@ function PricingCard({ plan, onGetStarted }) {
             tag="h3"
             className="text-white mb-2"
             style={{
-              fontFamily: "Boldonse, sans-serif",
+              fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
               fontSize: "40px",
               fontWeight: 400,
               lineHeight: "1.2",
@@ -426,7 +426,7 @@ export function Pricing() {
                     className="uppercase tracking-wider"
                     style={{
                       color: "#3A82F7",
-                      fontFamily: "Boldonse, sans-serif",
+                      fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                       fontSize: "35px",
                       fontWeight: 800,
                     }}
@@ -438,7 +438,7 @@ export function Pricing() {
                       className="uppercase"
                       style={{
                         color: "#FFFFFF",
-                        fontFamily: "Boldonse, sans-serif",
+                        fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                         fontSize: "clamp(30px, 12vw, 80px)",
                         fontWeight: 800,
                         lineHeight: "120px",
@@ -452,7 +452,7 @@ export function Pricing() {
                         className="uppercase"
                         style={{
                           color: "#3A82F7",
-                          fontFamily: "Boldonse, sans-serif",
+                          fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                           fontSize: "clamp(40px, 12vw, 80px)",
                           fontWeight: 800,
                           lineHeight: "120px",

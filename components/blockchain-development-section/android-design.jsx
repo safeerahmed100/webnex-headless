@@ -34,7 +34,7 @@ export function AndroidDesign() {
               className="uppercase text-[36px] md:text-[52px] xl:text-[64px] mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct(
               "blockchain-development-section/android-design:3",
               "BLOCKCHAIN DEVELOPMENT FOR"
@@ -43,7 +43,7 @@ export function AndroidDesign() {
                 className="text-[#2D7CFF]"
                 style={{
                   fontFamily:
-                    "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                    "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 }}
               >{ct("blockchain-development-section/android-design:4", "DIFFERENT INDUSTRIES")}</span>
             </HeadingTag>

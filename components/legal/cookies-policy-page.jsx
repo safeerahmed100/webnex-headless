@@ -33,7 +33,7 @@ export default function CookiesPolicyPage() {
               letterSpacing: "0.4px",
               marginBottom: "40px",
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             Cookies Policy
@@ -80,7 +80,7 @@ export default function CookiesPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 1. What Are Cookies?
@@ -109,7 +109,7 @@ export default function CookiesPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 2. Categories of Cookies We Use
@@ -218,7 +218,7 @@ export default function CookiesPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 3. Cookie Lifespans: Session vs. Persistent Cookies
@@ -246,7 +246,7 @@ export default function CookiesPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 4. Managing & Controlling Your Cookie Preferences
@@ -369,7 +369,7 @@ export default function CookiesPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 5. Updates to This Policy
@@ -390,7 +390,7 @@ export default function CookiesPolicyPage() {
                   fontWeight: 700,
                   marginBottom: "20px",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 6. Contact Us

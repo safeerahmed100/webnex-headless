@@ -32,7 +32,7 @@ export function MobileAppDesignTrends() {
               tag="h2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 textTransform: "uppercase",
                 fontSize: "clamp(24px, 3.5vw, 42px)",
                 lineHeight: 1.15,
@@ -76,7 +76,7 @@ export function MobileAppDesignTrends() {
               tag="h2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
                 textTransform: "uppercase",
                 fontSize: "clamp(24px, 3.5vw, 42px)",
                 lineHeight: 1.15,

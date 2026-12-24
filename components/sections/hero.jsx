@@ -144,7 +144,7 @@ export function Hero() {
               style={{
                 color: "#FFFFFF",
                 textTransform: "uppercase",
-                fontFamily: "Boldonse, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                 fontSize: "clamp(40px, 9vw, 90px)",
                 fontWeight: 400,
                 lineHeight: 1.1,
@@ -160,7 +160,7 @@ export function Hero() {
                 alignItems: "baseline",
                 justifyContent: "center",
                 textTransform: "uppercase",
-                fontFamily: "Boldonse, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                 fontSize: "clamp(40px, 9vw, 90px)",
                 fontWeight: 400,
                 lineHeight: 1.1,
@@ -180,7 +180,7 @@ export function Hero() {
               style={{
                 color: "#FFFFFF",
                 textTransform: "uppercase",
-                fontFamily: "Boldonse, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                 fontSize: "clamp(40px, 9vw, 90px)",
                 fontWeight: 400,
                 lineHeight: 1.1,
@@ -276,7 +276,7 @@ export function Hero() {
                   fontWeight: 600,
                   lineHeight: "clamp(18px, 3vw, 22px)",
                   color: "#000000",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 {ct("sections/hero:9", "Get Started")}

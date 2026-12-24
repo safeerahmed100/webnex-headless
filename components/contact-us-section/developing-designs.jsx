@@ -36,7 +36,7 @@ export function DevelopingDesigns() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               {" "}{ct("contact-us-section/developing-designs:4", "Best ")}<span className="text-[#2D7CFF]">{ct("contact-us-section/developing-designs:5", "Local SEO ")}</span>{" "}
               <span className="text-[#fff]">{ct("contact-us-section/developing-designs:6", "Services")}</span>

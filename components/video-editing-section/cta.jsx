@@ -72,7 +72,7 @@ export function CTA() {
               animated
               className="text-white mt-0 mb-2 sm:mb-4 md:mb-6 mx-auto max-w-[1200px] text-center uppercase block w-full"
               style={{
-                fontFamily: "Boldonse, Arial, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Arial, sans-serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "clamp(20px, 4.5vw, 57.88px)",
@@ -190,7 +190,7 @@ export function CTA() {
                     lineHeight: "clamp(16px, 2.8vw, 22px)",
                     color: "#000000",
                     transition: "color 0.7s ease",
-                    fontFamily: "Boldonse, Inter, system-ui, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, system-ui, sans-serif",
                   }}
                 >{ct("video-editing-section/cta:8", "Schedule a Consultation")}</span>
                 <div

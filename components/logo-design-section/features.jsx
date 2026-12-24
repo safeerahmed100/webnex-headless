@@ -43,7 +43,7 @@ export function Features() {
             className="uppercase text-[38px] md:text-[58px] leading-[1] tracking-tight"
             style={{
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             OUR
@@ -52,7 +52,7 @@ export function Features() {
             className="uppercase text-[38px] md:text-[58px] leading-[1] tracking-tight text-[#2D7CFF]"
             style={{
               fontFamily:
-                "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
             }}
           >
             <span className="text-[white]">{ct("logo-design-section/features:3", "OUR")}</span>{ct("logo-design-section/features:4", " COPYWRITING")}{" "}
@@ -77,7 +77,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("logo-design-section/features:8", "Website Copies")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "logo-design-section/features:9",
@@ -92,7 +92,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("logo-design-section/features:11", "SEO Copywriting Service")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "logo-design-section/features:12",
@@ -107,7 +107,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("logo-design-section/features:14", "Blog & Article Writing")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "logo-design-section/features:15",
@@ -122,7 +122,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct("logo-design-section/features:17", "Sales & Marketing")}</HeadingTag>
             <p className="text-[#E7E7E7] text-[15.5px] md:text-[16.5px] leading-[28px] md:leading-[30px] max-w-[1050px]">{ct(
               "logo-design-section/features:18",
@@ -137,7 +137,7 @@ export function Features() {
               className="text-[22px] md:text-[26px] font-bold mb-2"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>{ct(
               "logo-design-section/features:20",
               "Cheap Internet Content Writing Company USA"

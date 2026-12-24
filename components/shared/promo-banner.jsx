@@ -168,7 +168,7 @@ export function PromoBanner() {
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
                   color: "#3A82F7",
-                  fontFamily: "Boldonse, Inter, sans-serif",
+                  fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                 }}
               >
                 {ct("shared/promo-banner:2", "Exclusive Welcome Deal")}
@@ -181,7 +181,7 @@ export function PromoBanner() {
               tag="h2"
               style={{
                 fontSize: "clamp(24px, 4vw, 34px)",
-                fontFamily: "Boldonse, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, sans-serif",
                 fontWeight: 800,
                 lineHeight: "1.2",
                 color: "#FFFFFF",
@@ -335,7 +335,7 @@ export function PromoBanner() {
                     fontWeight: 600,
                     lineHeight: "20px",
                     color: "#000000",
-                    fontFamily: "Boldonse, Inter, sans-serif",
+                    fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Inter, sans-serif",
                   }}
                 >
                   {ct("shared/promo-banner:8", "Claim $499 Offer")}

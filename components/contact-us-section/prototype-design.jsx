@@ -23,7 +23,7 @@ export function PrototypeDesign() {
               className="uppercase leading-[1.5] tracking-[-0.5px] text-[36px] md:text-[52px] xl:text-[64px] mb-4"
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}>
               {/* <span className="text-[#fff]">Our </span>{" "} */}
               <span className="text-[#2D7CFF]">{ct("contact-us-section/prototype-design:2", "Work")}</span>{" "}
@@ -76,7 +76,7 @@ export function PrototypeDesign() {
               className="text-[#fff] text-[18px] md:text-[20px] leading-[26px] max-w-[560px] mb-6 "
               style={{
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
             >
               We streamline SEO, make it powerful, and put it in line with

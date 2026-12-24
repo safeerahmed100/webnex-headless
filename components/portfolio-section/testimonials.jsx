@@ -62,7 +62,7 @@ export function Testimonials() {
               animated
               className="text-white mb-6 mx-auto flex max-w-[1200px] flex-wrap"
               style={{
-                fontFamily: "Boldonse, Arial, sans-serif",
+                fontFamily: "Boldonse, BoldonseMatch, BoldonseMatchRoboto, Arial, sans-serif",
                 fontWeight: 400,
                 fontStyle: "normal",
                 fontSize: "clamp(36px, 5vw, 57.88px)",
@@ -115,7 +115,7 @@ export function Testimonials() {
                 transition:
                   "all 0.7s cubic-bezier(0.4, 0, 0.2, 1), background-position 0.7s cubic-bezier(0.4, 0, 0.2, 1)",
                 fontFamily:
-                  "Boldonse, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+                  "Boldonse, BoldonseMatch, BoldonseMatchRoboto, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundPosition = "100% 100%";
